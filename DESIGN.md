@@ -21,22 +21,38 @@ Avoid:
 
 Use the existing CSS variables in `style.css` as the single source of truth.
 
+The palette is the beige background, two warm neutrals for large surfaces,
+and the two teal colors of the logo (`#BCF7F3` and `#1D6964`) for small
+accents only. Do not use purple or lavender anywhere. Do not fill large
+sections or big cards with teal or aqua: use the neutrals for those. Text
+uses the near-black of the logo letter, without a purple tint.
+
 | Token | Value | Use |
 |---|---:|---|
 | `--color-bg` | `#FAF7F2` | Page background and soft icon circles |
-| `--color-lavender` | `#EDE1EF` | Soft brand surface, about section, gentle emphasis |
-| `--color-mint` | `#D8FFF9` | Fresh accent surface, contact and offer emphasis |
-| `--color-accent` | `#B9A3C8` | Small highlights, focus rings, supporting accents |
-| `--color-text` | `#26222A` | Primary text |
-| `--color-muted` | `#62586A` | Secondary text |
-| `--color-line` | `rgba(38, 34, 42, 0.12)` | Dividers and quiet borders |
+| `--color-neutral` | `#FAF8EE` | Light neutral surface: services card, process steps, about section, contact strip |
+| `--color-sand` | `#F0ECDF` | Deeper neutral surface: offer section, consultation section, legal warning |
+| `--color-aqua` | `#BCF7F3` | Small accents only: icon circles, hover states, hero lines, mobile email button |
+| `--color-teal` | `#1D6964` | Primary buttons, section labels, active language, list dots, focus rings |
+| `--color-text` | `#14292A` | Primary text (logo letter color) |
+| `--color-muted` | `#4D5E5E` | Secondary text |
+| `--color-line` | `rgba(20, 41, 42, 0.12)` | Dividers and quiet borders |
 | `--color-white` | `#FFFFFF` | Cards and form surfaces |
-| `--color-deep` | `#211D26` | Dark CTA and consultation section |
+| `--color-deep` | `#1D6964` | Skip link |
 
 ## Typography
 
-- Font stack: `Avenir Next`, `Segoe UI`, Helvetica, Arial, sans-serif.
-- Do not load external font files in the MVP.
+- `Lora` (bold) is for all headings. `Philosopher` (regular and bold) is for all
+  other text. `Dancing Script` (bold) is only for the name "Tatsi in motion" in
+  the header and the photo quote, because long script text is hard to read.
+- Each font has backup fonts in `style.css` in case a file does not load.
+- The font files are in `fonts/`, together with their licenses (SIL Open Font
+  License). Keep the licenses there. Never load fonts from Google Fonts or
+  another server, because that would share visitors' IP addresses.
+- The files only contain Latin letters, including German ones. Another alphabet,
+  such as Cyrillic, needs extra font files.
+- Headings use moderate sizes and a line height of about 1.2. On phones, the
+  name in the header uses two lines.
 - Headings should be large, calm, and readable.
 - Avoid negative letter spacing.
 - Use sentence-style labels more often than tiny uppercase section eyebrows.
@@ -49,6 +65,25 @@ Use the existing CSS variables in `style.css` as the single source of truth.
 - Use CSS Grid for multi-column sections and switch to one column on mobile.
 - Let the first viewport show the hero and a hint of the next section.
 - Use real photos as trust anchors, especially in hero and about sections.
+- Photos support the text and must not dominate: photo columns stay narrower
+  than the text column, and photo frames do not stretch to the text height.
+- The hero photo keeps its original vertical 2:3 shape on every screen, so the
+  head and feet are never cropped. Limit its width, not its height: up to
+  380px on desktop, 360px on tablets, and 300px on phones.
+- The about photo sits at the top of its section: to the right of the text from
+  761px up, and above the text on smaller screens.
+- The about photo has a short quote at the top, where it does not cover the
+  trainer. It is real, translated text (`aboutQuote`) in white, with an aqua
+  line on the left. A dark filter (`#14292A`) is strongest behind the text and
+  fades toward the bottom. Keep the quote short so it stays above the feet.
+- The hero also contains the four info blocks. On desktop, the text and blocks
+  are on the left and the photo is on the right. On tablets (641–980px), the
+  text is on top, with the blocks on the left and the photo on the right. On
+  phones, the order is text, photo, blocks.
+- The other photos (services, offer, about) also keep their vertical 2:3 shape
+  on every screen. Limit their width, not their height: up to 340px on
+  desktop, 320px on tablets, and 280px on phones. Do not give photo frames a
+  fixed height, because that crops heads, hands, and feet.
 
 ## Components
 
@@ -85,6 +120,14 @@ Use the existing CSS variables in `style.css` as the single source of truth.
 ## Motion
 
 - Motion should be subtle: hover lift, small zoom, and gentle reveal.
+- Current hover details: photos zoom slightly inside their frame, round icons
+  and step numbers grow and tilt, the logo turns a little, menu links get a
+  growing teal underline, primary buttons grow slightly. Thin flowing
+  lines behind the hero text stand for movement, like the wave in the logo.
+  They appear from left to right and then sway gently. Keep them faint behind
+  text. Phones show only the two aqua lines.
+- Hover effects live inside `@media (hover: hover)` so touch screens do not
+  get stuck in a hover state.
 - Content must remain readable if JavaScript does not run.
 - Respect `prefers-reduced-motion`.
 - Do not animate layout properties such as width, height, margin, or padding.

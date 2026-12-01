@@ -6,7 +6,7 @@
 
     <!--
         Keep the page dependency-free for the MVP:
-        no analytics, no tracking pixels, no external font files, and no cookie banner.
+        no analytics, no tracking pixels, no fonts from other servers, and no cookie banner.
     -->
     <title>Tatsiana Rukhlenko | Mobility & Fitness Coaching</title>
     <meta name="description" content="Kostenlose Online-Beratung mit Tatsiana Rukhlenko: Mobility, Bewegungsfreiheit, Haltung und alltagstaugliches Training.">
@@ -15,7 +15,7 @@
     <meta property="og:image" content="images/tatsiana-hero.jpg">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#FAF7F2">
-    <link rel="icon" href="images/logo.webp" type="image/webp">
+    <link rel="icon" href="images/logo.png" type="image/png">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,9 +27,9 @@
 
     <header class="site-header" id="top">
         <div class="header-inner">
-            <a class="brand" href="#top" aria-label="Tatsiana Rukhlenko home">
-                <img class="brand-mark" src="images/logo.webp" alt="" width="60" height="60">
-                <span>Tatsiana Rukhlenko</span>
+            <a class="brand" href="#top" aria-label="Tatsi in motion – Tatsiana Rukhlenko home">
+                <img class="brand-mark" src="images/logo.png" alt="" width="46" height="46">
+                <span class="brand-name" lang="en">Tatsi in motion</span>
             </a>
 
             <!-- The aria-expanded value is updated in script.js when the mobile menu opens. -->
@@ -62,43 +62,64 @@
 
     <main id="main">
         <section class="hero section-panel">
+            <!-- Decorative flowing lines: movement, inspired by the wave in the logo. -->
+            <svg class="hero-lines" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <defs>
+                    <!-- Faint behind the text, clearer on the right, then fading out. -->
+                    <linearGradient id="hero-line-aqua" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0">
+                        <stop class="line-aqua" offset="0" stop-opacity="0"/>
+                        <stop class="line-aqua" offset="0.45" stop-opacity="0.45"/>
+                        <stop class="line-aqua" offset="0.75" stop-opacity="1"/>
+                        <stop class="line-aqua" offset="1" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="hero-line-teal" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0">
+                        <stop class="line-teal" offset="0" stop-opacity="0"/>
+                        <stop class="line-teal" offset="0.45" stop-opacity="0.08"/>
+                        <stop class="line-teal" offset="0.75" stop-opacity="0.5"/>
+                        <stop class="line-teal" offset="1" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
+                <path class="hero-line hero-line-1" d="M0 200 C 220 300, 420 260, 620 160 S 980 20, 1200 110"/>
+                <path class="hero-line hero-line-2" d="M0 222 C 220 310, 430 282, 640 188 S 985 62, 1200 140"/>
+                <path class="hero-line hero-line-3" d="M0 244 C 220 318, 440 302, 660 216 S 990 104, 1200 170"/>
+            </svg>
+
             <div class="hero-copy reveal">
-                <p class="eyebrow" data-i18n="heroEyebrow">Mobility & Fitness Coaching</p>
+                <p class="eyebrow" data-i18n="heroEyebrow">Tatsiana Rukhlenko Fitness Coaching</p>
                 <h1 data-i18n="heroTitle">Freier bewegen. Stärker trainieren. Besser fühlen.</h1>
                 <p class="hero-lead" data-i18n="heroLead">Kostenlose Online-Beratung für Erwachsene, die mehr Bewegungsfreiheit, bessere Haltung und ein Training suchen, das wirklich in den Alltag passt.</p>
                 <div class="hero-actions">
                     <a class="button button-primary" href="#consultation" data-i18n="heroPrimary">Beratung anfragen</a>
                     <a class="button button-secondary" href="#process" data-i18n="heroSecondary">So läuft es ab</a>
                 </div>
-                <p class="hero-note" data-i18n="heroNote">Du kannst deine Anfrage direkt per Formular senden. Tatsiana meldet sich persönlich per E-Mail.</p>
             </div>
 
             <div class="hero-media reveal" aria-label="Tatsiana Rukhlenko portrait">
                 <img src="images/tatsiana-hero.jpg" width="1200" height="1800" fetchpriority="high" alt="Tatsiana Rukhlenko steht in Sportkleidung im warmen Abendlicht auf einer Wiese.">
             </div>
-        </section>
 
-        <section class="info-tiles" aria-label="Key coaching details">
-            <article class="info-tile reveal">
-                <span class="tile-icon" aria-hidden="true">🧘</span>
-                <h3 data-i18n="trustTwoTitle">Mobility first</h3>
-                <p data-i18n="trustTwoText">Beweglichkeit, Haltung und Kontrolle</p>
-            </article>
-            <article class="info-tile reveal">
-                <span class="tile-icon" aria-hidden="true">✨</span>
-                <h3 data-i18n="trustThreeTitle">Individuell</h3>
-                <p data-i18n="trustThreeText">Dein Startpunkt, Alltag und Ziel zählen</p>
-            </article>
-            <article class="info-tile reveal">
-                <span class="tile-icon" aria-hidden="true">🎓</span>
-                <h3 data-i18n="trustFourTitle">Qualifikationen</h3>
-                <p data-i18n="trustFourText">Details folgen vor dem Launch</p>
-            </article>
-            <article class="info-tile reveal">
-                <span class="tile-icon" aria-hidden="true">🌍</span>
-                <h3 data-i18n="trustOneTitle">DE / EN</h3>
-                <p data-i18n="trustOneText">Beratung auf Deutsch und Englisch</p>
-            </article>
+            <section class="info-tiles" aria-label="Key coaching details">
+                <article class="info-tile reveal">
+                    <span class="tile-icon" aria-hidden="true">🧘</span>
+                    <h3 data-i18n="trustTwoTitle">Mobility first</h3>
+                    <p data-i18n="trustTwoText">Beweglichkeit, Haltung und Kontrolle</p>
+                </article>
+                <article class="info-tile reveal">
+                    <span class="tile-icon" aria-hidden="true">✨</span>
+                    <h3 data-i18n="trustThreeTitle">Individuell</h3>
+                    <p data-i18n="trustThreeText">Dein Startpunkt, Alltag und Ziel zählen</p>
+                </article>
+                <article class="info-tile reveal">
+                    <span class="tile-icon" aria-hidden="true">🎓</span>
+                    <h3 data-i18n="trustFourTitle">Qualifikationen</h3>
+                    <p data-i18n="trustFourText">Details folgen vor dem Launch</p>
+                </article>
+                <article class="info-tile reveal">
+                    <span class="tile-icon" aria-hidden="true">🌍</span>
+                    <h3 data-i18n="trustOneTitle">DE / EN</h3>
+                    <p data-i18n="trustOneText">Beratung auf Deutsch und Englisch</p>
+                </article>
+            </section>
         </section>
 
         <section class="content-section" id="for-you">
@@ -111,7 +132,7 @@
             <div class="situation-panel reveal">
                 <article class="situation-item">
                     <span class="situation-icon" aria-hidden="true">↔</span>
-                    <h3 data-i18n="benefitOneTitle">Mehr Bewegungsfreiheit</h3>
+                    <h3 data-i18n="benefitOneTitle">Mehr Bewegungs&shy;freiheit</h3>
                     <p data-i18n="benefitOneText">Für Menschen, die sich im Rücken, in Hüfte, Schultern oder Nacken oft eingeschränkt fühlen.</p>
                 </article>
                 <article class="situation-item">
@@ -250,6 +271,9 @@
             </div>
             <div class="about-media reveal">
                 <img src="images/tatsiana-about-handstand.jpg" width="933" height="1400" loading="lazy" alt="Tatsiana Rukhlenko macht einen Handstand auf einer Steinmauer im Park.">
+                <blockquote class="photo-quote">
+                    <p data-i18n="aboutQuote">Ein Körper, der mit deinem Leben Schritt hält.</p>
+                </blockquote>
             </div>
         </section>
 
