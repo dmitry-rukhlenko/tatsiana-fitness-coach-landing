@@ -34,6 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
             heroLead: 'Kostenlose Online-Beratung für Erwachsene, die mehr Bewegungsfreiheit, bessere Haltung und ein Training suchen, das wirklich in den Alltag passt.',
             heroPrimary: 'Beratung anfragen',
             heroSecondary: 'So läuft es ab',
+            topQuote: 'Gib deinem Körper die Bewegung, die er verdient, und erlebe, wie sich dein Leben zum Besseren verändert.',
             mobileCtaPrimary: 'Anfrage senden',
             mobileCtaEmail: 'Email',
             trustOneTitle: 'DE / EN',
@@ -109,6 +110,13 @@ document.addEventListener('DOMContentLoaded', () => {
             contactTitle: 'Direkt erreichbar für deine erste Frage.',
             contactEmailLabel: 'Email:',
             contactInstagramLabel: 'Instagram:',
+            bookingEyebrow: 'Online buchen',
+            bookingTitle: 'Buche deine kostenlose Beratung',
+            bookingLead: 'Wähle in meinem Kalender einen Termin, der dir passt.',
+            bookingConsentText: 'Der Kalender wird von Calendly (USA) bereitgestellt und erst geladen, wenn du auf den Button klickst. Calendly kann dann Cookies setzen und Daten wie deine IP-Adresse verarbeiten.',
+            bookingPrivacyLink: 'Mehr in der Datenschutzerklärung',
+            bookingButton: 'Kalender anzeigen',
+            bookingExternal: 'Calendly in neuem Tab öffnen',
             consultEyebrow: 'Kostenlose Online-Beratung',
             consultTitle: 'Erzähl kurz, was dich im Moment einschränkt.',
             consultLead: 'Das Formular bereitet eine E-Mail an Tatsiana vor. So bleibt die erste Version persönlich, backend-frei und ohne Tracking.',
@@ -191,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
             menuCloseLabel: 'Close menu',
             navForYou: 'Who it helps',
             navOffer: 'Consultation',
-            navServices: 'Services',
+            navServices: 'My approach',
             navAbout: 'About Tatsiana',
             navFaq: 'FAQ',
             navContact: 'Contact',
@@ -201,6 +209,7 @@ document.addEventListener('DOMContentLoaded', () => {
             heroLead: 'I help busy women move freely and feel strong and confident in their bodies.',
             heroPrimary: 'Request consultation',
             heroSecondary: 'My approach',
+            topQuote: 'Give your body the movement it deserves and see your life change for the better.',
             mobileCtaPrimary: 'Send request',
             mobileCtaEmail: 'Email',
             trustOneTitle: 'DE / EN',
@@ -220,9 +229,9 @@ document.addEventListener('DOMContentLoaded', () => {
             benefitTwoText: 'For anyone who sits a lot and wants to train with more stability, awareness, and control.',
             benefitThreeTitle: 'A safer restart',
             benefitThreeText: 'For adults returning after a break who need a calm, understandable next step.',
-            servicesEyebrow: 'Services',
-            servicesTitle: 'Services',
-            servicesLead: 'In the free consultation, we look at mobility, posture, control, and your realistic next step.',
+            servicesEyebrow: 'My approach',
+            servicesTitle: 'My approach',
+            servicesLead: 'In the free consultation, we look at mobility, posture, control, and your realistic next step. I will show you how to approach fitness and nutrition in an effective, healthy and fun way.',
             servicesCta: 'Request consultation',
             mobilityServicesTitle: 'Mobility focus',
             serviceMobilityCheckTitle: 'Mobility Check',
@@ -276,6 +285,13 @@ document.addEventListener('DOMContentLoaded', () => {
             contactTitle: 'Reach out directly with your first question.',
             contactEmailLabel: 'Email:',
             contactInstagramLabel: 'Instagram:',
+            bookingEyebrow: 'Book online',
+            bookingTitle: 'Book your free consultation',
+            bookingLead: 'Choose a time that suits you in my calendar.',
+            bookingConsentText: 'The calendar is provided by Calendly (USA) and only loads after you click the button. Calendly may then set cookies and process data such as your IP address.',
+            bookingPrivacyLink: 'More in the privacy policy',
+            bookingButton: 'Show calendar',
+            bookingExternal: 'Open Calendly in a new tab',
             consultEyebrow: 'Free online consultation',
             consultTitle: 'Briefly tell me what limits you right now.',
             consultLead: 'The form prepares an email to Tatsiana. This keeps the first version personal, backend-free, and tracking-free.',
@@ -557,7 +573,121 @@ document.addEventListener('DOMContentLoaded', () => {
         consultationForm.addEventListener('submit', handleFormSubmit);
     }
 
+    /*
+        The hero lines move with SVG <animate>, which the CSS reduced-motion
+        rule cannot stop. Pause them for visitors who prefer less motion.
+    */
+    const heroLines = document.querySelector('.hero-lines');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function updateHeroLineMotion() {
+        if (!heroLines || typeof heroLines.pauseAnimations !== 'function') {
+            return;
+        }
+
+        if (reducedMotion.matches) {
+            heroLines.pauseAnimations();
+            heroLines.setCurrentTime(0);
+        } else {
+            heroLines.unpauseAnimations();
+        }
+    }
+
+    reducedMotion.addEventListener('change', updateHeroLineMotion);
+
+    /*
+        Fit the hero lines into the empty area to the right of the headline and
+        above the intro text, so they never run behind text. The headline length
+        changes with the language and screen size, so this runs again whenever
+        the layout changes.
+    */
+    const hero = document.querySelector('.hero');
+    const heroTitle = hero ? hero.querySelector('h1') : null;
+    const heroLead = hero ? hero.querySelector('.hero-lead') : null;
+    const minimumLineWidth = 140;
+    const gapAfterHeadline = 24;
+    const gapAboveIntro = 12;
+
+    function positionHeroLines() {
+        if (!heroLines || !hero || !heroTitle || !heroLead) {
+            return;
+        }
+
+        const heroBox = hero.getBoundingClientRect();
+        const titleRange = document.createRange();
+        titleRange.selectNodeContents(heroTitle);
+        const titleLines = Array.from(titleRange.getClientRects());
+
+        if (!titleLines.length) {
+            return;
+        }
+
+        const titleRight = Math.max(...titleLines.map((line) => line.right));
+        const left = titleRight - heroBox.left + gapAfterHeadline;
+        const width = heroBox.width - left;
+        const height = heroLead.getBoundingClientRect().top - heroBox.top - gapAboveIntro;
+
+        if (width < minimumLineWidth || height < 80) {
+            heroLines.classList.add('is-hidden');
+            return;
+        }
+
+        heroLines.classList.remove('is-hidden');
+        heroLines.style.setProperty('--lines-left', `${Math.round(left)}px`);
+        heroLines.style.setProperty('--lines-width', `${Math.round(width)}px`);
+        heroLines.style.setProperty('--lines-height', `${Math.round(height)}px`);
+    }
+
+    if (heroLines && hero && 'ResizeObserver' in window) {
+        new ResizeObserver(positionHeroLines).observe(hero);
+    }
+
+    languageButtons.forEach((button) => {
+        button.addEventListener('click', positionHeroLines);
+    });
+
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(positionHeroLines);
+    }
+
     translatePage(getInitialLanguage());
     initializeRevealAnimation();
     initializeMobileConversionBar();
+    updateHeroLineMotion();
+    positionHeroLines();
+
+    // The text slides in slightly on load, so measure again once it has settled.
+    window.setTimeout(positionHeroLines, 800);
+
+    /*
+        Calendly booking calendar (two-click solution). Nothing is loaded from
+        Calendly until the visitor clicks "Show calendar". Only then the widget
+        and Calendly's script are added, exactly as in Calendly's embed code.
+    */
+    const bookingEmbed = document.querySelector('#booking-embed');
+    const bookingButton = document.querySelector('#booking-load');
+
+    function loadCalendly() {
+        if (!bookingEmbed || bookingEmbed.classList.contains('is-loaded')) {
+            return;
+        }
+
+        const widget = document.createElement('div');
+        widget.className = 'calendly-inline-widget';
+        widget.dataset.url = bookingEmbed.dataset.calendlyUrl;
+        widget.style.minWidth = '320px';
+        widget.style.height = '700px';
+
+        bookingEmbed.replaceChildren(widget);
+        bookingEmbed.classList.add('is-loaded');
+
+        const calendlyScript = document.createElement('script');
+        calendlyScript.src = 'https://assets.calendly.com/assets/external/widget.js';
+        calendlyScript.async = true;
+        document.body.append(calendlyScript);
+    }
+
+    if (bookingButton) {
+        bookingButton.addEventListener('click', loadCalendly);
+    }
 });

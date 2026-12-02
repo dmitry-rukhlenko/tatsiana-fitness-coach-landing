@@ -44,7 +44,7 @@ uses the near-black of the logo letter, without a purple tint.
 
 - `Lora` (bold) is for all headings. `Philosopher` (regular and bold) is for all
   other text. `Dancing Script` (bold) is only for the name "Tatsi in motion" in
-  the header and the photo quote, because long script text is hard to read.
+  the header and the two quotes, because long script text is hard to read.
 - Each font has backup fonts in `style.css` in case a file does not load.
 - The font files are in `fonts/`, together with their licenses (SIL Open Font
   License). Keep the licenses there. Never load fonts from Google Fonts or
@@ -76,6 +76,9 @@ uses the near-black of the logo letter, without a purple tint.
   trainer. It is real, translated text (`aboutQuote`) in white, with an aqua
   line on the left. A dark filter (`#14292A`) is strongest behind the text and
   fades toward the bottom. Keep the quote short so it stays above the feet.
+- A separate quote (`topQuote`) sits just below the two hero buttons, in the
+  text column. It is left-aligned and teal, with an aqua line on the left like
+  the photo quote. Do not put it on the hero photo or above the headline.
 - The hero also contains the four info blocks. On desktop, the text and blocks
   are on the left and the photo is on the right. On tablets (641–980px), the
   text is on top, with the blocks on the left and the photo on the right. On
@@ -123,9 +126,14 @@ uses the near-black of the logo letter, without a purple tint.
 - Current hover details: photos zoom slightly inside their frame, round icons
   and step numbers grow and tilt, the logo turns a little, menu links get a
   growing teal underline, primary buttons grow slightly. Thin flowing
-  lines behind the hero text stand for movement, like the wave in the logo.
-  They appear from left to right and then sway gently. Keep them faint behind
-  text. Phones show only the two aqua lines.
+  lines stand for movement, like the wave in the logo. They fill only the
+  empty area to the right of the headline and above the intro text, and must
+  never run behind text. `script.js` measures where the headline ends and
+  places them there; when that area is too small (phones), they are hidden.
+  They appear from left to right, then each one slowly flows between three
+  wave shapes (9, 11, and 13 seconds per cycle), so they never move in step.
+  The waves are SVG `<animate>` in `index.html`; `script.js` pauses them for
+  visitors who prefer less motion.
 - Hover effects live inside `@media (hover: hover)` so touch screens do not
   get stuck in a hover state.
 - Content must remain readable if JavaScript does not run.
@@ -145,5 +153,10 @@ uses the near-black of the logo letter, without a purple tint.
 - DE/EN switching updates all visible text.
 - The consultation form validates required fields.
 - The mailto message contains name, email, goal, message, and privacy confirmation.
-- No analytics, pixels, third-party widgets, Google Fonts, or cookie banner are loaded.
+- No analytics, pixels, Google Fonts, or cookie banner are loaded.
+- The only third-party widget is the Calendly booking calendar in `#booking`.
+  Nothing from Calendly loads on page load: no requests, no cookies. It loads
+  only after the visitor clicks "Show calendar" (two-click solution), and a
+  direct link to open Calendly in a new tab is always offered. Any other
+  third-party content must follow the same rule.
 - Footer legal links work.

@@ -65,23 +65,45 @@
             <!-- Decorative flowing lines: movement, inspired by the wave in the logo. -->
             <svg class="hero-lines" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                 <defs>
-                    <!-- Faint behind the text, clearer on the right, then fading out. -->
+                    <!-- Soft at both ends, clearly visible in the middle of the empty area. -->
                     <linearGradient id="hero-line-aqua" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0">
                         <stop class="line-aqua" offset="0" stop-opacity="0"/>
-                        <stop class="line-aqua" offset="0.45" stop-opacity="0.45"/>
-                        <stop class="line-aqua" offset="0.75" stop-opacity="1"/>
-                        <stop class="line-aqua" offset="1" stop-opacity="0"/>
+                        <stop class="line-aqua" offset="0.12" stop-opacity="0.85"/>
+                        <stop class="line-aqua" offset="0.85" stop-opacity="1"/>
+                        <stop class="line-aqua" offset="1" stop-opacity="0.15"/>
                     </linearGradient>
                     <linearGradient id="hero-line-teal" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0">
                         <stop class="line-teal" offset="0" stop-opacity="0"/>
-                        <stop class="line-teal" offset="0.45" stop-opacity="0.08"/>
-                        <stop class="line-teal" offset="0.75" stop-opacity="0.5"/>
-                        <stop class="line-teal" offset="1" stop-opacity="0"/>
+                        <stop class="line-teal" offset="0.12" stop-opacity="0.35"/>
+                        <stop class="line-teal" offset="0.85" stop-opacity="0.55"/>
+                        <stop class="line-teal" offset="1" stop-opacity="0.1"/>
                     </linearGradient>
                 </defs>
-                <path class="hero-line hero-line-1" d="M0 200 C 220 300, 420 260, 620 160 S 980 20, 1200 110"/>
-                <path class="hero-line hero-line-2" d="M0 222 C 220 310, 430 282, 640 188 S 985 62, 1200 140"/>
-                <path class="hero-line hero-line-3" d="M0 244 C 220 318, 440 302, 660 216 S 990 104, 1200 170"/>
+                <!-- Each line slowly flows between three wave shapes, at its own speed. -->
+                <path class="hero-line hero-line-1" d="M0 200 C 220 300, 420 260, 620 160 S 980 20, 1200 110">
+                    <animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0; 0.25; 0.5; 0.75; 1" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1; 0.45 0 0.55 1; 0.45 0 0.55 1"
+                        values="M0 200 C 220 300, 420 260, 620 160 S 980 20, 1200 110;
+                                M0 170 C 240 260, 440 300, 660 190 S 1000 60, 1200 80;
+                                M0 200 C 220 300, 420 260, 620 160 S 980 20, 1200 110;
+                                M0 225 C 200 320, 390 220, 590 130 S 960 0, 1200 140;
+                                M0 200 C 220 300, 420 260, 620 160 S 980 20, 1200 110"/>
+                </path>
+                <path class="hero-line hero-line-2" d="M0 222 C 220 310, 430 282, 640 188 S 985 62, 1200 140">
+                    <animate attributeName="d" dur="11s" repeatCount="indefinite" calcMode="spline" keyTimes="0; 0.25; 0.5; 0.75; 1" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1; 0.45 0 0.55 1; 0.45 0 0.55 1"
+                        values="M0 222 C 220 310, 430 282, 640 188 S 985 62, 1200 140;
+                                M0 250 C 240 330, 400 250, 610 160 S 960 40, 1200 165;
+                                M0 222 C 220 310, 430 282, 640 188 S 985 62, 1200 140;
+                                M0 195 C 200 290, 460 310, 670 215 S 1010 90, 1200 115;
+                                M0 222 C 220 310, 430 282, 640 188 S 985 62, 1200 140"/>
+                </path>
+                <path class="hero-line hero-line-3" d="M0 244 C 220 318, 440 302, 660 216 S 990 104, 1200 170">
+                    <animate attributeName="d" dur="13s" repeatCount="indefinite" calcMode="spline" keyTimes="0; 0.25; 0.5; 0.75; 1" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1; 0.45 0 0.55 1; 0.45 0 0.55 1"
+                        values="M0 244 C 220 318, 440 302, 660 216 S 990 104, 1200 170;
+                                M0 220 C 200 300, 470 320, 690 240 S 1010 130, 1200 150;
+                                M0 244 C 220 318, 440 302, 660 216 S 990 104, 1200 170;
+                                M0 268 C 240 330, 410 280, 630 196 S 970 80, 1200 192;
+                                M0 244 C 220 318, 440 302, 660 216 S 990 104, 1200 170"/>
+                </path>
             </svg>
 
             <div class="hero-copy reveal">
@@ -92,6 +114,9 @@
                     <a class="button button-primary" href="#consultation" data-i18n="heroPrimary">Beratung anfragen</a>
                     <a class="button button-secondary" href="#process" data-i18n="heroSecondary">So läuft es ab</a>
                 </div>
+                <blockquote class="top-quote">
+                    <p data-i18n="topQuote">Gib deinem Körper die Bewegung, die er verdient, und erlebe, wie sich dein Leben zum Besseren verändert.</p>
+                </blockquote>
             </div>
 
             <div class="hero-media reveal" aria-label="Tatsiana Rukhlenko portrait">
@@ -372,6 +397,30 @@
                 <button class="button button-primary button-full" type="submit" data-i18n="formSubmit">E-Mail vorbereiten</button>
                 <p class="form-helper" id="form-helper" role="status" data-i18n="formHelper">Deine Daten werden nicht auf dieser Website gespeichert.</p>
             </form>
+        </section>
+
+        <!--
+            Calendly is a third-party service (USA) that sets cookies and receives visitor data.
+            To stay without a cookie banner, it only loads after the visitor clicks the button
+            (two-click solution). script.js adds the Calendly widget at that moment.
+        -->
+        <section class="booking-section section-panel reveal" id="booking" aria-labelledby="booking-title">
+            <div class="booking-copy">
+                <p class="eyebrow" data-i18n="bookingEyebrow">Online buchen</p>
+                <h2 id="booking-title" data-i18n="bookingTitle">Buche deine kostenlose Beratung</h2>
+                <p data-i18n="bookingLead">Wähle in meinem Kalender einen Termin, der dir passt.</p>
+            </div>
+
+            <div class="booking-embed" id="booking-embed" data-calendly-url="https://calendly.com/coaching-tatsi-in-motion/30min">
+                <div class="booking-consent">
+                    <p class="booking-consent-text">
+                        <span data-i18n="bookingConsentText">Der Kalender wird von Calendly (USA) bereitgestellt und erst geladen, wenn du auf den Button klickst. Calendly kann dann Cookies setzen und Daten wie deine IP-Adresse verarbeiten.</span>
+                        <a href="impressum.html#privacy" data-i18n="bookingPrivacyLink">Mehr in der Datenschutzerklärung</a>
+                    </p>
+                    <button class="button button-primary" type="button" id="booking-load" data-i18n="bookingButton">Kalender anzeigen</button>
+                    <a class="booking-external" href="https://calendly.com/coaching-tatsi-in-motion/30min" target="_blank" rel="noopener noreferrer" data-i18n="bookingExternal">Calendly in neuem Tab öffnen</a>
+                </div>
+            </div>
         </section>
     </main>
 
