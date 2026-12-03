@@ -46,7 +46,7 @@
 
 3.6. Добавить cookie/settings control, чтобы пользователь мог позже изменить своё согласие.
 
-3.7. На странице есть календарь Calendly (секция `#booking`). Он загружается только после клика «Kalender anzeigen» (two-click), поэтому cookie banner не нужен. Перед запуском добавить в `Datenschutzerklärung` раздел о Calendly: какой сервис, какие данные (IP-адрес, данные бронирования, cookies Calendly), передача в США (Calendly, EU-U.S. Data Privacy Framework / SCC), правовая основа и ссылка на политику конфиденциальности Calendly. Юридически проверить.
+3.7. На странице есть календарь Calendly (секция `#booking`). Он загружается только после клика «Kalender anzeigen» (two-click), поэтому cookie banner не нужен. Этот клик считается согласием и сохраняется в `localStorage` (`calendlyConsent`), чтобы при следующих визитах календарь показывался сразу; ссылка «Kalender ausblenden und Auswahl vergessen» отзывает согласие. Это тоже описать в `Datenschutzerklärung`. Перед запуском добавить в `Datenschutzerklärung` раздел о Calendly: какой сервис, какие данные (IP-адрес, данные бронирования, cookies Calendly), передача в США (Calendly, EU-U.S. Data Privacy Framework / SCC), правовая основа и ссылка на политику конфиденциальности Calendly. Юридически проверить.
 
 ## 4. Развитие контента
 

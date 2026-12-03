@@ -1235,6 +1235,26 @@ p {
     background: var(--color-white);
 }
 
+/* Small link-style button below the calendar to withdraw the consent. */
+.booking-hide {
+    display: block;
+    margin: 0 auto;
+    border: 0;
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.9rem;
+    padding: 12px 16px 16px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.booking-hide:hover,
+.booking-hide:focus-visible {
+    color: var(--color-teal);
+}
+
 @media (max-width: 640px) {
     .booking-section {
         padding: 24px;

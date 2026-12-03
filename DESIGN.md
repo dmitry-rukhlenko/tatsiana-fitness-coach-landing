@@ -144,7 +144,10 @@ uses the near-black of the logo letter, without a purple tint.
 
 - German and English content must cover the same visible sections.
 - New visible text needs a `data-i18n` key and matching translations in `script.js`.
-- The selected language is stored in `localStorage` as `preferredLanguage`.
+- The selected language is stored in `localStorage` as `preferredLanguage`, but
+  only after the visitor clicks DE or EN. Never store it on page load: under
+  § 25 TDDDG, storage without consent is only allowed once the visitor actually
+  uses the language function. Without a stored choice, the page opens in German.
 - Legal pages should open in the language selected on the main page.
 
 ## QA Checklist
@@ -155,8 +158,13 @@ uses the near-black of the logo letter, without a purple tint.
 - The mailto message contains name, email, goal, message, and privacy confirmation.
 - No analytics, pixels, Google Fonts, or cookie banner are loaded.
 - The only third-party widget is the Calendly booking calendar in `#booking`.
-  Nothing from Calendly loads on page load: no requests, no cookies. It loads
-  only after the visitor clicks "Show calendar" (two-click solution), and a
-  direct link to open Calendly in a new tab is always offered. Any other
-  third-party content must follow the same rule.
+  On a first visit nothing from Calendly loads: no requests, no cookies. It
+  loads only after the visitor clicks "Show calendar" (two-click solution), and
+  a direct link to open Calendly in a new tab is always offered.
+- That click is the visitor's consent. It is stored in `localStorage` as
+  `calendlyConsent`, so on later visits the calendar loads directly (when the
+  visitor scrolls near it). The note above the button says the choice is saved.
+  "Hide calendar and forget my choice" below the calendar removes the stored
+  consent and shows the button again; withdrawing must stay as easy as agreeing.
+- Any other third-party content must follow the same rules.
 - Footer legal links work.

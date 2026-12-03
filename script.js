@@ -113,7 +113,8 @@ document.addEventListener('DOMContentLoaded', () => {
             bookingEyebrow: 'Online buchen',
             bookingTitle: 'Buche deine kostenlose Beratung',
             bookingLead: 'Wähle in meinem Kalender einen Termin, der dir passt.',
-            bookingConsentText: 'Der Kalender wird von Calendly (USA) bereitgestellt und erst geladen, wenn du auf den Button klickst. Calendly kann dann Cookies setzen und Daten wie deine IP-Adresse verarbeiten.',
+            bookingConsentText: 'Der Kalender wird von Calendly (USA) bereitgestellt und erst geladen, wenn du auf den Button klickst. Calendly kann dann Cookies setzen und Daten wie deine IP-Adresse verarbeiten. Deine Auswahl wird auf diesem Gerät gespeichert, damit der Kalender beim nächsten Besuch direkt erscheint. Du kannst ihn jederzeit wieder ausblenden.',
+            bookingHide: 'Kalender ausblenden und Auswahl vergessen',
             bookingPrivacyLink: 'Mehr in der Datenschutzerklärung',
             bookingButton: 'Kalender anzeigen',
             bookingExternal: 'Calendly in neuem Tab öffnen',
@@ -288,7 +289,8 @@ document.addEventListener('DOMContentLoaded', () => {
             bookingEyebrow: 'Book online',
             bookingTitle: 'Book your free consultation',
             bookingLead: 'Choose a time that suits you in my calendar.',
-            bookingConsentText: 'The calendar is provided by Calendly (USA) and only loads after you click the button. Calendly may then set cookies and process data such as your IP address.',
+            bookingConsentText: 'The calendar is provided by Calendly (USA) and only loads after you click the button. Calendly may then set cookies and process data such as your IP address. Your choice is saved on this device, so the calendar appears directly on your next visit. You can hide it again at any time.',
+            bookingHide: 'Hide calendar and forget my choice',
             bookingPrivacyLink: 'More in the privacy policy',
             bookingButton: 'Show calendar',
             bookingExternal: 'Open Calendly in a new tab',
@@ -379,7 +381,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const formHelper = document.querySelector('#form-helper');
 
     function getInitialLanguage() {
-        const savedLanguage = localStorage.getItem('preferredLanguage');
+        let savedLanguage = null;
+
+        try {
+            savedLanguage = localStorage.getItem('preferredLanguage');
+        } catch (error) {
+            // Some browsers block storage (for example in private mode). Then use the default.
+        }
 
         if (supportedLanguages.includes(savedLanguage)) {
             return savedLanguage;
@@ -419,8 +427,19 @@ document.addEventListener('DOMContentLoaded', () => {
             button.classList.toggle('is-active', isActive);
             button.setAttribute('aria-pressed', String(isActive));
         });
+    }
 
-        localStorage.setItem('preferredLanguage', language);
+    /*
+        The language is saved on the visitor's device only after they click DE or
+        EN. Under § 25 TDDDG, storing it is allowed without consent only once the
+        visitor actually uses the language function, not on the first page load.
+    */
+    function saveLanguageChoice(language) {
+        try {
+            localStorage.setItem('preferredLanguage', language);
+        } catch (error) {
+            // Storage is blocked: the page still works, the choice is just not remembered.
+        }
     }
 
     function closeMobileMenu() {
@@ -561,6 +580,7 @@ document.addEventListener('DOMContentLoaded', () => {
     languageButtons.forEach((button) => {
         button.addEventListener('click', () => {
             translatePage(button.dataset.langSwitch);
+            saveLanguageChoice(button.dataset.langSwitch);
             closeMobileMenu();
         });
     });
@@ -660,12 +680,35 @@ document.addEventListener('DOMContentLoaded', () => {
     window.setTimeout(positionHeroLines, 800);
 
     /*
-        Calendly booking calendar (two-click solution). Nothing is loaded from
-        Calendly until the visitor clicks "Show calendar". Only then the widget
-        and Calendly's script are added, exactly as in Calendly's embed code.
+        Calendly booking calendar (two-click solution with a remembered choice).
+        Nothing is loaded from Calendly until the visitor clicks "Show calendar".
+        That click is their consent, and it is remembered on their device, so
+        on later visits the calendar appears directly. "Hide calendar" withdraws
+        the consent just as easily (Art. 7 (3) GDPR) and shows the button again.
     */
     const bookingEmbed = document.querySelector('#booking-embed');
-    const bookingButton = document.querySelector('#booking-load');
+    const calendlyConsentKey = 'calendlyConsent';
+    const bookingPlaceholder = bookingEmbed ? bookingEmbed.innerHTML : '';
+
+    function hasCalendlyConsent() {
+        try {
+            return localStorage.getItem(calendlyConsentKey) === 'yes';
+        } catch (error) {
+            return false;
+        }
+    }
+
+    function saveCalendlyConsent(isGiven) {
+        try {
+            if (isGiven) {
+                localStorage.setItem(calendlyConsentKey, 'yes');
+            } else {
+                localStorage.removeItem(calendlyConsentKey);
+            }
+        } catch (error) {
+            // Storage is blocked: the calendar still works for this visit.
+        }
+    }
 
     function loadCalendly() {
         if (!bookingEmbed || bookingEmbed.classList.contains('is-loaded')) {
@@ -678,16 +721,63 @@ document.addEventListener('DOMContentLoaded', () => {
         widget.style.minWidth = '320px';
         widget.style.height = '700px';
 
-        bookingEmbed.replaceChildren(widget);
-        bookingEmbed.classList.add('is-loaded');
+        const hideButton = document.createElement('button');
+        hideButton.type = 'button';
+        hideButton.className = 'booking-hide';
+        hideButton.id = 'booking-hide';
+        hideButton.dataset.i18n = 'bookingHide';
 
-        const calendlyScript = document.createElement('script');
-        calendlyScript.src = 'https://assets.calendly.com/assets/external/widget.js';
-        calendlyScript.async = true;
-        document.body.append(calendlyScript);
+        bookingEmbed.replaceChildren(widget, hideButton);
+        bookingEmbed.classList.add('is-loaded');
+        translatePage(document.documentElement.lang);
+
+        if (window.Calendly && typeof window.Calendly.initInlineWidget === 'function') {
+            // Calendly's script is already on the page (the calendar was shown before).
+            window.Calendly.initInlineWidget({
+                url: bookingEmbed.dataset.calendlyUrl,
+                parentElement: widget,
+            });
+        } else if (!document.querySelector('script[data-calendly-script]')) {
+            const calendlyScript = document.createElement('script');
+            calendlyScript.src = 'https://assets.calendly.com/assets/external/widget.js';
+            calendlyScript.async = true;
+            calendlyScript.dataset.calendlyScript = 'true';
+            document.body.append(calendlyScript);
+        }
     }
 
-    if (bookingButton) {
-        bookingButton.addEventListener('click', loadCalendly);
+    function hideCalendly() {
+        saveCalendlyConsent(false);
+        bookingEmbed.classList.remove('is-loaded');
+        bookingEmbed.innerHTML = bookingPlaceholder;
+        translatePage(document.documentElement.lang);
+    }
+
+    if (bookingEmbed) {
+        bookingEmbed.addEventListener('click', (event) => {
+            if (event.target.closest('#booking-load')) {
+                saveCalendlyConsent(true);
+                loadCalendly();
+            } else if (event.target.closest('#booking-hide')) {
+                hideCalendly();
+            }
+        });
+
+        // Visitors who already agreed see the calendar directly. It loads as they
+        // approach the section, so the top of the page stays fast.
+        if (hasCalendlyConsent()) {
+            if ('IntersectionObserver' in window) {
+                const bookingObserver = new IntersectionObserver((entries) => {
+                    if (entries.some((entry) => entry.isIntersecting)) {
+                        bookingObserver.disconnect();
+                        loadCalendly();
+                    }
+                }, { rootMargin: '600px 0px' });
+
+                bookingObserver.observe(bookingEmbed);
+            } else {
+                loadCalendly();
+            }
+        }
     }
 });
