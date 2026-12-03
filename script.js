@@ -11,7 +11,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     const supportedLanguages = ['de', 'en'];
     const defaultLanguage = 'de';
-    const contactEmail = 'tatsiana.rukhlenko@gmail.com';
 
     /*
         Centralized translation data keeps the HTML clean.
@@ -20,31 +19,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const translations = {
         de: {
             skipLink: 'Zum Inhalt springen',
-            menuOpenLabel: 'Menü öffnen',
-            menuCloseLabel: 'Menü schließen',
-            navForYou: 'Für wen',
-            navOffer: 'Beratung',
-            navServices: 'Leistungen',
-            navAbout: 'Über Tatsiana',
+            navServices: 'Mein Ansatz',
+            navProcess: 'Der Ablauf',
+            navAbout: 'Über mich',
             navFaq: 'FAQ',
             navContact: 'Kontakt',
             navCta: 'Kostenlose Beratung',
             heroEyebrow: 'Tatsiana Rukhlenko Fitness Coaching',
             heroTitle: 'Freier bewegen. Stärker trainieren. Besser fühlen.',
             heroLead: 'Kostenlose Online-Beratung für Erwachsene, die mehr Bewegungsfreiheit, bessere Haltung und ein Training suchen, das wirklich in den Alltag passt.',
-            heroPrimary: 'Beratung anfragen',
-            heroSecondary: 'So läuft es ab',
+            heroPrimary: 'Kostenlose Beratung',
             topQuote: 'Gib deinem Körper die Bewegung, die er verdient, und erlebe, wie sich dein Leben zum Besseren verändert.',
-            mobileCtaPrimary: 'Anfrage senden',
+            mobileCtaPrimary: 'Termin buchen',
             mobileCtaEmail: 'Email',
-            trustOneTitle: 'DE / EN',
-            trustOneText: 'Beratung auf Deutsch und Englisch',
-            trustTwoTitle: 'Mobility first',
-            trustTwoText: 'Beweglichkeit, Haltung und Kontrolle',
-            trustThreeTitle: 'Individuell',
-            trustThreeText: 'Dein Startpunkt, Alltag und Ziel zählen',
-            trustFourTitle: 'Qualifikationen',
-            trustFourText: 'Details folgen vor dem Launch',
             forYouEyebrow: 'Für wen',
             forYouTitle: 'Für Erwachsene, die sich nicht mehr steif durch den Tag bewegen wollen.',
             forYouLead: 'Der erste Schritt ist keine harte Challenge. Es ist ein klares Gespräch darüber, was dich im Alltag einschränkt und welche Trainingsrichtung sinnvoll ist.',
@@ -54,37 +41,36 @@ document.addEventListener('DOMContentLoaded', () => {
             benefitTwoText: 'Für alle, die viel sitzen und wieder stabiler, aufrechter und bewusster trainieren möchten.',
             benefitThreeTitle: 'Sicherer Wiedereinstieg',
             benefitThreeText: 'Für Erwachsene, die nach einer Pause wieder anfangen wollen und einen ruhigen, nachvollziehbaren Plan brauchen.',
-            servicesEyebrow: 'Leistungen',
             servicesTitle: 'Meine Leistungen',
+            coachingTitle: 'Das ist im Coaching enthalten',
+            coachingStartTitle: 'Persönlicher Start',
+            coachingStartText: '1:1-Onboarding-Call (30 Min.): Wir besprechen deine Ausgangssituation und setzen gemeinsam deine Ziele.',
+            coachingPlanTitle: 'Training, das zu dir passt',
+            coachingPlanText: 'Individuelle Trainingspläne für zu Hause, Alternativpläne für den Urlaub und regelmäßige Fortschrittsanalysen mit Anpassungen.',
+            coachingExercisesTitle: 'Gezielte Übungsauswahl',
+            coachingExercisesText: 'Sorgfältig ausgewählte Übungen für deine individuellen Bedürfnisse, die Mobility- und Krafttraining verbinden.',
+            coachingFeedbackTitle: 'Feedback und 1:1-Training',
+            coachingFeedbackText: 'Feedback zu deiner Übungsausführung, live oder per Video, und feste Termine für Online-Personal-Training 1:1.',
+            coachingNutritionTitle: 'Ernährung im Alltag',
+            coachingNutritionText: 'Die wichtigsten Ernährungsgrundsätze verständlich erklärt, Hilfe bei der Umsetzung und bei deinen Fragen, dazu Rezeptideen.',
+            coachingSupportTitle: 'Begleitung jeden Tag',
+            coachingSupportText: 'Täglicher Chat-Support und ein wöchentlicher Check-in in der App: Rückblick, neue Wochenziele und Feedback, bei Bedarf als 10-minütiges Gespräch.',
             servicesLead: 'In der kostenlosen Beratung schauen wir auf Beweglichkeit, Haltung, Kontrolle und deinen realistischen nächsten Schritt.',
-            servicesCta: 'Beratung anfragen',
+            servicesCta: 'Kostenlose Beratung',
             mobilityServicesTitle: 'Mobility-Fokus',
-            serviceMobilityCheckTitle: 'Mobility Check',
-            serviceMobilityCheckText: 'Bewegungsfreiheit und sinnvolle nächste Schritte.',
-            servicePostureTitle: 'Posture & Flexibility',
-            servicePostureText: 'Haltung, Beweglichkeit und Körperkontrolle.',
-            serviceRestartTitle: 'Return to Training',
-            serviceRestartText: 'Wiedereinstieg mit Struktur und Ruhe.',
-            consultationTopicsTitle: 'Themen der Beratung',
-            serviceTrainingTitle: 'Training',
-            serviceTrainingText: 'Welche Trainingsform passt zu Level und Alltag?',
-            serviceOnlineTitle: 'Online Coaching',
-            serviceOnlineText: 'Ob flexible Online-Begleitung sinnvoll ist.',
-            serviceNutritionTitle: 'Nutrition Habits',
-            serviceNutritionText: 'Einfache Gewohnheiten, die Training unterstützen.',
             offerEyebrow: 'Kostenlose Beratung',
             offerTitle: 'Erst verstehen, dann trainieren.',
             offerText: 'In der kostenlosen Online-Beratung sprechen wir über deinen Alltag, deine Bewegungseinschränkungen, dein Trainingslevel und deinen nächsten realistischen Schritt. Danach weißt du klarer, welche Art Training zu dir passt.',
             offerPointOne: 'Keine pauschalen Versprechen',
             offerPointTwo: 'Kein Druck, direkt ein Programm zu kaufen',
             offerPointThree: 'Ein ruhiger Blick auf Ziel, Körpergefühl und Routinen',
-            offerCta: 'Kostenlose Anfrage senden',
+            offerCta: 'Kostenlose Beratung buchen',
             processEyebrow: 'Ablauf',
             processTitle: 'Von der Anfrage zum klaren nächsten Schritt.',
-            processOneTitle: 'Formular senden',
-            processOneText: 'Du beschreibst kurz dein Ziel und wie du am liebsten kontaktiert werden möchtest.',
-            processTwoTitle: 'Termin abstimmen',
-            processTwoText: 'Ihr stimmt den Termin persönlich per E-Mail ab.',
+            processOneTitle: 'Termin wählen',
+            processOneText: 'Du wählst im Kalender einen freien Termin, der dir passt.',
+            processTwoTitle: 'Bestätigung erhalten',
+            processTwoText: 'Du bekommst per E-Mail eine Bestätigung mit allen Details.',
             processThreeTitle: 'Online sprechen',
             processThreeText: 'Im Gespräch klären wir, was dich bewegt, was dich einschränkt und welche Richtung Sinn ergibt.',
             processFourTitle: 'Nächsten Schritt kennen',
@@ -105,11 +91,10 @@ document.addEventListener('DOMContentLoaded', () => {
             faqThreeQuestion: 'Brauche ich Equipment?',
             faqThreeAnswer: 'Für die erste Beratung nicht. Wenn später ein Training entsteht, wird es an dein Umfeld angepasst: Zuhause, Studio oder einfache Hilfsmittel.',
             faqFourQuestion: 'Wie buche ich aktuell einen Termin?',
-            faqFourAnswer: 'Das Formular bereitet eine E-Mail vor. Danach wird der Termin persönlich abgestimmt.',
+            faqFourAnswer: 'Wähle unten auf der Seite im Kalender einen Termin. Du bekommst danach eine Bestätigung per E-Mail.',
+            faqFiveQuestion: 'In welcher Sprache findet das Coaching statt?',
+            faqFiveAnswer: 'Auf Deutsch oder Englisch, ganz wie du möchtest. Das gilt für die Beratung, das Training und den Chat.',
             contactEyebrow: 'Kontakt',
-            contactTitle: 'Direkt erreichbar für deine erste Frage.',
-            contactEmailLabel: 'Email:',
-            contactInstagramLabel: 'Instagram:',
             bookingEyebrow: 'Online buchen',
             bookingTitle: 'Buche deine kostenlose Beratung',
             bookingLead: 'Wähle in meinem Kalender einen Termin, der dir passt.',
@@ -118,40 +103,6 @@ document.addEventListener('DOMContentLoaded', () => {
             bookingPrivacyLink: 'Mehr in der Datenschutzerklärung',
             bookingButton: 'Kalender anzeigen',
             bookingExternal: 'Calendly in neuem Tab öffnen',
-            consultEyebrow: 'Kostenlose Online-Beratung',
-            consultTitle: 'Erzähl kurz, was dich im Moment einschränkt.',
-            consultLead: 'Das Formular bereitet eine E-Mail an Tatsiana vor. So bleibt die erste Version persönlich, backend-frei und ohne Tracking.',
-            schedulingTitle: 'Persönliche Terminabstimmung',
-            schedulingText: 'Du sendest die Anfrage per E-Mail. Tatsiana meldet sich direkt zurück, damit ihr Sprache, Zeit und Online-Kanal abstimmen könnt.',
-            responseTitle: 'Nach deiner Anfrage',
-            responseOne: 'Tatsiana liest deine Nachricht und meldet sich persönlich per E-Mail.',
-            responseTwo: 'Ihr stimmt Sprache, Termin und den passenden Online-Kanal direkt ab.',
-            responseThree: 'Wenn dein E-Mail-Programm nicht öffnet, kannst du direkt an Tatsiana schreiben.',
-            responseEmailLink: 'Direkt per E-Mail schreiben',
-            formNameLabel: 'Name',
-            formNamePlaceholder: 'Dein Name',
-            formEmailLabel: 'E-Mail',
-            formEmailPlaceholder: 'dein.name@example.com',
-            formGoalLabel: 'Was möchtest du verbessern?',
-            formGoalPlaceholder: 'Bitte wählen',
-            formGoalOne: 'Mobility / Bewegungsfreiheit',
-            formGoalTwo: 'Flexibility / Beweglichkeit',
-            formGoalThree: 'Posture / Haltung',
-            formGoalFour: 'Return to training / Wiedereinstieg',
-            formMessageLabel: 'Kurze Nachricht',
-            formMessagePlaceholder: 'Was fühlt sich gerade eingeschränkt an? Was möchtest du erreichen?',
-            formPrivacyText: 'Ich habe die Datenschutzerklärung gelesen und bin damit einverstanden, dass meine Angaben zur Kontaktaufnahme verwendet werden.',
-            formSubmit: 'E-Mail vorbereiten',
-            formHelper: 'Deine Daten werden nicht auf dieser Website gespeichert.',
-            formHelperReady: 'Dein E-Mail-Programm wird geöffnet. Bitte sende die vorbereitete Nachricht dort ab.',
-            formValidationError: 'Bitte fülle alle Pflichtfelder aus und bestätige die Datenschutzerklärung.',
-            mailSubject: 'Kostenlose Online-Beratung',
-            mailIntro: 'Hallo Tatsiana, ich interessiere mich für eine kostenlose Online-Beratung.',
-            mailName: 'Name',
-            mailEmail: 'E-Mail',
-            mailGoal: 'Ziel',
-            mailMessage: 'Nachricht',
-            mailPrivacy: 'Datenschutz bestätigt',
             impressumTitle: 'Impressum',
             impressumProvider: 'Angaben gemäß § 5 DDG',
             addressPlaceholder: 'Adresse folgt',
@@ -196,31 +147,19 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         en: {
             skipLink: 'Skip to content',
-            menuOpenLabel: 'Open menu',
-            menuCloseLabel: 'Close menu',
-            navForYou: 'Who it helps',
-            navOffer: 'Consultation',
             navServices: 'My approach',
-            navAbout: 'About Tatsiana',
+            navProcess: 'The process',
+            navAbout: 'About me',
             navFaq: 'FAQ',
             navContact: 'Contact',
             navCta: 'Free consultation',
             heroEyebrow: 'Tatsiana Rukhlenko Fitness Coaching',
             heroTitle: 'Build a body that keeps up with the life you want.',
             heroLead: 'I help busy women move freely and feel strong and confident in their bodies.',
-            heroPrimary: 'Request consultation',
-            heroSecondary: 'My approach',
+            heroPrimary: 'Free consultation',
             topQuote: 'Give your body the movement it deserves and see your life change for the better.',
-            mobileCtaPrimary: 'Send request',
+            mobileCtaPrimary: 'Book a time',
             mobileCtaEmail: 'Email',
-            trustOneTitle: 'DE / EN',
-            trustOneText: 'Consultation in German and English',
-            trustTwoTitle: 'Mobility first',
-            trustTwoText: 'Flexibility, posture, and control',
-            trustThreeTitle: 'Individual',
-            trustThreeText: 'Your starting point, routine, and goals matter',
-            trustFourTitle: 'Qualifications',
-            trustFourText: 'Details will be added before launch',
             forYouEyebrow: 'Who it helps',
             forYouTitle: 'For adults who do not want to move through the day feeling stiff',
             forYouLead: 'The first step is not a hard challenge. It is a clear conversation about what limits your movement and what kind of training direction makes sense.',
@@ -230,37 +169,36 @@ document.addEventListener('DOMContentLoaded', () => {
             benefitTwoText: 'For anyone who sits a lot and wants to train with more stability, awareness, and control.',
             benefitThreeTitle: 'A safer restart',
             benefitThreeText: 'For adults returning after a break who need a calm, understandable next step.',
-            servicesEyebrow: 'My approach',
             servicesTitle: 'My approach',
+            coachingTitle: 'What’s included in the coaching',
+            coachingStartTitle: 'A personal start',
+            coachingStartText: 'A 1:1 onboarding call (30 min) to talk through where you are now and set your goals together.',
+            coachingPlanTitle: 'Training that fits you',
+            coachingPlanText: 'Individual training plans for home, alternative plans for holidays, and regular progress reviews with adjustments.',
+            coachingExercisesTitle: 'Carefully chosen exercises',
+            coachingExercisesText: 'A thorough selection of exercises based on your specific needs, combining mobility and strength training.',
+            coachingFeedbackTitle: 'Feedback and 1:1 training',
+            coachingFeedbackText: 'Feedback on your technique, live or by video, and fixed appointments for 1:1 online personal training.',
+            coachingNutritionTitle: 'Nutrition in everyday life',
+            coachingNutritionText: 'The key nutrition principles explained simply, help putting them into practice and with your questions, plus recipe ideas.',
+            coachingSupportTitle: 'Support every day',
+            coachingSupportText: 'Daily chat support and a weekly check-in in the app: looking back, new weekly goals, and feedback, with a 10-minute call when needed.',
             servicesLead: 'In the free consultation, we look at mobility, posture, control, and your realistic next step. I will show you how to approach fitness and nutrition in an effective, healthy and fun way.',
-            servicesCta: 'Request consultation',
+            servicesCta: 'Free consultation',
             mobilityServicesTitle: 'Mobility focus',
-            serviceMobilityCheckTitle: 'Mobility Check',
-            serviceMobilityCheckText: 'Freedom of movement and useful next steps.',
-            servicePostureTitle: 'Posture & Flexibility',
-            servicePostureText: 'Posture, flexibility, and body control.',
-            serviceRestartTitle: 'Return to Training',
-            serviceRestartText: 'A structured, calm restart after a break.',
-            consultationTopicsTitle: 'Consultation topics',
-            serviceTrainingTitle: 'Training',
-            serviceTrainingText: 'Which training style fits your level and routine?',
-            serviceOnlineTitle: 'Online Coaching',
-            serviceOnlineText: 'Whether flexible online support makes sense.',
-            serviceNutritionTitle: 'Nutrition Habits',
-            serviceNutritionText: 'Simple habits that support your training.',
             offerEyebrow: 'Free consultation',
             offerTitle: 'Understand first. Train second.',
             offerText: 'In the free online consultation, we talk about your routine, movement limitations, training level, and next realistic step. After that, you will have a clearer idea of what kind of training fits you.',
             offerPointOne: 'No generic promises',
             offerPointTwo: 'No pressure to buy a program immediately',
             offerPointThree: 'A calm look at goals, body awareness, and routines',
-            offerCta: 'Send free request',
+            offerCta: 'Book free consultation',
             processEyebrow: 'Process',
             processTitle: 'From request to a clear next step.',
-            processOneTitle: 'Send the form',
-            processOneText: 'You briefly describe your goal and how you prefer to be contacted.',
-            processTwoTitle: 'Choose a time',
-            processTwoText: 'You arrange the appointment personally by email.',
+            processOneTitle: 'Choose a time',
+            processOneText: 'You pick a free slot in the calendar that suits you.',
+            processTwoTitle: 'Get a confirmation',
+            processTwoText: 'You receive a confirmation with all the details by email.',
             processThreeTitle: 'Talk online',
             processThreeText: 'In the call, we clarify what moves you, what limits you, and which direction makes sense.',
             processFourTitle: 'Know the next step',
@@ -281,11 +219,10 @@ document.addEventListener('DOMContentLoaded', () => {
             faqThreeQuestion: 'Do I need equipment?',
             faqThreeAnswer: 'Not for the first consultation. If training is developed later, it can be adapted to your setting: home, gym, or simple tools.',
             faqFourQuestion: 'How do I book a time right now?',
-            faqFourAnswer: 'The form prepares an email. The appointment is arranged personally after that.',
+            faqFourAnswer: 'Choose a time in the calendar at the bottom of the page. You will receive a confirmation by email.',
+            faqFiveQuestion: 'In which language is the coaching?',
+            faqFiveAnswer: 'In German or English, whichever you prefer. This applies to the consultation, the training, and the chat.',
             contactEyebrow: 'Contact',
-            contactTitle: 'Reach out directly with your first question.',
-            contactEmailLabel: 'Email:',
-            contactInstagramLabel: 'Instagram:',
             bookingEyebrow: 'Book online',
             bookingTitle: 'Book your free consultation',
             bookingLead: 'Choose a time that suits you in my calendar.',
@@ -294,40 +231,6 @@ document.addEventListener('DOMContentLoaded', () => {
             bookingPrivacyLink: 'More in the privacy policy',
             bookingButton: 'Show calendar',
             bookingExternal: 'Open Calendly in a new tab',
-            consultEyebrow: 'Free online consultation',
-            consultTitle: 'Briefly tell me what limits you right now.',
-            consultLead: 'The form prepares an email to Tatsiana. This keeps the first version personal, backend-free, and tracking-free.',
-            schedulingTitle: 'Personal scheduling',
-            schedulingText: 'You send the request by email. Tatsiana replies directly so you can agree on language, time, and online channel.',
-            responseTitle: 'After your request',
-            responseOne: 'Tatsiana reads your message and replies personally by email.',
-            responseTwo: 'You agree on language, appointment time, and the right online channel directly.',
-            responseThree: 'If your email app does not open, you can write to Tatsiana directly.',
-            responseEmailLink: 'Write directly by email',
-            formNameLabel: 'Name',
-            formNamePlaceholder: 'Your name',
-            formEmailLabel: 'Email',
-            formEmailPlaceholder: 'your.name@example.com',
-            formGoalLabel: 'What would you like to improve?',
-            formGoalPlaceholder: 'Please choose',
-            formGoalOne: 'Mobility / freedom of movement',
-            formGoalTwo: 'Flexibility',
-            formGoalThree: 'Posture',
-            formGoalFour: 'Return to training',
-            formMessageLabel: 'Short message',
-            formMessagePlaceholder: 'What feels limited right now? What would you like to achieve?',
-            formPrivacyText: 'I have read the privacy policy and agree that my details may be used to contact me.',
-            formSubmit: 'Prepare email',
-            formHelper: 'Your data is not stored on this website.',
-            formHelperReady: 'Your email app is opening. Please send the prepared message there.',
-            formValidationError: 'Please complete all required fields and confirm the privacy policy.',
-            mailSubject: 'Free online consultation',
-            mailIntro: 'Hello Tatsiana, I am interested in a free online consultation.',
-            mailName: 'Name',
-            mailEmail: 'Email',
-            mailGoal: 'Goal',
-            mailMessage: 'Message',
-            mailPrivacy: 'Privacy confirmed',
             impressumTitle: 'Imprint',
             impressumProvider: 'Information according to Section 5 DDG',
             addressPlaceholder: 'Address to be added',
@@ -372,13 +275,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    const menuButton = document.querySelector('.menu-toggle');
-    const siteNav = document.querySelector('.site-nav');
     const languageButtons = document.querySelectorAll('[data-lang-switch]');
-    const consultationLinks = document.querySelectorAll('a[href="#consultation"]');
-    const consultationForm = document.querySelector('#consultation-form');
-    const consultationSection = document.querySelector('#consultation');
-    const formHelper = document.querySelector('#form-helper');
+    const bookingLinks = document.querySelectorAll('a[href="#booking"]');
+    const bookingSection = document.querySelector('#booking');
 
     function getInitialLanguage() {
         let savedLanguage = null;
@@ -442,89 +341,25 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function closeMobileMenu() {
-        if (!menuButton || !siteNav) {
-            return;
-        }
-
-        document.body.classList.remove('menu-open');
-        siteNav.classList.remove('is-open');
-        menuButton.classList.remove('is-open');
-        menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.setAttribute('aria-label', translations[getInitialLanguage()].menuOpenLabel);
-    }
-
-    function toggleMobileMenu() {
-        if (!menuButton || !siteNav) {
-            return;
-        }
-
-        const isOpen = siteNav.classList.toggle('is-open');
-        document.body.classList.toggle('menu-open', isOpen);
-        menuButton.classList.toggle('is-open', isOpen);
-        menuButton.setAttribute('aria-expanded', String(isOpen));
-
-        const language = getInitialLanguage();
-        const labelKey = isOpen ? 'menuCloseLabel' : 'menuOpenLabel';
-        menuButton.setAttribute('aria-label', translations[language][labelKey]);
-    }
-
-    function scrollToConsultation(event) {
+    function scrollToBooking(event) {
         /*
             Native anchor scrolling is kept as the no-JavaScript fallback.
             With JavaScript enabled, this explicit scroll is more reliable for
             fixed mobile CTAs and still respects the CSS scroll-padding-top.
         */
-        if (!consultationSection) {
+        if (!bookingSection) {
             return;
         }
 
         event.preventDefault();
-        closeMobileMenu();
 
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        consultationSection.scrollIntoView({
+        bookingSection.scrollIntoView({
             block: 'start',
             behavior: prefersReducedMotion ? 'auto' : 'smooth'
         });
 
-        history.pushState(null, '', '#consultation');
-    }
-
-    function buildMailtoUrl(formData, language) {
-        const dictionary = translations[language] || translations[defaultLanguage];
-        const subject = encodeURIComponent(dictionary.mailSubject);
-        const bodyLines = [
-            dictionary.mailIntro,
-            '',
-            `${dictionary.mailName}: ${formData.get('name')}`,
-            `${dictionary.mailEmail}: ${formData.get('email')}`,
-            `${dictionary.mailGoal}: ${formData.get('goal')}`,
-            '',
-            `${dictionary.mailMessage}:`,
-            formData.get('message'),
-            '',
-            `${dictionary.mailPrivacy}: yes`
-        ];
-
-        return `mailto:${contactEmail}?subject=${subject}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
-    }
-
-    function handleFormSubmit(event) {
-        event.preventDefault();
-
-        if (!consultationForm.checkValidity()) {
-            const language = getInitialLanguage();
-            formHelper.textContent = translations[language].formValidationError;
-            consultationForm.reportValidity();
-            return;
-        }
-
-        const language = getInitialLanguage();
-        const formData = new FormData(consultationForm);
-        formHelper.textContent = translations[language].formHelperReady;
-
-        window.location.href = buildMailtoUrl(formData, language);
+        history.pushState(null, '', '#booking');
     }
 
     function initializeRevealAnimation() {
@@ -549,49 +384,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function initializeMobileConversionBar() {
         /*
-            The sticky mobile CTA should help while the form is off-screen.
-            Once the visitor reaches the consultation section, we hide the bar so it
-            does not cover form fields or the submit button on small screens.
+            The sticky mobile CTA should help while the booking calendar is off-screen.
+            Once the visitor reaches the booking section, we hide the bar so it
+            does not cover the calendar on small screens.
         */
-        if (!consultationSection || !('IntersectionObserver' in window)) {
+        if (!bookingSection || !('IntersectionObserver' in window)) {
             return;
         }
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
-                document.body.classList.toggle('consultation-in-view', entry.isIntersecting);
+                document.body.classList.toggle('booking-in-view', entry.isIntersecting);
             });
         }, {
             rootMargin: '0px 0px -40% 0px',
             threshold: 0.01
         });
 
-        observer.observe(consultationSection);
-    }
-
-    if (menuButton && siteNav) {
-        menuButton.addEventListener('click', toggleMobileMenu);
-
-        siteNav.querySelectorAll('a').forEach((link) => {
-            link.addEventListener('click', closeMobileMenu);
-        });
+        observer.observe(bookingSection);
     }
 
     languageButtons.forEach((button) => {
         button.addEventListener('click', () => {
             translatePage(button.dataset.langSwitch);
             saveLanguageChoice(button.dataset.langSwitch);
-            closeMobileMenu();
         });
     });
 
-    consultationLinks.forEach((link) => {
-        link.addEventListener('click', scrollToConsultation);
+    bookingLinks.forEach((link) => {
+        link.addEventListener('click', scrollToBooking);
     });
-
-    if (consultationForm && formHelper) {
-        consultationForm.addEventListener('submit', handleFormSubmit);
-    }
 
     /*
         The hero lines move with SVG <animate>, which the CSS reduced-motion

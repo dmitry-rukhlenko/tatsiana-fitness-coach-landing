@@ -21,23 +21,26 @@ Avoid:
 
 Use the existing CSS variables in `style.css` as the single source of truth.
 
-The palette is the beige background, two warm neutrals for large surfaces,
-and the two teal colors of the logo (`#BCF7F3` and `#1D6964`) for small
-accents only. Do not use purple or lavender anywhere. Do not fill large
-sections or big cards with teal or aqua: use the neutrals for those. Text
-uses the near-black of the logo letter, without a purple tint.
+The palette is the beige background, two warm neutrals and one very light aqua
+(`#F4FFFE`, almost white) only for the booking calendar box, and the two teal colors of the
+logo (`#BCF7F3` and `#1D6964`) for small accents only. Do not use purple or
+lavender anywhere. Do not fill large sections or big cards with the stronger
+teal or aqua: use the neutrals or the very light aqua for those. Mix the
+surface colors so neighbouring sections do not all look the same. Text uses
+the near-black of the logo letter, without a purple tint.
 
 | Token | Value | Use |
 |---|---:|---|
-| `--color-bg` | `#FAF7F2` | Page background and soft icon circles |
-| `--color-neutral` | `#FAF8EE` | Light neutral surface: services card, process steps, about section, contact strip |
-| `--color-sand` | `#F0ECDF` | Deeper neutral surface: offer section, consultation section, legal warning |
+| `--color-bg` | `#FFFDF3` | Page background and soft icon circles |
+| `--color-neutral` | `#FAF8EE` | Light neutral surface: services card ("My approach") |
+| `--color-sand` | `#F0ECDF` | Deeper neutral surface: offer section, legal warning |
+| `--color-mist` | `#F4FFFE` | Very light aqua surface: only the booking section (calendar box) |
 | `--color-aqua` | `#BCF7F3` | Small accents only: icon circles, hover states, hero lines, mobile email button |
-| `--color-teal` | `#1D6964` | Primary buttons, section labels, active language, list dots, focus rings |
+| `--color-teal` | `#1D6964` | Primary buttons, menu band, section labels, active language, list dots, focus rings |
 | `--color-text` | `#14292A` | Primary text (logo letter color) |
 | `--color-muted` | `#4D5E5E` | Secondary text |
 | `--color-line` | `rgba(20, 41, 42, 0.12)` | Dividers and quiet borders |
-| `--color-white` | `#FFFFFF` | Cards and form surfaces |
+| `--color-white` | `#FFFFFF` | Cards: process steps, about section, contact strip |
 | `--color-deep` | `#1D6964` | Skip link |
 
 ## Typography
@@ -61,6 +64,23 @@ uses the near-black of the logo letter, without a purple tint.
 ## Layout
 
 - Main container: `--container: 1160px`.
+- Section order: hero, My approach (`#services`), who it helps (`#for-you`),
+  consultation (`#offer`), process, about, FAQ, booking calendar, contact.
+- The menu is always visible, with no menu button. It has five items: My
+  approach / Mein Ansatz (`#services`), The process / Der Ablauf (`#process`),
+  About me / Über mich (`#about`), FAQ (`#faq`), and the Free consultation /
+  Kostenlose Beratung button (`#booking`). From 981px up it sits in one row
+  next to the logo. On smaller screens the header has two rows: logo and
+  language on top, the menu centred below (on phones in two short rows).
+  `--header-height` is set to the full header height for each screen size, so
+  menu links do not scroll a section under the header.
+- Only the menu has a teal background (`#1D6964`, the button color), so it
+  stands out; the logo part of the header keeps the page color. On wide
+  screens the menu is a rounded teal band next to the logo. On smaller screens
+  the menu row is a teal band across the full screen width. Menu links are
+  white and turn aqua on hover, with a growing aqua underline. The "Free
+  consultation" item is a white pill with teal text that turns aqua on hover.
+  This is the one deliberate exception to "no large teal areas".
 - Mobile gutters should keep the page inside the viewport. No horizontal scroll.
 - Use CSS Grid for multi-column sections and switch to one column on mobile.
 - Let the first viewport show the hero and a hint of the next section.
@@ -76,13 +96,15 @@ uses the near-black of the logo letter, without a purple tint.
   trainer. It is real, translated text (`aboutQuote`) in white, with an aqua
   line on the left. A dark filter (`#14292A`) is strongest behind the text and
   fades toward the bottom. Keep the quote short so it stays above the feet.
-- A separate quote (`topQuote`) sits just below the two hero buttons, in the
-  text column. It is left-aligned and teal, with an aqua line on the left like
-  the photo quote. Do not put it on the hero photo or above the headline.
-- The hero also contains the four info blocks. On desktop, the text and blocks
-  are on the left and the photo is on the right. On tablets (641–980px), the
-  text is on top, with the blocks on the left and the photo on the right. On
-  phones, the order is text, photo, blocks.
+- A separate quote (`topQuote`, class `top-quote`) sits at the top of the "My
+  approach" card (`#services`), in place of a small section label and above
+  the heading. It is left-aligned and teal, with an aqua line on the left like
+  the photo quote. It appears only once on the page.
+- The hero has no info blocks (they were removed as redundant with "My
+  approach"). It has the label, headline, intro text and one button,
+  "Kostenlose Beratung" / "Free consultation" (`.hero-cta`), directly under
+  the intro text. From 641px up, the text and button are on the left and the
+  photo is on the right. On phones, the order is text, button, photo.
 - The other photos (services, offer, about) also keep their vertical 2:3 shape
   on every screen. Limit their width, not their height: up to 340px on
   desktop, 320px on tablets, and 280px on phones. Do not give photo frames a
@@ -95,8 +117,8 @@ uses the near-black of the logo letter, without a purple tint.
 - Primary buttons use dark background and white text.
 - Secondary buttons use a light surface and a quiet border.
 - Buttons should have visible hover, focus, and active states.
-- Button text should describe the action, for example `Beratung anfragen` or `Prepare email`.
-- On mobile, the primary consultation action may stay reachable in a compact bottom bar until the visitor reaches the form.
+- Button text should describe the action, for example `Beratung anfragen` or `Termin buchen`.
+- On mobile, the primary booking action may stay reachable in a compact bottom bar until the visitor reaches the booking calendar.
 
 ### Cards And Tiles
 
@@ -106,12 +128,40 @@ uses the near-black of the logo letter, without a purple tint.
 - Use rounded corners, but avoid over-rounding cards.
 - Use hover lift and a small zoom only when it helps the user understand interactivity or focus.
 
-### Forms
+### Process
 
-- Every input needs a visible label.
-- Required fields use native HTML validation.
-- The MVP form uses `mailto:` and must explain that no data is stored on the website.
-- Always provide a direct email fallback near the form.
+- The four process steps must read as a sequence, not as four separate cards.
+  Each step has a filled teal number circle, and one thin teal line connects
+  the circles like a timeline. No arrows: they were tried and rejected.
+- From 981px up, the steps stand in one row, with the numbers on a horizontal
+  line above the cards. On smaller screens, the cards stack in one column, and
+  the numbers sit on a vertical line to the left of the cards.
+
+### What's Included In The Coaching
+
+- In the "My approach" card, under the heading and the short intro text, the
+  subheading "Das ist im Coaching enthalten" / "What's included in the
+  coaching" introduces six soft cards: personal start 🤝, training plans 📋,
+  exercise selection (mobility and strength) 💪, feedback and 1:1 training 🎥,
+  nutrition 🥗, daily support 💬. The "Free consultation" button follows
+  them.
+- The cards keep the style of the former consultation-topic cards: almost
+  white, rounded, a round icon circle in the page color that turns aqua on
+  hover, a bold title and a short text, and a small lift on hover. They stand
+  in two columns (three rows). If the number of cards becomes odd, the last
+  card spans both columns automatically. On phones they stack in one column.
+- Do not add session lengths or frequencies for the 1:1 training until
+  Tatsiana confirms them.
+
+### Booking
+
+- There is no contact form on the site. Visitors book the free consultation
+  through the Calendly calendar in `#booking` at the bottom of the page.
+- Every consultation button (header, hero, services, offer, mobile bar) links
+  to `#booking`.
+- Email stays available as a fallback in the contact section and the footer.
+- If a form is added again, every input needs a visible label and required
+  fields use native HTML validation.
 
 ### Legal
 
@@ -154,8 +204,8 @@ uses the near-black of the logo letter, without a purple tint.
 
 - Desktop and mobile layouts have no horizontal overflow.
 - DE/EN switching updates all visible text.
-- The consultation form validates required fields.
-- The mailto message contains name, email, goal, message, and privacy confirmation.
+- All consultation buttons scroll to the booking calendar.
+- On a first visit, nothing loads from Calendly until "Show calendar" is clicked.
 - No analytics, pixels, Google Fonts, or cookie banner are loaded.
 - The only third-party widget is the Calendly booking calendar in `#booking`.
   On a first visit nothing from Calendly loads: no requests, no cookies. It

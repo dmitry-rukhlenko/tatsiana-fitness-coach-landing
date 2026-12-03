@@ -14,7 +14,7 @@
     <meta property="og:description" content="Mehr Bewegungsfreiheit, bessere Körperkontrolle und ein Trainingsansatz, der zu deinem Alltag passt.">
     <meta property="og:image" content="images/tatsiana-hero.jpg">
     <meta property="og:type" content="website">
-    <meta name="theme-color" content="#FAF7F2">
+    <meta name="theme-color" content="#FFFDF3">
     <link rel="icon" href="images/logo.png" type="image/png">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -32,21 +32,13 @@
                 <span class="brand-name" lang="en">Tatsi in motion</span>
             </a>
 
-            <!-- The aria-expanded value is updated in script.js when the mobile menu opens. -->
-            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n-aria-label="menuOpenLabel">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-
+            <!-- The menu is always visible: no menu button, on every screen size. -->
             <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-                <a href="#for-you" data-i18n="navForYou">Für wen</a>
-                <a href="#offer" data-i18n="navOffer">Beratung</a>
-                <a href="#services" data-i18n="navServices">Leistungen</a>
-                <a href="#about" data-i18n="navAbout">Über Tatsiana</a>
+                <a href="#services" data-i18n="navServices">Mein Ansatz</a>
+                <a href="#process" data-i18n="navProcess">Der Ablauf</a>
+                <a href="#about" data-i18n="navAbout">Über mich</a>
                 <a href="#faq" data-i18n="navFaq">FAQ</a>
-                <a href="#contact" data-i18n="navContact">Kontakt</a>
-                <a class="nav-cta" href="#consultation" data-i18n="navCta">Kostenlose Beratung</a>
+                <a class="nav-cta" href="#booking" data-i18n="navCta">Kostenlose Beratung</a>
             </nav>
 
             <!--
@@ -110,41 +102,82 @@
                 <p class="eyebrow" data-i18n="heroEyebrow">Tatsiana Rukhlenko Fitness Coaching</p>
                 <h1 data-i18n="heroTitle">Freier bewegen. Stärker trainieren. Besser fühlen.</h1>
                 <p class="hero-lead" data-i18n="heroLead">Kostenlose Online-Beratung für Erwachsene, die mehr Bewegungsfreiheit, bessere Haltung und ein Training suchen, das wirklich in den Alltag passt.</p>
-                <div class="hero-actions">
-                    <a class="button button-primary" href="#consultation" data-i18n="heroPrimary">Beratung anfragen</a>
-                    <a class="button button-secondary" href="#process" data-i18n="heroSecondary">So läuft es ab</a>
+                <div class="hero-cta">
+                    <a class="button button-primary" href="#booking" data-i18n="heroPrimary">Kostenlose Beratung</a>
                 </div>
-                <blockquote class="top-quote">
-                    <p data-i18n="topQuote">Gib deinem Körper die Bewegung, die er verdient, und erlebe, wie sich dein Leben zum Besseren verändert.</p>
-                </blockquote>
             </div>
 
             <div class="hero-media reveal" aria-label="Tatsiana Rukhlenko portrait">
                 <img src="images/tatsiana-hero.jpg" width="1200" height="1800" fetchpriority="high" alt="Tatsiana Rukhlenko steht in Sportkleidung im warmen Abendlicht auf einer Wiese.">
             </div>
+        </section>
 
-            <section class="info-tiles" aria-label="Key coaching details">
-                <article class="info-tile reveal">
-                    <span class="tile-icon" aria-hidden="true">🧘</span>
-                    <h3 data-i18n="trustTwoTitle">Mobility first</h3>
-                    <p data-i18n="trustTwoText">Beweglichkeit, Haltung und Kontrolle</p>
-                </article>
-                <article class="info-tile reveal">
-                    <span class="tile-icon" aria-hidden="true">✨</span>
-                    <h3 data-i18n="trustThreeTitle">Individuell</h3>
-                    <p data-i18n="trustThreeText">Dein Startpunkt, Alltag und Ziel zählen</p>
-                </article>
-                <article class="info-tile reveal">
-                    <span class="tile-icon" aria-hidden="true">🎓</span>
-                    <h3 data-i18n="trustFourTitle">Qualifikationen</h3>
-                    <p data-i18n="trustFourText">Details folgen vor dem Launch</p>
-                </article>
-                <article class="info-tile reveal">
-                    <span class="tile-icon" aria-hidden="true">🌍</span>
-                    <h3 data-i18n="trustOneTitle">DE / EN</h3>
-                    <p data-i18n="trustOneText">Beratung auf Deutsch und Englisch</p>
-                </article>
-            </section>
+        <section class="content-section services-section" id="services">
+            <div class="services-layout">
+                <div class="services-feature-media reveal" aria-hidden="true">
+                    <img src="images/tatsiana-mobility.jpg" width="933" height="1400" loading="lazy" alt="">
+                </div>
+
+                <div class="services-feature reveal">
+                    <div class="services-feature-copy">
+                        <blockquote class="top-quote">
+                            <p data-i18n="topQuote">Gib deinem Körper die Bewegung, die er verdient, und erlebe, wie sich dein Leben zum Besseren verändert.</p>
+                        </blockquote>
+                        <h2 data-i18n="servicesTitle">Meine Leistungen</h2>
+                        <p data-i18n="servicesLead">In der kostenlosen Beratung schauen wir auf Beweglichkeit, Haltung, Kontrolle und deinen realistischen nächsten Schritt.</p>
+                    </div>
+
+                    <div class="coaching-included">
+                        <h3 data-i18n="coachingTitle">Das ist im Coaching enthalten</h3>
+                        <div class="coaching-list">
+                            <article class="coaching-item">
+                                <span class="coaching-icon" aria-hidden="true">🤝</span>
+                                <div>
+                                    <h4 data-i18n="coachingStartTitle">Persönlicher Start</h4>
+                                    <p data-i18n="coachingStartText">1:1-Onboarding-Call (30 Min.): Wir besprechen deine Ausgangssituation und setzen gemeinsam deine Ziele.</p>
+                                </div>
+                            </article>
+                            <article class="coaching-item">
+                                <span class="coaching-icon" aria-hidden="true">📋</span>
+                                <div>
+                                    <h4 data-i18n="coachingPlanTitle">Training, das zu dir passt</h4>
+                                    <p data-i18n="coachingPlanText">Individuelle Trainingspläne für zu Hause, Alternativpläne für den Urlaub und regelmäßige Fortschrittsanalysen mit Anpassungen.</p>
+                                </div>
+                            </article>
+                            <article class="coaching-item">
+                                <span class="coaching-icon" aria-hidden="true">💪</span>
+                                <div>
+                                    <h4 data-i18n="coachingExercisesTitle">Gezielte Übungsauswahl</h4>
+                                    <p data-i18n="coachingExercisesText">Sorgfältig ausgewählte Übungen für deine individuellen Bedürfnisse, die Mobility- und Krafttraining verbinden.</p>
+                                </div>
+                            </article>
+                            <article class="coaching-item">
+                                <span class="coaching-icon" aria-hidden="true">🎥</span>
+                                <div>
+                                    <h4 data-i18n="coachingFeedbackTitle">Feedback und 1:1-Training</h4>
+                                    <p data-i18n="coachingFeedbackText">Feedback zu deiner Übungsausführung, live oder per Video, und feste Termine für Online-Personal-Training 1:1.</p>
+                                </div>
+                            </article>
+                            <article class="coaching-item">
+                                <span class="coaching-icon" aria-hidden="true">🥗</span>
+                                <div>
+                                    <h4 data-i18n="coachingNutritionTitle">Ernährung im Alltag</h4>
+                                    <p data-i18n="coachingNutritionText">Die wichtigsten Ernährungsgrundsätze verständlich erklärt, Hilfe bei der Umsetzung und bei deinen Fragen, dazu Rezeptideen.</p>
+                                </div>
+                            </article>
+                            <article class="coaching-item">
+                                <span class="coaching-icon" aria-hidden="true">💬</span>
+                                <div>
+                                    <h4 data-i18n="coachingSupportTitle">Begleitung jeden Tag</h4>
+                                    <p data-i18n="coachingSupportText">Täglicher Chat-Support und ein wöchentlicher Check-in in der App: Rückblick, neue Wochenziele und Feedback, bei Bedarf als 10-minütiges Gespräch.</p>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <a class="button button-primary" href="#booking" data-i18n="servicesCta">Kostenlose Beratung</a>
+                </div>
+            </div>
         </section>
 
         <section class="content-section" id="for-you">
@@ -173,69 +206,6 @@
             </div>
         </section>
 
-        <section class="content-section services-section" id="services">
-            <div class="services-layout">
-                <div class="services-feature-media reveal" aria-hidden="true">
-                    <img src="images/tatsiana-mobility.jpg" width="933" height="1400" loading="lazy" alt="">
-                </div>
-
-                <div class="services-feature reveal">
-                    <div class="services-feature-copy">
-                        <p class="eyebrow" data-i18n="servicesEyebrow">Leistungen</p>
-                        <h2 data-i18n="servicesTitle">Meine Leistungen</h2>
-                        <p data-i18n="servicesLead">In der kostenlosen Beratung schauen wir auf Beweglichkeit, Haltung, Kontrolle und deinen realistischen nächsten Schritt.</p>
-                    </div>
-
-                    <div class="services-menu" aria-label="Consultation topics">
-                        <article class="service-topic">
-                            <span class="service-topic-icon" aria-hidden="true">🔎</span>
-                            <div>
-                                <h4 data-i18n="serviceMobilityCheckTitle">Mobility Check</h4>
-                                <p data-i18n="serviceMobilityCheckText">Bewegungsfreiheit und sinnvolle nächste Schritte.</p>
-                            </div>
-                        </article>
-                        <article class="service-topic">
-                            <span class="service-topic-icon" aria-hidden="true">🧍</span>
-                            <div>
-                                <h4 data-i18n="servicePostureTitle">Posture & Flexibility</h4>
-                                <p data-i18n="servicePostureText">Haltung, Beweglichkeit und Körperkontrolle.</p>
-                            </div>
-                        </article>
-                        <article class="service-topic">
-                            <span class="service-topic-icon" aria-hidden="true">🌱</span>
-                            <div>
-                                <h4 data-i18n="serviceRestartTitle">Return to Training</h4>
-                                <p data-i18n="serviceRestartText">Wiedereinstieg mit Struktur und Ruhe.</p>
-                            </div>
-                        </article>
-                        <article class="service-topic">
-                            <span class="service-topic-icon" aria-hidden="true">🏋️</span>
-                            <div>
-                                <h4 data-i18n="serviceTrainingTitle">Training</h4>
-                                <p data-i18n="serviceTrainingText">Welche Trainingsform passt zu Level und Alltag?</p>
-                            </div>
-                        </article>
-                        <article class="service-topic">
-                            <span class="service-topic-icon" aria-hidden="true">💻</span>
-                            <div>
-                                <h4 data-i18n="serviceOnlineTitle">Online Coaching</h4>
-                                <p data-i18n="serviceOnlineText">Ob flexible Online-Begleitung sinnvoll ist.</p>
-                            </div>
-                        </article>
-                        <article class="service-topic">
-                            <span class="service-topic-icon" aria-hidden="true">🥗</span>
-                            <div>
-                                <h4 data-i18n="serviceNutritionTitle">Nutrition Habits</h4>
-                                <p data-i18n="serviceNutritionText">Einfache Gewohnheiten, die Training unterstützen.</p>
-                            </div>
-                        </article>
-                    </div>
-
-                    <a class="button button-primary" href="#consultation" data-i18n="servicesCta">Beratung anfragen</a>
-                </div>
-            </div>
-        </section>
-
         <section class="split-section section-panel" id="offer">
             <div class="split-copy reveal">
                 <p class="eyebrow" data-i18n="offerEyebrow">Kostenlose Beratung</p>
@@ -246,7 +216,7 @@
                     <li data-i18n="offerPointTwo">Kein Druck, direkt ein Programm zu kaufen</li>
                     <li data-i18n="offerPointThree">Ein ruhiger Blick auf Ziel, Körpergefühl und Routinen</li>
                 </ul>
-                <a class="button button-primary" href="#consultation" data-i18n="offerCta">Kostenlose Anfrage senden</a>
+                <a class="button button-primary" href="#booking" data-i18n="offerCta">Kostenlose Beratung buchen</a>
             </div>
             <div class="split-media reveal">
                 <img src="images/tatsiana-offer.jpg" width="2000" height="3000" loading="lazy" alt="Tatsiana Rukhlenko sitzt draußen auf einer Steinmauer und macht eine Mobility-Übung.">
@@ -262,13 +232,13 @@
             <div class="process-grid">
                 <article class="process-step reveal">
                     <span>1</span>
-                    <h3 data-i18n="processOneTitle">Formular senden</h3>
-                    <p data-i18n="processOneText">Du beschreibst kurz dein Ziel und wie du am liebsten kontaktiert werden möchtest.</p>
+                    <h3 data-i18n="processOneTitle">Termin wählen</h3>
+                    <p data-i18n="processOneText">Du wählst im Kalender einen freien Termin, der dir passt.</p>
                 </article>
                 <article class="process-step reveal">
                     <span>2</span>
-                    <h3 data-i18n="processTwoTitle">Termin abstimmen</h3>
-                    <p data-i18n="processTwoText">Ihr stimmt den Termin persönlich per E-Mail ab.</p>
+                    <h3 data-i18n="processTwoTitle">Bestätigung erhalten</h3>
+                    <p data-i18n="processTwoText">Du bekommst per E-Mail eine Bestätigung mit allen Details.</p>
                 </article>
                 <article class="process-step reveal">
                     <span>3</span>
@@ -323,80 +293,13 @@
                 </details>
                 <details class="faq-item reveal">
                     <summary data-i18n="faqFourQuestion">Wie buche ich aktuell einen Termin?</summary>
-                    <p data-i18n="faqFourAnswer">Das Formular bereitet eine E-Mail vor. Danach wird der Termin persönlich abgestimmt.</p>
+                    <p data-i18n="faqFourAnswer">Wähle unten auf der Seite im Kalender einen Termin. Du bekommst danach eine Bestätigung per E-Mail.</p>
+                </details>
+                <details class="faq-item reveal">
+                    <summary data-i18n="faqFiveQuestion">In welcher Sprache findet das Coaching statt?</summary>
+                    <p data-i18n="faqFiveAnswer">Auf Deutsch oder Englisch, ganz wie du möchtest. Das gilt für die Beratung, das Training und den Chat.</p>
                 </details>
             </div>
-        </section>
-
-        <section class="contact-panel section-panel reveal" id="contact" aria-label="Contact details">
-            <div class="contact-panel-heading">
-                <p class="eyebrow" data-i18n="contactEyebrow">Kontakt</p>
-                <h2 data-i18n="contactTitle">Direkt erreichbar für deine erste Frage.</h2>
-            </div>
-            <div class="contact-list">
-                <a class="contact-row" href="mailto:tatsiana.rukhlenko@gmail.com">
-                    <span aria-hidden="true">📧</span>
-                    <strong data-i18n="contactEmailLabel">Email:</strong>
-                    <em>tatsiana.rukhlenko@gmail.com</em>
-                </a>
-                <a class="contact-row" href="https://www.instagram.com/tatsi_ru/" target="_blank" rel="noopener noreferrer">
-                    <span aria-hidden="true">📸</span>
-                    <strong data-i18n="contactInstagramLabel">Instagram:</strong>
-                    <em>@tatsi_ru</em>
-                </a>
-            </div>
-        </section>
-
-        <section class="consultation-section" id="consultation">
-            <div class="consultation-copy reveal">
-                <p class="eyebrow" data-i18n="consultEyebrow">Kostenlose Online-Beratung</p>
-                <h2 data-i18n="consultTitle">Erzähl kurz, was dich im Moment einschränkt.</h2>
-                <p data-i18n="consultLead">Das Formular bereitet eine E-Mail an Tatsiana vor. So bleibt die erste Version persönlich, backend-frei und ohne Tracking.</p>
-                <div class="scheduling-note">
-                    <strong data-i18n="schedulingTitle">Persönliche Terminabstimmung</strong>
-                    <span data-i18n="schedulingText">Du sendest die Anfrage per E-Mail. Tatsiana meldet sich direkt zurück, damit ihr Sprache, Zeit und Online-Kanal abstimmen könnt.</span>
-                </div>
-                <div class="response-card">
-                    <strong data-i18n="responseTitle">Nach deiner Anfrage</strong>
-                    <ul>
-                        <li data-i18n="responseOne">Tatsiana liest deine Nachricht und meldet sich persönlich per E-Mail.</li>
-                        <li data-i18n="responseTwo">Ihr stimmt Sprache, Termin und den passenden Online-Kanal direkt ab.</li>
-                        <li data-i18n="responseThree">Wenn dein E-Mail-Programm nicht öffnet, kannst du direkt an Tatsiana schreiben.</li>
-                    </ul>
-                    <a href="mailto:tatsiana.rukhlenko@gmail.com" data-i18n="responseEmailLink">Direkt per E-Mail schreiben</a>
-                </div>
-            </div>
-
-            <form class="consultation-form reveal" id="consultation-form">
-                <div class="form-row">
-                    <label for="name" data-i18n="formNameLabel">Name</label>
-                    <input id="name" name="name" type="text" autocomplete="name" required data-i18n-placeholder="formNamePlaceholder" placeholder="Dein Name">
-                </div>
-                <div class="form-row">
-                    <label for="email" data-i18n="formEmailLabel">E-Mail</label>
-                    <input id="email" name="email" type="email" autocomplete="email" required data-i18n-placeholder="formEmailPlaceholder" placeholder="dein.name@example.com">
-                </div>
-                <div class="form-row">
-                    <label for="goal" data-i18n="formGoalLabel">Was möchtest du verbessern?</label>
-                    <select id="goal" name="goal" required>
-                        <option value="" data-i18n="formGoalPlaceholder">Bitte wählen</option>
-                        <option value="Mobility / Bewegungsfreiheit" data-i18n="formGoalOne">Mobility / Bewegungsfreiheit</option>
-                        <option value="Flexibility / Beweglichkeit" data-i18n="formGoalTwo">Flexibility / Beweglichkeit</option>
-                        <option value="Posture / Haltung" data-i18n="formGoalThree">Posture / Haltung</option>
-                        <option value="Return to training / Wiedereinstieg" data-i18n="formGoalFour">Return to training / Wiedereinstieg</option>
-                    </select>
-                </div>
-                <div class="form-row">
-                    <label for="message" data-i18n="formMessageLabel">Kurze Nachricht</label>
-                    <textarea id="message" name="message" rows="5" required data-i18n-placeholder="formMessagePlaceholder" placeholder="Was fühlt sich gerade eingeschränkt an? Was möchtest du erreichen?"></textarea>
-                </div>
-                <label class="privacy-check">
-                    <input id="privacy" name="privacy" type="checkbox" required>
-                    <span data-i18n="formPrivacyText">Ich habe die Datenschutzerklärung gelesen und bin damit einverstanden, dass meine Angaben zur Kontaktaufnahme verwendet werden.</span>
-                </label>
-                <button class="button button-primary button-full" type="submit" data-i18n="formSubmit">E-Mail vorbereiten</button>
-                <p class="form-helper" id="form-helper" role="status" data-i18n="formHelper">Deine Daten werden nicht auf dieser Website gespeichert.</p>
-            </form>
         </section>
 
         <!--
@@ -422,6 +325,40 @@
                 </div>
             </div>
         </section>
+
+        <section class="contact-panel section-panel reveal" id="contact" aria-label="Contact details">
+            <div class="contact-panel-heading">
+                <p class="eyebrow" data-i18n="contactEyebrow">Kontakt</p>
+            </div>
+            <div class="contact-list">
+                <!-- Icons are drawn in the page, so nothing loads from an icon service or Instagram. -->
+                <a class="contact-row" href="mailto:coaching@tatsi-in-motion.com">
+                    <span class="contact-icon contact-icon-line" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg>
+                    </span>
+                    <em>coaching@tatsi-in-motion.com</em>
+                </a>
+                <a class="contact-row" href="https://www.instagram.com/tatsi_in_motion/" target="_blank" rel="noopener noreferrer" aria-label="Instagram tatsi_in_motion">
+                    <span class="contact-icon contact-icon-instagram" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <defs>
+                                <radialGradient id="instagram-gradient" cx="0.3" cy="1.07" r="1.15">
+                                    <stop offset="0" stop-color="#FFDD55"/>
+                                    <stop offset="0.1" stop-color="#FFDD55"/>
+                                    <stop offset="0.5" stop-color="#FF543E"/>
+                                    <stop offset="1" stop-color="#C837AB"/>
+                                </radialGradient>
+                            </defs>
+                            <rect width="24" height="24" rx="6.5" fill="url(#instagram-gradient)"/>
+                            <rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
+                            <circle cx="12" cy="12" r="3.3" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
+                            <circle cx="15.9" cy="8.1" r="0.95" fill="#FFFFFF"/>
+                        </svg>
+                    </span>
+                    <em>tatsi_in_motion</em>
+                </a>
+            </div>
+        </section>
     </main>
 
     <!--
@@ -429,9 +366,9 @@
         This compact bottom bar keeps the main conversion action reachable on touch screens.
     -->
     <aside class="mobile-conversion-bar" aria-label="Mobile consultation actions">
-        <a class="mobile-conversion-primary" href="#consultation" data-i18n="mobileCtaPrimary">Anfrage senden</a>
-        <a class="mobile-conversion-secondary" href="mailto:tatsiana.rukhlenko@gmail.com" aria-label="Email Tatsiana Rukhlenko">
-            <span aria-hidden="true">📧</span>
+        <a class="mobile-conversion-primary" href="#booking" data-i18n="mobileCtaPrimary">Termin buchen</a>
+        <a class="mobile-conversion-secondary" href="mailto:coaching@tatsi-in-motion.com" aria-label="Email Tatsiana Rukhlenko">
+            <svg class="mobile-email-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg>
             <span data-i18n="mobileCtaEmail">Email</span>
         </a>
     </aside>
@@ -444,8 +381,8 @@
         <nav aria-label="Footer navigation">
             <a href="impressum.html" data-i18n="footerImpressum">Impressum</a>
             <a href="impressum.html#privacy" data-i18n="footerPrivacy">Datenschutz</a>
-            <a href="mailto:tatsiana.rukhlenko@gmail.com">Email</a>
-            <a href="https://www.instagram.com/tatsi_ru/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="mailto:coaching@tatsi-in-motion.com">Email</a>
+            <a href="https://www.instagram.com/tatsi_in_motion/" target="_blank" rel="noopener noreferrer">Instagram</a>
         </nav>
     </footer>
 
