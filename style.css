@@ -455,21 +455,27 @@ p {
     font-weight: 820;
 }
 
+/* "Who it helps": five benefits as one calm white list, each with a teal
+   check mark in an aqua circle, separated by thin lines. */
 .situation-panel {
     display: grid;
     gap: 0;
+    max-width: 880px;
     overflow: hidden;
+    margin: 0;
     border-radius: var(--radius-lg);
     background: rgba(255, 255, 255, 0.82);
     box-shadow: var(--shadow-card);
+    list-style: none;
+    padding: 8px 32px;
 }
 
 .situation-item {
     display: grid;
-    grid-template-columns: 64px minmax(180px, 0.42fr) minmax(0, 1fr);
-    gap: 22px;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 18px;
     align-items: center;
-    padding: 28px;
+    padding: 18px 0;
 }
 
 .situation-item + .situation-item {
@@ -479,38 +485,59 @@ p {
 .situation-icon {
     display: grid;
     place-items: center;
-    width: 52px;
-    height: 52px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     background: var(--color-aqua);
-    color: var(--color-text);
-    font-size: 1.4rem;
-    font-weight: 820;
+    color: var(--color-teal);
 }
 
-.situation-item h3,
+.situation-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
 .situation-item p {
-    margin-bottom: 0;
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+    .situation-panel {
+        padding: 4px 20px;
+    }
+
+    .situation-item {
+        grid-template-columns: 34px minmax(0, 1fr);
+        gap: 14px;
+        align-items: start;
+        padding: 16px 0;
+    }
+
+    .situation-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .situation-icon svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .situation-item p {
+        font-size: 1rem;
+        padding-top: 4px;
+    }
 }
 
 /* The process reads as a sequence: teal step numbers sit on one thin teal
-   line above the cards (on smaller screens, the line runs down the left). */
+   line that runs down the left of the cards (see "The process" below). */
 .process-grid {
     position: relative;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 24px;
-    padding-top: 66px;
-}
-
-.process-grid::before {
-    content: "";
-    position: absolute;
-    top: 20px;
-    left: 21px;
-    right: calc((100% - 72px) / 4 - 21px);
-    height: 2px;
-    border-radius: 2px;
-    background: var(--color-teal);
 }
 
 .process-step {
@@ -560,7 +587,7 @@ p {
 
 .services-layout {
     display: grid;
-    grid-template-columns: minmax(240px, 0.4fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 18px;
     align-items: stretch;
 }
@@ -581,8 +608,15 @@ p {
     gap: 18px;
 }
 
+/* Small teal label "My approach", then the promise as the big heading. */
+.services-feature-copy .eyebrow {
+    margin: 0 0 -8px;
+}
+
 .services-feature-copy h2 {
+    max-width: 780px;
     margin-bottom: 0;
+    text-wrap: pretty;
 }
 
 .services-feature-copy p:not(.eyebrow) {
@@ -593,22 +627,6 @@ p {
 .services-feature-copy .button {
     width: fit-content;
     margin-top: 8px;
-}
-
-.services-feature-media {
-    align-self: start;
-    /* Same 2:3 shape as the photo, so nothing is cropped. */
-    width: min(100%, 340px);
-    aspect-ratio: 2 / 3;
-    overflow: hidden;
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-card);
-}
-
-.services-feature-media img {
-    height: 100%;
-    object-fit: cover;
-    object-position: 30% 45%;
 }
 
 .services-feature > .button {
@@ -625,10 +643,6 @@ p {
     align-items: center;
     padding: 58px;
     background: var(--color-sand);
-}
-
-#offer {
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.6fr);
 }
 
 .about-section {
@@ -658,7 +672,7 @@ p {
     object-position: 52% 45%;
 }
 
-#offer .split-media img {
+.process-media img {
     transform: scale(1.12);
     transform-origin: 58% 42%;
 }
@@ -667,99 +681,16 @@ p {
     object-position: 48% 48%;
 }
 
-/* Quote on the about photo. The dark filter is strongest behind the text. */
-.about-media {
-    position: relative;
-    container-type: inline-size;
-}
-
-.about-media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        180deg,
-        rgba(20, 41, 42, 0.86) 0%,
-        rgba(20, 41, 42, 0.74) 26%,
-        rgba(20, 41, 42, 0.22) 58%,
-        rgba(20, 41, 42, 0.14) 100%
-    );
-    pointer-events: none;
-}
-
-.photo-quote {
-    position: absolute;
-    top: 24px;
-    right: 22px;
-    left: 22px;
-    z-index: 1;
-    margin: 0;
-    border-left: 3px solid var(--color-aqua);
-    padding-left: 14px;
-}
-
-.photo-quote p {
-    margin: 0;
-    color: var(--color-white);
-    /* The text size follows the photo width, so the quote stays on two lines. */
-    font-family: var(--font-script);
-    font-size: clamp(0.9rem, 6.6cqw, 1.4rem);
-    font-weight: 700;
-    line-height: 1.25;
-    quotes: auto;
-}
-
-/* The browser picks the right quotation marks for German or English. */
-.photo-quote p::before {
-    content: open-quote;
-}
-
-.photo-quote p::after {
-    content: close-quote;
-}
-
-@media (max-width: 640px) {
-    .photo-quote {
-        top: 18px;
-        right: 16px;
-        left: 16px;
-        padding-left: 12px;
-    }
-}
-
-/* Quote in the about section, below the heading, with an aqua line like the
-   photo quote. */
-.top-quote {
-    /* Uses the full width of the text column. */
-    margin: 0 0 22px;
-    border-left: 3px solid var(--color-aqua);
-    padding: 2px 0 2px 16px;
-}
-
-.top-quote p {
-    margin: 0;
-    color: var(--color-teal);
-    font-family: var(--font-script);
-    font-size: clamp(1.55rem, 2.4vw, 1.95rem);
-    font-weight: 700;
-    line-height: 1.3;
-    quotes: auto;
-    /* Avoids a single word alone on the last line. */
-    text-wrap: pretty;
-}
-
-.top-quote p::before {
-    content: open-quote;
-}
-
-.top-quote p::after {
-    content: close-quote;
-}
-
 .split-copy,
 .about-copy {
     max-width: 580px;
     min-width: 0;
+}
+
+/* The About heading is a full sentence, so it is a bit smaller than other headings. */
+.about-copy h2 {
+    font-size: clamp(1.45rem, 3vw, 2.1rem);
+    text-wrap: pretty;
 }
 
 .check-list {
@@ -833,10 +764,17 @@ p {
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: var(--color-bg);
-    font-size: 1.45rem;
+    /* A light aqua tint, so the icon circle stands out from the card. */
+    background: rgba(188, 247, 243, 0.5);
+    color: var(--color-teal);
     line-height: 1;
     transition: transform var(--transition), background-color var(--transition);
+}
+
+/* Simple teal line icons (drawn in index.html), instead of emojis. */
+.coaching-icon svg {
+    width: 24px;
+    height: 24px;
 }
 
 .coaching-item:hover .coaching-icon,
@@ -857,18 +795,48 @@ p {
     font-size: 0.98rem;
 }
 
-.placeholder-note {
+/* Qualifications in "About me": a soft box with a short list, each item with
+   a small teal dot. Two columns where there is room. */
+.qualifications {
     display: grid;
-    gap: 6px;
+    gap: 12px;
     margin-top: 26px;
     border: 1px solid var(--color-line);
     border-radius: var(--radius-md);
     background: rgba(255, 255, 255, 0.5);
-    padding: 18px;
+    padding: 18px 20px;
 }
 
-.placeholder-note span {
+.qualification-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.qualification-list li {
+    position: relative;
+    padding-left: 22px;
     color: var(--color-muted);
+}
+
+.qualification-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-teal);
+}
+
+@media (max-width: 480px) {
+    .qualification-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 /* FAQ --------------------------------------------------------------------- */
@@ -912,27 +880,24 @@ p {
 
 /* Consultation form ------------------------------------------------------- */
 
-/* Compact contact strip at the bottom, below the booking calendar:
-   label, email and Instagram in one line (stacked on small screens). */
-.contact-panel {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 36px;
-    align-items: center;
-    margin-top: 24px;
-    border: 1px solid var(--color-line);
-    background: var(--color-white);
-    padding: 18px 32px;
+/* Direct contact inside the booking block, below the booking text:
+   a short question, then email and Instagram stacked, separated by a thin line. */
+.booking-contact {
+    margin-top: 28px;
+    border-top: 1px solid var(--color-line);
+    padding-top: 22px;
 }
 
-.contact-panel-heading .eyebrow {
-    margin-bottom: 0;
+.booking-contact-label {
+    margin: 0 0 10px;
+    color: var(--color-muted);
+    font-size: 0.95rem;
 }
 
 .contact-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 28px;
+    display: grid;
+    gap: 6px;
+    margin-left: -8px;
 }
 
 /* Icon and value only: the logo already says what each link is. */
@@ -1031,6 +996,8 @@ p {
 
 /* Calendly booking -------------------------------------------------------- */
 
+/* One block for everything about getting in touch: text and direct contact
+   on the left, the calendar box on the right (stacked on phones). */
 .booking-section {
     display: grid;
     gap: 28px;
@@ -1040,11 +1007,46 @@ p {
     padding: 56px;
 }
 
+@media (min-width: 861px) {
+    .booking-section {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: 48px;
+        align-items: center;
+    }
+
+    /* Once loaded, the calendar needs the full width of the block. The text
+       then uses the full width too, with the direct contact on the right. */
+    .booking-embed.is-loaded {
+        grid-column: 1 / -1;
+    }
+
+    .booking-section:has(.booking-embed.is-loaded) .booking-copy {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        column-gap: 48px;
+        align-items: end;
+    }
+
+    .booking-section:has(.booking-embed.is-loaded) .booking-copy > :not(.booking-contact) {
+        grid-column: 1;
+    }
+
+    .booking-section:has(.booking-embed.is-loaded) .booking-contact {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+        margin-top: 0;
+        border-top: 0;
+        border-left: 1px solid var(--color-line);
+        padding: 0 0 0 32px;
+    }
+}
+
 .booking-copy h2 {
     margin-bottom: 10px;
 }
 
-.booking-copy p:last-child {
+.booking-copy > p:not(.eyebrow) {
     margin-bottom: 0;
 }
 
@@ -1179,29 +1181,46 @@ p {
     margin-top: 24px;
 }
 
+/* Small, calm footer right under the booking block: name and tagline on the
+   left, legal links on the right. */
 .site-footer {
     display: flex;
     justify-content: space-between;
-    gap: 24px;
-    align-items: flex-start;
+    gap: 8px 24px;
+    align-items: center;
+    margin-top: 32px;
     border-top: 1px solid var(--color-line);
-    padding: 28px 0 38px;
+    color: var(--color-muted);
+    font-size: 0.92rem;
+    padding: 20px 4px 32px;
+}
+
+.site-footer strong {
+    color: var(--color-text);
+    font-size: 1rem;
 }
 
 .site-footer p {
-    margin: 4px 0 0;
+    margin: 2px 0 0;
 }
 
 .site-footer nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 20px;
 }
 
 .site-footer a {
     color: var(--color-muted);
     font-weight: 650;
     text-decoration: none;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+    color: var(--color-teal);
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 /* Mobile conversion bar --------------------------------------------------- */
@@ -1324,20 +1343,18 @@ p {
 /* Photos zoom in a little inside their rounded frame. */
 .hero-media img,
 .split-media img,
-.about-media img,
-.services-feature-media img {
+.about-media img {
     transition: transform 700ms ease;
 }
 
 @media (hover: hover) {
     .hero-media:hover img,
     .split-media:hover img,
-    .about-media:hover img,
-    .services-feature-media:hover img {
+    .about-media:hover img {
         transform: scale(1.05);
     }
 
-    #offer .split-media:hover img {
+    .process-media:hover img {
         transform: scale(1.17);
     }
 
@@ -1482,12 +1499,7 @@ p {
     .hero,
     .split-section,
     .about-section,
-    .contact-panel,
     .legal-page-content {
-        grid-template-columns: 1fr;
-    }
-
-    #offer {
         grid-template-columns: 1fr;
     }
 
@@ -1507,49 +1519,13 @@ p {
     }
 
     .split-media,
-    .about-media,
-    .services-feature-media {
+    .about-media {
         justify-self: center;
         width: min(100%, 320px);
     }
 
-    .situation-panel,
-    .process-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .services-layout {
         grid-template-columns: 1fr;
-    }
-
-    .services-feature-media {
-        order: 2;
-    }
-
-    .services-feature {
-        order: 1;
-    }
-
-    .situation-panel {
-        gap: 18px;
-        overflow: visible;
-        background: transparent;
-        box-shadow: none;
-    }
-
-    .situation-item {
-        grid-template-columns: 56px minmax(0, 1fr);
-        border-radius: var(--radius-md);
-        background: rgba(255, 255, 255, 0.82);
-        box-shadow: var(--shadow-card);
-    }
-
-    .situation-item + .situation-item {
-        border-top: 0;
-    }
-
-    .situation-item p {
-        grid-column: 2;
     }
 
     .split-section,
@@ -1631,22 +1607,17 @@ p {
     }
 
     .split-media,
-    .about-media,
-    .services-feature-media {
+    .about-media {
         width: min(100%, 280px);
     }
 
     .site-footer {
         flex-direction: column;
+        align-items: flex-start;
     }
 
     .button {
         width: 100%;
-    }
-
-    .situation-panel,
-    .process-grid {
-        grid-template-columns: 1fr;
     }
 
     .services-feature {
@@ -1674,16 +1645,6 @@ p {
 
     .legal-page-nav {
         display: none;
-    }
-
-    .contact-panel {
-        gap: 6px;
-        padding: 16px 18px;
-    }
-
-    .contact-list {
-        flex-direction: column;
-        gap: 6px;
     }
 
     .contact-row {
@@ -1755,24 +1716,64 @@ p {
     padding-top: 4px;
 }
 
+/* The label and headline are a separate block, so the flowing lines can sit
+   between the headline and the intro text. */
+.hero-heading {
+    min-width: 0;
+}
+
+/* Phones: label and headline, intro text with button, then the photo. */
+@media (max-width: 640px) {
+    .hero {
+        row-gap: 0;
+    }
+
+    .hero-heading {
+        padding-top: 42px;
+    }
+
+    .hero .hero-copy {
+        padding: 0 0 10px;
+    }
+
+    .hero-media {
+        margin-top: 36px;
+    }
+}
+
 /*
-    From 641px up there is room for two columns. Phones are too narrow, so
-    they keep the simple order: text with button, then the photo.
+    From 641px up: the photo is on the right. On the left, next to it, are the
+    label, headline and intro text, then the flowing lines (placed by script.js),
+    then the button. The left block is centred beside the photo.
 */
 @media (min-width: 641px) {
     .hero {
-        grid-template-areas: "copy media";
-        align-items: center;
+        grid-template-areas:
+            "heading media"
+            "copy media";
+        align-items: start;
+        row-gap: 0;
+        min-height: 0;
+        padding-top: 40px;
     }
 
-    .hero-copy {
+    .hero-heading {
+        grid-area: heading;
+        align-self: end;
+    }
+
+    /* The space above the button is where the flowing lines go. */
+    .hero .hero-copy {
         grid-area: copy;
+        align-self: start;
         min-height: 0;
-        padding: 20px 0;
+        padding: 110px 0 0;
     }
 
     .hero-media {
         grid-area: media;
+        align-self: center;
+        margin: 12px 0;
     }
 }
 
@@ -1783,59 +1784,112 @@ p {
         column-gap: 24px;
     }
 
+    .hero .hero-copy {
+        padding-top: 80px;
+    }
+
     .hero-media {
         justify-self: end;
     }
 }
 
-/* About layout: the photo sits at the top of the section ------------------- */
+/* About layout: the small round portrait sits beside the text --------------- */
 
 .about-section {
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: start;
 }
 
-/* Wider tablets: text on the left, photo at the top right. */
-@media (min-width: 761px) and (max-width: 980px) {
+/* Tablets: text on the left, portrait on the right. */
+@media (max-width: 980px) {
     .about-section {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+        grid-template-columns: minmax(0, 1fr) auto;
         gap: 28px;
     }
 }
 
-/* Phones and small tablets: photo first, then the text. */
+/* Phones and small tablets: the portrait sits on the right, next to the label
+   and the heading. The paragraphs below use the full width. "display:
+   contents" lets the text parts take part in the section grid directly. */
 @media (max-width: 760px) {
+    .about-section {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "eyebrow photo"
+            "title photo"
+            "text text";
+        column-gap: 20px;
+        row-gap: 0;
+    }
+
+    .about-copy {
+        display: contents;
+    }
+
+    .about-copy > .eyebrow {
+        grid-area: eyebrow;
+        align-self: end;
+    }
+
+    .about-copy > h2 {
+        grid-area: title;
+    }
+
+    .about-copy > :not(.eyebrow):not(h2) {
+        grid-column: 1 / -1;
+    }
+
     .about-media {
-        order: -1;
+        grid-area: photo;
+        align-self: center;
     }
 }
 
-/* Tablets and phones: the steps stack in one column. The numbers sit on a
-   line that runs down the left side, next to their cards. */
+/* The process: the four steps stand under each other on every screen
+   (Tatsiana's choice), with the stone-wall photo on the right. The numbers
+   sit on a line that runs down the left side, next to their cards. */
+.process-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 384px;
+    gap: 56px;
+    align-items: center;
+}
+
+.process-grid {
+    grid-template-columns: 1fr;
+    padding-top: 0;
+    padding-left: 62px;
+}
+
+.process-step span {
+    top: 22px;
+    left: -62px;
+}
+
+.process-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 64px;
+    bottom: -46px;
+    left: -42px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--color-teal);
+}
+
+/* Tablets: a little less space between the steps and the photo. */
 @media (max-width: 980px) {
-    .process-grid {
-        grid-template-columns: 1fr;
-        padding-top: 0;
-        padding-left: 62px;
+    .process-layout {
+        grid-template-columns: minmax(0, 1fr) 344px;
+        gap: 36px;
     }
+}
 
-    .process-grid::before {
-        display: none;
-    }
-
-    .process-step span {
-        top: 22px;
-        left: -62px;
-    }
-
-    .process-step:not(:last-child)::after {
-        content: "";
-        position: absolute;
-        top: 64px;
-        bottom: -46px;
-        left: -42px;
-        width: 2px;
-        border-radius: 2px;
-        background: var(--color-teal);
+/* Phones and small tablets: the photo goes below the steps, centred. */
+@media (max-width: 760px) {
+    .process-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 48px;
     }
 }
 
@@ -1843,5 +1897,110 @@ p {
 @media (max-width: 640px) {
     .coaching-list {
         grid-template-columns: 1fr;
+    }
+}
+
+/* Photo styles --------------------------------------------------------------
+   All large photos share one frame: two opposite corners strongly rounded,
+   two slightly, and a thin teal line around the photo at a small distance.
+   The frames keep the 2:3 shape of the photos, so heads, hands and feet are
+   never cropped. The sizes differ, so the page does not feel repetitive.
+   The about photo is the exception: a round portrait of the face. */
+
+.hero-media,
+.process-media {
+    border-radius: 140px 18px 140px 18px;
+    outline: 2px solid var(--color-teal);
+    outline-offset: 10px;
+    box-shadow: none;
+}
+
+/* The hero photo is a plain upright rectangle with small, equal corners
+   (Tatsiana's choice), with the same thin teal line around it. */
+.hero-media {
+    border-radius: var(--radius-md);
+}
+
+.hero-media {
+    width: min(calc(100% - 24px), 400px);
+}
+
+.process-media {
+    width: min(calc(100% - 24px), 360px);
+}
+
+/* About: a round portrait. The photo is enlarged inside the circle, so the
+   face and shoulders fill it. */
+.about-media {
+    justify-self: center;
+    width: 180px;
+    margin: 10px 10px 0;
+    aspect-ratio: auto;
+    overflow: visible;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.about-portrait {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    outline: 2px solid var(--color-teal);
+    outline-offset: 10px;
+    background: var(--color-sand);
+}
+
+.about-portrait img {
+    position: absolute;
+    top: -80%;
+    left: -100%;
+    width: 300%;
+    max-width: none;
+    height: auto;
+    object-fit: fill;
+}
+
+/* Tablets: all photos a little smaller, still in different sizes. */
+@media (max-width: 980px) {
+    .hero-media {
+        width: min(calc(100% - 24px), 340px);
+    }
+
+    .process-media {
+        width: min(calc(100% - 24px), 320px);
+    }
+
+    .about-media {
+        width: 150px;
+    }
+}
+
+/* Phones: slightly smaller corners and frame distance. */
+@media (max-width: 640px) {
+    .hero-media,
+    .process-media {
+        outline-offset: 8px;
+    }
+
+    .process-media {
+        border-radius: 110px 16px 110px 16px;
+    }
+
+    .hero-media {
+        width: min(calc(100% - 20px), 300px);
+    }
+
+    .process-media {
+        width: min(calc(100% - 20px), 290px);
+    }
+
+    .about-media {
+        width: 110px;
+        margin: 8px 8px 0;
+    }
+
+    .about-portrait {
+        outline-offset: 6px;
     }
 }

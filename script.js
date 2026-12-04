@@ -29,42 +29,33 @@ document.addEventListener('DOMContentLoaded', () => {
             heroTitle: 'Freier bewegen. Stärker trainieren. Besser fühlen.',
             heroLead: 'Kostenlose Online-Beratung für Erwachsene, die mehr Bewegungsfreiheit, bessere Haltung und ein Training suchen, das wirklich in den Alltag passt.',
             heroPrimary: 'Kostenlose Beratung',
-            topQuote: 'Gib deinem Körper die Bewegung, die er verdient, und erlebe, wie sich dein Leben zum Besseren verändert.',
             mobileCtaPrimary: 'Termin buchen',
             mobileCtaEmail: 'Email',
             forYouEyebrow: 'Für wen',
-            forYouTitle: 'Für Erwachsene, die sich nicht mehr steif durch den Tag bewegen wollen.',
-            forYouLead: 'Der erste Schritt ist keine harte Challenge. Es ist ein klares Gespräch darüber, was dich im Alltag einschränkt und welche Trainingsrichtung sinnvoll ist.',
-            benefitOneTitle: 'Mehr Bewegungs\u00ADfreiheit',
-            benefitOneText: 'Für Menschen, die sich im Rücken, in Hüfte, Schultern oder Nacken oft eingeschränkt fühlen.',
-            benefitTwoTitle: 'Bessere Haltung',
-            benefitTwoText: 'Für alle, die viel sitzen und wieder stabiler, aufrechter und bewusster trainieren möchten.',
-            benefitThreeTitle: 'Sicherer Wiedereinstieg',
-            benefitThreeText: 'Für Erwachsene, die nach einer Pause wieder anfangen wollen und einen ruhigen, nachvollziehbaren Plan brauchen.',
-            servicesTitle: 'Meine Leistungen',
-            coachingTitle: 'Das ist im Coaching enthalten',
+            forYouTitle: 'Keine Lust mehr, dich von deinem Körper ausbremsen zu lassen?',
+            forYouLead: 'Mit mir an deiner Seite kannst du:',
+            benefit1: 'Einen gesunden, starken Rücken bekommen und langes Sitzen ausgleichen',
+            benefit2: 'Deine Haltung verbessern und dich in deinem Körper selbstbewusster fühlen',
+            benefit3: 'Muskeln aufbauen, die deinem Körper helfen, sich als Ganzes zu bewegen',
+            benefit4: 'Deinem Körper vertrauen lernen und Freude an Bewegung erleben',
+            benefit5: 'Alles machen, was du liebst, ohne dich von deinem Körper eingeschränkt zu fühlen',
+            servicesTitle: 'Mein Ansatz',
+            coachingTitle: 'Davon profitierst du:',
             coachingStartTitle: 'Persönlicher Start',
             coachingStartText: '1:1-Onboarding-Call (30 Min.): Wir besprechen deine Ausgangssituation und setzen gemeinsam deine Ziele.',
             coachingPlanTitle: 'Training, das zu dir passt',
             coachingPlanText: 'Individuelle Trainingspläne für zu Hause, Alternativpläne für den Urlaub und regelmäßige Fortschrittsanalysen mit Anpassungen.',
-            coachingExercisesTitle: 'Gezielte Übungsauswahl',
+            coachingExercisesTitle: 'Sorgfältig ausgewählter Trainingsplan',
             coachingExercisesText: 'Sorgfältig ausgewählte Übungen für deine individuellen Bedürfnisse, die Mobility- und Krafttraining verbinden.',
             coachingFeedbackTitle: 'Feedback und 1:1-Training',
             coachingFeedbackText: 'Feedback zu deiner Übungsausführung, live oder per Video, und feste Termine für Online-Personal-Training 1:1.',
-            coachingNutritionTitle: 'Ernährung im Alltag',
-            coachingNutritionText: 'Die wichtigsten Ernährungsgrundsätze verständlich erklärt, Hilfe bei der Umsetzung und bei deinen Fragen, dazu Rezeptideen.',
-            coachingSupportTitle: 'Begleitung jeden Tag',
+            coachingNutritionTitle: 'Ernährung leicht gemacht',
+            coachingNutritionText: 'Gemeinsam legen wir deine Ernährungsziele fest. Du bekommst einfache Tools, um sie im Blick zu behalten, und leicht umsetzbare Tipps auf Basis deiner Ernährungsanalyse.',
+            coachingSupportTitle: 'Tägliche Begleitung und Motivation',
             coachingSupportText: 'Täglicher Chat-Support und ein wöchentlicher Check-in in der App: Rückblick, neue Wochenziele und Feedback, bei Bedarf als 10-minütiges Gespräch.',
-            servicesLead: 'In der kostenlosen Beratung schauen wir auf Beweglichkeit, Haltung, Kontrolle und deinen realistischen nächsten Schritt.',
+            servicesLead: 'Ich zeige dir, wie du Fitness und Ernährung effektiv, gesund und mit Freude angehst.',
             servicesCta: 'Kostenlose Beratung',
             mobilityServicesTitle: 'Mobility-Fokus',
-            offerEyebrow: 'Kostenlose Beratung',
-            offerTitle: 'Erst verstehen, dann trainieren.',
-            offerText: 'In der kostenlosen Online-Beratung sprechen wir über deinen Alltag, deine Bewegungseinschränkungen, dein Trainingslevel und deinen nächsten realistischen Schritt. Danach weißt du klarer, welche Art Training zu dir passt.',
-            offerPointOne: 'Keine pauschalen Versprechen',
-            offerPointTwo: 'Kein Druck, direkt ein Programm zu kaufen',
-            offerPointThree: 'Ein ruhiger Blick auf Ziel, Körpergefühl und Routinen',
-            offerCta: 'Kostenlose Beratung buchen',
             processEyebrow: 'Ablauf',
             processTitle: 'Von der Anfrage zum klaren nächsten Schritt.',
             processOneTitle: 'Termin wählen',
@@ -75,13 +66,17 @@ document.addEventListener('DOMContentLoaded', () => {
             processThreeText: 'Im Gespräch klären wir, was dich bewegt, was dich einschränkt und welche Richtung Sinn ergibt.',
             processFourTitle: 'Nächsten Schritt kennen',
             processFourText: 'Du bekommst eine klare Empfehlung, ohne medizinische Diagnose oder unrealistische Versprechen.',
-            aboutEyebrow: 'Über Tatsiana',
-            aboutTitle: 'Training soll sich nach mehr Freiheit anfühlen, nicht nach mehr Druck.',
-            aboutTextOne: 'Tatsiana Rukhlenko arbeitet mit Menschen, die ihren Körper wieder bewusster bewegen möchten: stärker, flexibler und mit mehr Vertrauen in alltägliche Bewegung.',
-            aboutTextTwo: 'Die Beratung ist der Startpunkt. Sie hilft, Ziele zu sortieren, Einschränkungen vorsichtig einzuordnen und einen Trainingsweg zu finden, der nicht überfordert.',
+            aboutEyebrow: 'Über mich',
+            aboutTitle: 'Gib deinem Körper die Bewegung, die er verdient, und erlebe, wie sich dein Leben zum Besseren verändert.',
+            aboutTextOne: 'Viele Jahre lang habe ich gegen meinen Körper trainiert statt mit ihm: zu intensiv, zu oft, ohne genug Erholung, ohne klare Struktur und ohne auf meine Ernährung zu achten.',
+            aboutTextTwo: 'Die Ausbildung zur zertifizierten Personal Trainerin hat meinen Blick darauf verändert. Ich habe gelernt, effektiv, gesund und mit Freude zu trainieren: mit weniger Quälerei, aber mehr Spaß und besseren Ergebnissen.',
+            aboutTextThree: '2025 habe ich Calisthenics für mich entdeckt, und es ist schnell meine liebste Form des Krafttrainings geworden. Damit fühle ich mich stark und selbstbewusst in meinem Körper. Zusammen mit gezieltem Mobility-Training kann ich mich heute frei bewegen und habe mir einen Körper aufgebaut, auf den ich mich verlassen kann.',
+            aboutTextFour: 'Genau dabei möchte ich auch dich unterstützen.',
             certTitle: 'Qualifikationen',
-            certText: 'Zertifikate und genaue Ausbildungsdetails folgen vor dem öffentlichen Launch.',
-            aboutQuote: 'Ein Körper, der mit deinem Leben Schritt hält.',
+            certPersonal: 'Personal Trainerin',
+            certGroup: 'Group-Fitness-Trainerin',
+            certPilates: 'Pilates-Trainerin',
+            certZumba: 'Zumba-Instructorin',
             faqEyebrow: 'FAQ',
             faqTitle: 'Häufige Fragen vor der ersten Beratung.',
             faqOneQuestion: 'Ist das nur für sportliche Menschen?',
@@ -94,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
             faqFourAnswer: 'Wähle unten auf der Seite im Kalender einen Termin. Du bekommst danach eine Bestätigung per E-Mail.',
             faqFiveQuestion: 'In welcher Sprache findet das Coaching statt?',
             faqFiveAnswer: 'Auf Deutsch oder Englisch, ganz wie du möchtest. Das gilt für die Beratung, das Training und den Chat.',
-            contactEyebrow: 'Kontakt',
+            contactEyebrow: 'Lieber direkt schreiben?',
             bookingEyebrow: 'Online buchen',
             bookingTitle: 'Buche deine kostenlose Beratung',
             bookingLead: 'Wähle in meinem Kalender einen Termin, der dir passt.',
@@ -157,42 +152,33 @@ document.addEventListener('DOMContentLoaded', () => {
             heroTitle: 'Build a body that keeps up with the life you want.',
             heroLead: 'I help busy women move freely and feel strong and confident in their bodies.',
             heroPrimary: 'Free consultation',
-            topQuote: 'Give your body the movement it deserves and see your life change for the better.',
             mobileCtaPrimary: 'Book a time',
             mobileCtaEmail: 'Email',
             forYouEyebrow: 'Who it helps',
-            forYouTitle: 'For adults who do not want to move through the day feeling stiff',
-            forYouLead: 'The first step is not a hard challenge. It is a clear conversation about what limits your movement and what kind of training direction makes sense.',
-            benefitOneTitle: 'More freedom of movement',
-            benefitOneText: 'For people who often feel restricted in the back, hips, shoulders, or neck.',
-            benefitTwoTitle: 'Better posture',
-            benefitTwoText: 'For anyone who sits a lot and wants to train with more stability, awareness, and control.',
-            benefitThreeTitle: 'A safer restart',
-            benefitThreeText: 'For adults returning after a break who need a calm, understandable next step.',
+            forYouTitle: 'Tired of feeling held back by your body?',
+            forYouLead: 'Working with me will help you:',
+            benefit1: 'Get a healthy, strong back and counteract long hours of sitting',
+            benefit2: 'Improve your posture and feel more confident in your body',
+            benefit3: 'Build muscles that help your body move together as a whole',
+            benefit4: 'Learn to trust your body and find joy in movement',
+            benefit5: 'Do all the activities you love without feeling restricted by your body',
             servicesTitle: 'My approach',
-            coachingTitle: 'What’s included in the coaching',
+            coachingTitle: 'You will benefit from:',
             coachingStartTitle: 'A personal start',
             coachingStartText: 'A 1:1 onboarding call (30 min) to talk through where you are now and set your goals together.',
             coachingPlanTitle: 'Training that fits you',
             coachingPlanText: 'Individual training plans for home, alternative plans for holidays, and regular progress reviews with adjustments.',
-            coachingExercisesTitle: 'Carefully chosen exercises',
+            coachingExercisesTitle: 'Carefully chosen training plan',
             coachingExercisesText: 'A thorough selection of exercises based on your specific needs, combining mobility and strength training.',
             coachingFeedbackTitle: 'Feedback and 1:1 training',
             coachingFeedbackText: 'Feedback on your technique, live or by video, and fixed appointments for 1:1 online personal training.',
-            coachingNutritionTitle: 'Nutrition in everyday life',
-            coachingNutritionText: 'The key nutrition principles explained simply, help putting them into practice and with your questions, plus recipe ideas.',
-            coachingSupportTitle: 'Support every day',
+            coachingNutritionTitle: 'Nutrition made easy',
+            coachingNutritionText: 'Together we set your nutrition goals. You get simple tools to track them and easy-to-apply changes based on your nutrition analysis.',
+            coachingSupportTitle: 'Daily support and motivation',
             coachingSupportText: 'Daily chat support and a weekly check-in in the app: looking back, new weekly goals, and feedback, with a 10-minute call when needed.',
-            servicesLead: 'In the free consultation, we look at mobility, posture, control, and your realistic next step. I will show you how to approach fitness and nutrition in an effective, healthy and fun way.',
+            servicesLead: 'I will show you how to approach fitness and nutrition in an effective, healthy and fun way.',
             servicesCta: 'Free consultation',
             mobilityServicesTitle: 'Mobility focus',
-            offerEyebrow: 'Free consultation',
-            offerTitle: 'Understand first. Train second.',
-            offerText: 'In the free online consultation, we talk about your routine, movement limitations, training level, and next realistic step. After that, you will have a clearer idea of what kind of training fits you.',
-            offerPointOne: 'No generic promises',
-            offerPointTwo: 'No pressure to buy a program immediately',
-            offerPointThree: 'A calm look at goals, body awareness, and routines',
-            offerCta: 'Book free consultation',
             processEyebrow: 'Process',
             processTitle: 'From request to a clear next step.',
             processOneTitle: 'Choose a time',
@@ -203,13 +189,17 @@ document.addEventListener('DOMContentLoaded', () => {
             processThreeText: 'In the call, we clarify what moves you, what limits you, and which direction makes sense.',
             processFourTitle: 'Know the next step',
             processFourText: 'You receive a clear recommendation without medical diagnosis or unrealistic promises.',
-            aboutEyebrow: 'About Tatsiana',
-            aboutTitle: 'Training should feel like more freedom, not more pressure.',
-            aboutTextOne: 'Tatsiana Rukhlenko works with people who want to move their bodies with more awareness: stronger, more flexible, and with more confidence in everyday movement.',
-            aboutTextTwo: 'The consultation is the starting point. It helps sort goals, carefully discuss limitations, and find a training path that does not overwhelm you.',
+            aboutEyebrow: 'About me',
+            aboutTitle: 'Give your body the movement it deserves and see your life change for the better.',
+            aboutTextOne: 'For many years, I trained against my body instead of with it: too intense, too often, without enough rest, without a clear structure, and without paying attention to nutrition.',
+            aboutTextTwo: 'Becoming a certified personal trainer changed how I see training. I learned to train in an effective, healthy and fun way: with less strain, but more fun and better results.',
+            aboutTextThree: 'In 2025, I discovered calisthenics, and it quickly became my favorite kind of strength training. It makes me feel strong and confident in my body. Combined with regular mobility work, I can now move freely, and I have built a body I can rely on.',
+            aboutTextFour: 'This is exactly what I want to help you with, too.',
             certTitle: 'Qualifications',
-            certText: 'Certificates and exact education details will be added before the public launch.',
-            aboutQuote: 'Build a body that keeps up with the life you want.',
+            certPersonal: 'Personal trainer',
+            certGroup: 'Group fitness instructor',
+            certPilates: 'Pilates instructor',
+            certZumba: 'Zumba instructor',
             faqEyebrow: 'FAQ',
             faqTitle: 'Common questions before the first consultation.',
             faqOneQuestion: 'Is this only for athletic people?',
@@ -222,7 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
             faqFourAnswer: 'Choose a time in the calendar at the bottom of the page. You will receive a confirmation by email.',
             faqFiveQuestion: 'In which language is the coaching?',
             faqFiveAnswer: 'In German or English, whichever you prefer. This applies to the consultation, the training, and the chat.',
-            contactEyebrow: 'Contact',
+            contactEyebrow: 'Prefer to message me directly?',
             bookingEyebrow: 'Book online',
             bookingTitle: 'Book your free consultation',
             bookingLead: 'Choose a time that suits you in my calendar.',
@@ -438,43 +428,44 @@ document.addEventListener('DOMContentLoaded', () => {
     reducedMotion.addEventListener('change', updateHeroLineMotion);
 
     /*
-        Fit the hero lines into the empty area to the right of the headline and
-        above the intro text, so they never run behind text. The headline length
-        changes with the language and screen size, so this runs again whenever
-        the layout changes.
+        Fit the hero lines into the empty area below the intro text, left of
+        the photo and above the button, so they never run behind text or the
+        photo. The text length changes with the language and screen size, so
+        this runs again whenever the layout changes.
     */
     const hero = document.querySelector('.hero');
-    const heroTitle = hero ? hero.querySelector('h1') : null;
     const heroLead = hero ? hero.querySelector('.hero-lead') : null;
+    const heroButton = hero ? hero.querySelector('.hero-cta') : null;
+    const heroMedia = hero ? hero.querySelector('.hero-media') : null;
     const minimumLineWidth = 140;
-    const gapAfterHeadline = 24;
-    const gapAboveIntro = 12;
+    const gapBelowIntro = 4;
+    const gapAboveButton = 12;
+    const gapBeforePhoto = 16;
+    // The thin teal line around the photo sits 10px outside it.
+    const photoLineSpace = 12;
 
     function positionHeroLines() {
-        if (!heroLines || !hero || !heroTitle || !heroLead) {
+        if (!heroLines || !hero || !heroLead) {
             return;
         }
 
         const heroBox = hero.getBoundingClientRect();
-        const titleRange = document.createRange();
-        titleRange.selectNodeContents(heroTitle);
-        const titleLines = Array.from(titleRange.getClientRects());
+        const leadBottom = heroLead.getBoundingClientRect().bottom;
+        const buttonTop = heroButton ? heroButton.getBoundingClientRect().top : heroBox.bottom;
+        const mediaLeft = heroMedia ? heroMedia.getBoundingClientRect().left - photoLineSpace : heroBox.right;
 
-        if (!titleLines.length) {
-            return;
-        }
+        const top = leadBottom - heroBox.top + gapBelowIntro;
+        const height = buttonTop - heroBox.top - top - gapAboveButton;
+        const left = 0;
+        const width = mediaLeft - heroBox.left - gapBeforePhoto;
 
-        const titleRight = Math.max(...titleLines.map((line) => line.right));
-        const left = titleRight - heroBox.left + gapAfterHeadline;
-        const width = heroBox.width - left;
-        const height = heroLead.getBoundingClientRect().top - heroBox.top - gapAboveIntro;
-
-        if (width < minimumLineWidth || height < 80) {
+        if (width < minimumLineWidth || height < 60) {
             heroLines.classList.add('is-hidden');
             return;
         }
 
         heroLines.classList.remove('is-hidden');
+        heroLines.style.setProperty('--lines-top', `${Math.round(top)}px`);
         heroLines.style.setProperty('--lines-left', `${Math.round(left)}px`);
         heroLines.style.setProperty('--lines-width', `${Math.round(width)}px`);
         heroLines.style.setProperty('--lines-height', `${Math.round(height)}px`);

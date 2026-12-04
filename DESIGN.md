@@ -33,21 +33,21 @@ the near-black of the logo letter, without a purple tint.
 |---|---:|---|
 | `--color-bg` | `#FFFDF3` | Page background and soft icon circles |
 | `--color-neutral` | `#FAF8EE` | Light neutral surface: services card ("My approach") |
-| `--color-sand` | `#F0ECDF` | Deeper neutral surface: offer section, legal warning |
+| `--color-sand` | `#F0ECDF` | Deeper neutral surface: legal warning |
 | `--color-mist` | `#F4FFFE` | Very light aqua surface: only the booking section (calendar box) |
 | `--color-aqua` | `#BCF7F3` | Small accents only: icon circles, hover states, hero lines, mobile email button |
 | `--color-teal` | `#1D6964` | Primary buttons, menu band, section labels, active language, list dots, focus rings |
 | `--color-text` | `#14292A` | Primary text (logo letter color) |
 | `--color-muted` | `#4D5E5E` | Secondary text |
 | `--color-line` | `rgba(20, 41, 42, 0.12)` | Dividers and quiet borders |
-| `--color-white` | `#FFFFFF` | Cards: process steps, about section, contact strip |
+| `--color-white` | `#FFFFFF` | Cards: process steps, about section, calendar note box |
 | `--color-deep` | `#1D6964` | Skip link |
 
 ## Typography
 
 - `Lora` (bold) is for all headings. `Philosopher` (regular and bold) is for all
   other text. `Dancing Script` (bold) is only for the name "Tatsi in motion" in
-  the header and the two quotes, because long script text is hard to read.
+  the header, because long script text is hard to read.
 - Each font has backup fonts in `style.css` in case a file does not load.
 - The font files are in `fonts/`, together with their licenses (SIL Open Font
   License). Keep the licenses there. Never load fonts from Google Fonts or
@@ -65,7 +65,8 @@ the near-black of the logo letter, without a purple tint.
 
 - Main container: `--container: 1160px`.
 - Section order: hero, My approach (`#services`), who it helps (`#for-you`),
-  consultation (`#offer`), process, about, FAQ, booking calendar, contact.
+  process (with the stone-wall photo), about, FAQ, booking calendar,
+  contact (one block), footer.
 - The menu is always visible, with no menu button. It has five items: My
   approach / Mein Ansatz (`#services`), The process / Der Ablauf (`#process`),
   About me / Über mich (`#about`), FAQ (`#faq`), and the Free consultation /
@@ -88,27 +89,50 @@ the near-black of the logo letter, without a purple tint.
 - Photos support the text and must not dominate: photo columns stay narrower
   than the text column, and photo frames do not stretch to the text height.
 - The hero photo keeps its original vertical 2:3 shape on every screen, so the
-  head and feet are never cropped. Limit its width, not its height: up to
-  380px on desktop, 360px on tablets, and 300px on phones.
-- The about photo sits at the top of its section: to the right of the text from
-  761px up, and above the text on smaller screens.
-- The about photo has a short quote at the top, where it does not cover the
-  trainer. It is real, translated text (`aboutQuote`) in white, with an aqua
-  line on the left. A dark filter (`#14292A`) is strongest behind the text and
-  fades toward the bottom. Keep the quote short so it stays above the feet.
-- A separate quote (`topQuote`, class `top-quote`) sits at the top of the "My
-  approach" card (`#services`), in place of a small section label and above
-  the heading. It is left-aligned and teal, with an aqua line on the left like
-  the photo quote. It appears only once on the page.
+  head and feet are never cropped. Limit its width, not its height (sizes
+  below).
+- The about photo is a small round portrait of the face (`tatsiana-hero.jpg`,
+  the meadow photo), without a quote. It always sits on the side, never above
+  the text
+  (Tatsiana's choice): to the right of the text from 761px up, and on smaller
+  screens to the right of the label and heading, with the paragraphs below
+  at full width.
+- The "My approach" card (`#services`) starts with the small teal label "Mein
+  Ansatz" / "My approach", then the promise "I will show you how to approach
+  fitness and nutrition…" as the big heading (Tatsiana's choice).
+- The sentence "Give your body the movement it deserves and see your life
+  change for the better." is the heading of the About section (it replaced
+  "Training should feel like more freedom…", and is no longer a quote in
+  "My approach"). Because it is a full sentence, it is a bit smaller than
+  other headings. There is no separate quote on the page any more.
 - The hero has no info blocks (they were removed as redundant with "My
   approach"). It has the label, headline, intro text and one button,
-  "Kostenlose Beratung" / "Free consultation" (`.hero-cta`), directly under
-  the intro text. From 641px up, the text and button are on the left and the
-  photo is on the right. On phones, the order is text, button, photo.
-- The other photos (services, offer, about) also keep their vertical 2:3 shape
-  on every screen. Limit their width, not their height: up to 340px on
-  desktop, 320px on tablets, and 280px on phones. Do not give photo frames a
-  fixed height, because that crops heads, hands, and feet.
+  "Kostenlose Beratung" / "Free consultation" (`.hero-cta`), below
+  the intro text. From 641px up, the photo is on the right. Next to it on
+  the left are the label, headline and intro text, then the flowing lines,
+  then the button; this block is centred beside the photo. Do not
+  spread the headline across the full width (tried and replaced: it left
+  too much empty space). On
+  phones, the order is label and headline, text, button, photo.
+- The "My approach" card has no photo and uses the full width (the photo was
+  removed at Tatsiana's request).
+- The process photo (`.process-media`) also keeps its vertical 2:3 shape on every
+  screen. Limit its width, not its height. Do not give photo frames a fixed
+  height, because that crops heads, hands, and feet.
+- Photo frames (chosen by Tatsiana): every photo has a thin teal line around
+  it at a small distance (`outline` with `outline-offset`), and no shadow.
+  The hero photo (`tatsiana-mobility.jpg`) is a plain upright rectangle with
+  small, equal corners (18px). The process photo has the top-left and
+  bottom-right corners strongly rounded and the other two only slightly.
+  Sizes: hero 400px / 340px / 300px (desktop / tablet / phone), process photo
+  360px / 320px / 290px.
+- The about photo is the one exception: a circle with the same thin teal line
+  around it, showing the face and shoulders. The photo is enlarged inside the
+  circle (`.about-portrait img`); if the photo changes, adjust its position
+  so the face stays in the middle. 180px / 150px / 110px, smaller than
+  the other photos.
+- Tried and replaced: an arch, a tilted printed photo and offset color
+  blocks behind the photos.
 
 ## Components
 
@@ -128,38 +152,67 @@ the near-black of the logo letter, without a purple tint.
 - Use rounded corners, but avoid over-rounding cards.
 - Use hover lift and a small zoom only when it helps the user understand interactivity or focus.
 
+### Who It Helps
+
+- Heading "Tired of feeling held back by your body?" / "Keine Lust mehr, dich
+  von deinem Körper ausbremsen zu lassen?", then "Working with me will help
+  you:" / "Mit mir an deiner Seite kannst du:".
+- Below, five benefits in Tatsiana's words (`benefit1` to `benefit5`): a
+  healthy, strong back; better posture and confidence; muscles that move
+  together; trust and joy in movement; doing the activities you love.
+- They form one calm white list (`ul.situation-panel`, at most 880px wide),
+  each line with a teal check mark in a small aqua circle, separated by thin
+  lines. It replaced three cards with titles and descriptions.
+
 ### Process
 
 - The four process steps must read as a sequence, not as four separate cards.
   Each step has a filled teal number circle, and one thin teal line connects
   the circles like a timeline. No arrows: they were tried and rejected.
-- From 981px up, the steps stand in one row, with the numbers on a horizontal
-  line above the cards. On smaller screens, the cards stack in one column, and
-  the numbers sit on a vertical line to the left of the cards.
+- The steps always stand under each other (Tatsiana's choice), with the
+  numbers on a vertical line to the left of the cards. The stone-wall photo
+  (`tatsiana-offer.jpg`, class `process-media`) sits to the right of the
+  steps, centred beside them. From 760px down, the photo moves below the
+  steps. A one-row layout with a horizontal line was tried and replaced.
 
 ### What's Included In The Coaching
 
-- In the "My approach" card, under the heading and the short intro text, the
-  subheading "Das ist im Coaching enthalten" / "What's included in the
-  coaching" introduces six soft cards: personal start 🤝, training plans 📋,
-  exercise selection (mobility and strength) 💪, feedback and 1:1 training 🎥,
-  nutrition 🥗, daily support 💬. The "Free consultation" button follows
-  them.
-- The cards keep the style of the former consultation-topic cards: almost
-  white, rounded, a round icon circle in the page color that turns aqua on
-  hover, a bold title and a short text, and a small lift on hover. They stand
-  in two columns (three rows). If the number of cards becomes odd, the last
-  card spans both columns automatically. On phones they stack in one column.
+- In the "My approach" card, under the small label and the big heading, the
+  subheading "Davon profitierst du:" / "You will benefit from:"
+  introduces six soft cards: personal start (flag), training
+  plans (clipboard), training plan with mobility and strength (dumbbell),
+  feedback and 1:1 training (video camera), nutrition (leaf), daily support
+  and motivation (speech bubble with a heart). The "Free consultation"
+  button follows them.
+- The icons are simple teal line drawings (SVG, written directly in
+  `index.html`), not emojis (Tatsiana's choice: more professional). They
+  sit in a round circle with a light aqua tint that turns full aqua on
+  hover. Never load an icon library from another server.
+- The cards are almost white and rounded, with a bold title, a short text
+  and a small lift on hover. They stand in two columns (three rows). If the
+  number of cards becomes odd, the last card spans both columns
+  automatically. On phones they stack in one column.
 - Do not add session lengths or frequencies for the 1:1 training until
   Tatsiana confirms them.
 
-### Booking
+### Booking And Contact
 
 - There is no contact form on the site. Visitors book the free consultation
   through the Calendly calendar in `#booking` at the bottom of the page.
-- Every consultation button (header, hero, services, offer, mobile bar) links
+- Every consultation button (header, hero, services, mobile bar) links
   to `#booking`.
-- Email stays available as a fallback in the contact section and the footer.
+- Booking and contact are one block (Tatsiana asked that the contact parts
+  look good together, without big gaps). From 861px up: on the left the
+  label, heading, short text and, under a thin line, "Lieber direkt
+  schreiben?" / "Prefer to message me directly?" with the email and
+  Instagram rows; on the right the white box with the calendar note and
+  button. Once the calendar is loaded it uses the full width, and the
+  contact rows move to the right of the text. On smaller screens everything
+  stacks. The contact part keeps `id="contact"` because the legal page links
+  to it.
+- The footer follows directly below: name and tagline on the left, only
+  Impressum and Datenschutz on the right (email and Instagram are already in
+  the block above). Small, muted text with a thin line on top.
 - If a form is added again, every input needs a visible label and required
   fields use native HTML validation.
 
@@ -177,9 +230,10 @@ the near-black of the logo letter, without a purple tint.
   and step numbers grow and tilt, the logo turns a little, menu links get a
   growing teal underline, primary buttons grow slightly. Thin flowing
   lines stand for movement, like the wave in the logo. They fill only the
-  empty area to the right of the headline and above the intro text, and must
-  never run behind text. `script.js` measures where the headline ends and
-  places them there; when that area is too small (phones), they are hidden.
+  empty area below the intro text, left of the photo and above the button,
+  and must never run behind text or the photo. `script.js`
+  measures that area and places them there; when it is too small (phones),
+  they are hidden.
   They appear from left to right, then each one slowly flows between three
   wave shapes (9, 11, and 13 seconds per cycle), so they never move in step.
   The waves are SVG `<animate>` in `index.html`; `script.js` pauses them for
