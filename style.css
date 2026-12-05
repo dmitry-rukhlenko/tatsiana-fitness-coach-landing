@@ -184,11 +184,22 @@ textarea {
 }
 
 .brand-name {
+    display: inline-block;
     font-family: var(--font-script);
     font-size: 1.6rem;
     font-weight: 700;
     line-height: 1.2;
     white-space: nowrap;
+    transform-origin: left bottom;
+    transition: color 260ms ease;
+}
+
+@keyframes brand-swish {
+    0%   { transform: translateX(0) skewX(0); }
+    35%  { transform: translateX(7px) skewX(-12deg); }
+    65%  { transform: translateX(-2px) skewX(4deg); }
+    85%  { transform: translateX(1px) skewX(-1deg); }
+    100% { transform: translateX(0) skewX(0); }
 }
 
 /* Only the menu has the teal background (same as the buttons); the logo part
@@ -371,56 +382,120 @@ p {
 
 /* Hero -------------------------------------------------------------------- */
 
+/*
+    No background (Tatsiana's choice). Text on the left; on the right the
+    photo with a white frame and a soft shadow.
+    The photo keeps its 2:3 shape, so the head and feet are never cropped.
+*/
 .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.62fr);
-    gap: 36px;
-    align-items: stretch;
-    min-height: calc(100svh - var(--header-height) - 54px);
-    padding: 28px 0 56px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: 40px;
+    padding: 48px 0 40px;
 }
 
-.hero-copy {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+.hero-text {
+    align-self: center;
     min-width: 0;
-    min-height: 480px;
-    padding: 50px 0;
 }
 
 .hero-lead {
-    max-width: 620px;
-    margin-bottom: 28px;
-    font-size: clamp(1.08rem, 2vw, 1.34rem);
+    max-width: 560px;
+    margin: 20px 0 0;
+    font-size: clamp(1.08rem, 2vw, 1.3rem);
+}
+
+/* Three short facts with check marks (not pills, so they do not look like
+   buttons). */
+.hero-facts {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 12px 32px;
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hero-facts li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--color-text);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* The same check mark as in the benefits section, in a soft aqua circle. */
+.hero-facts li::before {
+    content: "";
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(188, 247, 243, 0.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D6964' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 15px no-repeat;
+}
+
+/* On narrow phones the four facts sit one below another. */
+@media (max-width: 480px) {
+    .hero-facts {
+        grid-template-columns: 1fr;
+    }
+}
+
+.hero-cta {
+    margin-top: 30px;
 }
 
 .hero-media {
     position: relative;
-    align-self: center;
-    justify-self: end;
-    /* Same 2:3 shape as the photo, so the head and feet are never cropped. */
-    width: min(100%, 380px);
+    justify-self: center;
+    /* 24px less than the column, so the thin line around the photo fits. */
+    width: min(calc(100% - 24px), 380px);
     aspect-ratio: 2 / 3;
     overflow: hidden;
     border-radius: var(--radius-lg);
     background: var(--color-sand);
-    box-shadow: var(--shadow-soft);
-}
-
-.hero-media::after {
-    /* The overlay makes the bright photo softer and more aligned with the warm palette. */
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(255, 253, 243, 0.06), rgba(240, 236, 223, 0.2));
-    pointer-events: none;
+    /* Like the other photos: a thin teal line at a small distance, no
+       shadow. The shape stays an upright rectangle with equal corners. */
+    outline: 2px solid var(--color-teal);
+    outline-offset: 10px;
 }
 
 .hero-media img {
+    width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 52% 55%;
+}
+
+/* Tablets: a little less space around everything. */
+@media (max-width: 980px) {
+    .hero {
+        gap: 28px;
+    }
+
+    .hero-media {
+        width: min(calc(100% - 24px), 300px);
+    }
+}
+
+/* Phones: text first, then the photo. */
+@media (max-width: 640px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 8px 0 24px;
+    }
+
+    .hero-text {
+        padding: 24px 0 30px;
+    }
+
+    .hero-media {
+        width: min(calc(100% - 20px), 280px);
+        margin: 0 auto;
+        outline-offset: 8px;
+    }
 }
 
 /* Cards and process ------------------------------------------------------- */
@@ -455,81 +530,148 @@ p {
     font-weight: 820;
 }
 
-/* "Who it helps": five benefits as one calm white list, each with a teal
-   check mark in an aqua circle, separated by thin lines. */
+/* "Who it helps" (#for-you): centred heading and intro text on top, then
+   one white panel with the five benefits side by side as columns. Each
+   column has the same teal check mark in a soft aqua circle and the
+   sentence; thin lines separate the columns. */
+.for-you-section .section-heading {
+    margin-right: auto;
+    margin-bottom: 44px;
+    margin-left: auto;
+    text-align: center;
+}
+
+.for-you-section .section-heading p {
+    margin-bottom: 0;
+    font-size: 1.1rem;
+}
+
+/* A short aqua line under the intro text, like the lines in the hero. */
+.for-you-section .section-heading::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 4px;
+    margin: 22px auto 0;
+    border-radius: 999px;
+    background: var(--color-aqua);
+}
+
 .situation-panel {
     display: grid;
-    gap: 0;
-    max-width: 880px;
-    overflow: hidden;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     margin: 0;
+    border: 1px solid rgba(29, 105, 100, 0.08);
     border-radius: var(--radius-lg);
-    background: rgba(255, 255, 255, 0.82);
+    background: var(--color-white);
     box-shadow: var(--shadow-card);
     list-style: none;
-    padding: 8px 32px;
+    padding: 36px 0;
 }
 
 .situation-item {
     display: grid;
-    grid-template-columns: 40px minmax(0, 1fr);
-    gap: 18px;
-    align-items: center;
-    padding: 18px 0;
+    align-content: start;
+    gap: 14px;
+    padding: 4px 26px;
 }
 
 .situation-item + .situation-item {
-    border-top: 1px solid var(--color-line);
+    border-left: 1px solid var(--color-line);
 }
 
 .situation-icon {
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
-    background: var(--color-aqua);
+    background: rgba(188, 247, 243, 0.5);
     color: var(--color-teal);
 }
 
 .situation-icon svg {
-    width: 20px;
-    height: 20px;
+    width: 26px;
+    height: 26px;
 }
 
 .situation-item p {
     margin: 0;
     color: var(--color-text);
-    font-size: 1.08rem;
+    font-size: 1rem;
     font-weight: 700;
     line-height: 1.45;
 }
 
-@media (max-width: 640px) {
+/* Tablets: two columns; the fifth benefit uses the full width. */
+@media (max-width: 980px) {
     .situation-panel {
-        padding: 4px 20px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 8px 0;
     }
 
     .situation-item {
-        grid-template-columns: 34px minmax(0, 1fr);
-        gap: 14px;
-        align-items: start;
-        padding: 16px 0;
+        grid-template-columns: 52px minmax(0, 1fr);
+        grid-template-rows: auto;
+        align-items: center;
+        column-gap: 16px;
+        padding: 22px 26px;
+    }
+
+    .situation-item + .situation-item {
+        border-left: 0;
+    }
+
+    .situation-item:nth-child(n + 3) {
+        border-top: 1px solid var(--color-line);
+    }
+
+    .situation-item:nth-child(even) {
+        border-left: 1px solid var(--color-line);
+    }
+
+    .situation-item:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Phones: one column. */
+@media (max-width: 640px) {
+    .for-you-section .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .situation-panel {
+        grid-template-columns: 1fr;
+        padding: 4px 0;
+    }
+
+    .situation-item {
+        grid-template-columns: 42px minmax(0, 1fr);
+        column-gap: 14px;
+        padding: 16px 18px;
+    }
+
+    .situation-item:nth-child(n + 2) {
+        border-top: 1px solid var(--color-line);
+    }
+
+    .situation-item:nth-child(even) {
+        border-left: 0;
     }
 
     .situation-icon {
-        width: 34px;
-        height: 34px;
+        width: 42px;
+        height: 42px;
     }
 
     .situation-icon svg {
-        width: 17px;
-        height: 17px;
+        width: 21px;
+        height: 21px;
     }
 
     .situation-item p {
-        font-size: 1rem;
-        padding-top: 4px;
+        font-size: 0.98rem;
     }
 }
 
@@ -719,8 +861,8 @@ p {
     background: var(--color-teal);
 }
 
-/* "What's included in the coaching": five soft cards with a round icon,
-   in the same style as the former consultation-topic cards. */
+/* "What's included in the coaching": six parts on one path (Tatsiana's
+   choice, to show that all parts work together). */
 .coaching-included {
     margin: 4px 0 26px;
 }
@@ -730,63 +872,105 @@ p {
     font-size: 1.2rem;
 }
 
+/* The path: one solid dark teal line that runs in the free space above the
+   white blocks - left to right above the first row, a curve down on the
+   right, and back from right to left above the second row, ending at the
+   last icon. Each icon sits on the line, directly above its block.
+   --path-lift is how far the line runs above the blocks. */
 .coaching-list {
+    --path-gap: 64px;
+    --path-turn: 36px;
+    --path-lift: 22px;
+    --path-width: 3px;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: var(--path-gap);
+    padding: 48px var(--path-turn) 0 0;
 }
 
-/* The fifth card spans both columns, so the grid has no gap at the end. */
-.coaching-item:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
+.coaching-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* Straight part of the line, from the first icon of the row to the right
+   edge. Row 2 starts at its last icon, which sits on the left. */
+.coaching-row::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--path-lift) * -1 - var(--path-width) / 2);
+    left: calc((100% - 44px) / 6);
+    right: 0;
+    border-top: var(--path-width) solid var(--color-teal);
+}
+
+/* The curve on the right that leads the line down to the second row. */
+.coaching-row:first-child::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--path-lift) * -1 - var(--path-width) / 2);
+    right: calc(var(--path-turn) * -1);
+    box-sizing: border-box;
+    width: var(--path-turn);
+    height: calc(100% + var(--path-gap) + var(--path-width));
+    border: var(--path-width) solid var(--color-teal);
+    border-left: 0;
+    border-radius: 0 var(--path-turn) var(--path-turn) 0;
+}
+
+/* The second row runs back from right to left: part 4 sits on the right. */
+.coaching-row:nth-child(2) {
+    direction: rtl;
 }
 
 .coaching-item {
-    display: grid;
-    gap: 12px;
-    align-content: start;
+    position: relative;
+    z-index: 1;
+    direction: ltr;
+    padding: 38px 22px 24px;
     border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.72);
-    padding: 18px;
-    transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+    background: var(--color-white);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+    transition: transform var(--transition), box-shadow var(--transition);
 }
 
 .coaching-item:hover,
 .coaching-item:focus-within {
     transform: translateY(-4px);
-    background: rgba(255, 255, 255, 0.92);
-    box-shadow: 0 10px 22px rgba(29, 105, 100, 0.09);
+    box-shadow: 0 14px 28px rgba(29, 105, 100, 0.12);
 }
 
+/* Dark teal icon circle on the line, with a ring in the background colour,
+   so the line seems to run into it. */
 .coaching-icon {
+    position: absolute;
+    top: calc(var(--path-lift) * -1 - 26px);
+    left: 50%;
     display: grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
+    box-sizing: border-box;
+    width: 52px;
+    height: 52px;
+    margin-left: -26px;
+    border: 5px solid var(--color-neutral);
     border-radius: 50%;
-    /* A light aqua tint, so the icon circle stands out from the card. */
-    background: rgba(188, 247, 243, 0.5);
-    color: var(--color-teal);
+    background: var(--color-teal);
+    color: var(--color-white);
     line-height: 1;
-    transition: transform var(--transition), background-color var(--transition);
 }
 
-/* Simple teal line icons (drawn in index.html), instead of emojis. */
+/* Simple line icons (drawn in index.html), instead of emojis. */
 .coaching-icon svg {
-    width: 24px;
-    height: 24px;
-}
-
-.coaching-item:hover .coaching-icon,
-.coaching-item:focus-within .coaching-icon {
-    transform: translateY(-2px) scale(1.08);
-    background: var(--color-aqua);
+    width: 22px;
+    height: 22px;
 }
 
 .coaching-item h4 {
     margin: 0 0 8px;
     color: var(--color-text);
-    font-size: clamp(1.12rem, 1.6vw, 1.34rem);
+    font-size: clamp(1.12rem, 1.6vw, 1.3rem);
     line-height: 1.16;
 }
 
@@ -845,58 +1029,116 @@ p {
     max-width: 920px;
 }
 
+/* Only the small "FAQ" label, no heading, so the questions follow closely. */
+.faq-section .section-heading {
+    margin-bottom: 18px;
+}
+
+/* All questions in one white panel, separated by thin lines. */
 .faq-list {
-    display: grid;
-    gap: 12px;
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+    box-shadow: var(--shadow-card);
+    padding: 6px 36px;
 }
 
 .faq-item {
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.62);
-    padding: 0;
-    transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition), border-color var(--transition);
+    border-bottom: 1px solid var(--color-line);
 }
 
-.faq-item:hover,
-.faq-item[open] {
-    transform: translateY(-2px);
-    border-color: rgba(29, 105, 100, 0.25);
-    background: rgba(255, 255, 255, 0.88);
-    box-shadow: 0 16px 42px rgba(20, 41, 42, 0.08);
+.faq-item:last-child {
+    border-bottom: 0;
 }
 
+/* The question, with a round "+" button on the right instead of the
+   browser's small triangle. */
 .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
     cursor: pointer;
-    padding: 22px 24px;
+    padding: 24px 0;
     color: var(--color-text);
+    font-size: 1.08rem;
     font-weight: 760;
+    list-style: none;
+    transition: color var(--transition);
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "";
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(188, 247, 243, 0.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D6964' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / 18px no-repeat;
+    transition: background-color var(--transition), transform 260ms ease;
+}
+
+.faq-item summary:hover {
+    color: var(--color-teal);
+}
+
+.faq-item summary:hover::after {
+    transform: rotate(90deg);
+}
+
+/* An open question: the button turns dark green and shows a "−". */
+.faq-item[open] summary {
+    color: var(--color-teal);
+}
+
+.faq-item[open] summary::after {
+    background: var(--color-teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E") center / 18px no-repeat;
+    transform: none;
+}
+
+.faq-item summary:focus-visible {
+    outline: 3px solid rgba(29, 105, 100, 0.6);
+    outline-offset: 4px;
+    border-radius: var(--radius-sm);
 }
 
 .faq-item p {
+    max-width: 680px;
     margin: 0;
-    padding: 0 24px 24px;
+    padding: 0 56px 26px 0;
+}
+
+@media (max-width: 640px) {
+    .faq-list {
+        padding: 2px 20px;
+    }
+
+    .faq-item summary {
+        padding: 20px 0;
+        font-size: 1rem;
+    }
+
+    .faq-item p {
+        padding-right: 0;
+    }
 }
 
 /* Consultation form ------------------------------------------------------- */
 
-/* Direct contact inside the booking block, below the booking text:
-   a short question, then email and Instagram stacked, separated by a thin line. */
-.booking-contact {
-    margin-top: 28px;
-    border-top: 1px solid var(--color-line);
-    padding-top: 22px;
-}
-
-.booking-contact-label {
-    margin: 0 0 10px;
-    color: var(--color-muted);
-    font-size: 0.95rem;
+/* Direct contact in the footer: a small "Contact" label, then email and
+   Instagram. */
+.footer-contact-label {
+    margin: 0 0 6px;
+    color: var(--color-teal);
+    font-size: 0.92rem;
+    font-weight: 820;
 }
 
 .contact-list {
     display: grid;
-    gap: 6px;
+    gap: 2px;
     margin-left: -8px;
 }
 
@@ -996,50 +1238,22 @@ p {
 
 /* Calendly booking -------------------------------------------------------- */
 
-/* One block for everything about getting in touch: text and direct contact
-   on the left, the calendar box on the right (stacked on phones). */
+/* One green block: the heading and short text across the full width
+   (Tatsiana's choice), the calendar box below. */
 .booking-section {
     display: grid;
     gap: 28px;
     margin-top: 24px;
-    border: 1px solid var(--color-line);
-    background: var(--color-mist);
+    /* Dark green block (Tatsiana's choice) with light text; the calendar
+       box itself stays white. */
+    background: var(--color-teal);
+    color: rgba(255, 255, 255, 0.86);
     padding: 56px;
 }
 
-@media (min-width: 861px) {
-    .booking-section {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-        gap: 48px;
-        align-items: center;
-    }
-
-    /* Once loaded, the calendar needs the full width of the block. The text
-       then uses the full width too, with the direct contact on the right. */
-    .booking-embed.is-loaded {
-        grid-column: 1 / -1;
-    }
-
-    .booking-section:has(.booking-embed.is-loaded) .booking-copy {
-        display: grid;
-        grid-column: 1 / -1;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-        column-gap: 48px;
-        align-items: end;
-    }
-
-    .booking-section:has(.booking-embed.is-loaded) .booking-copy > :not(.booking-contact) {
-        grid-column: 1;
-    }
-
-    .booking-section:has(.booking-embed.is-loaded) .booking-contact {
-        grid-column: 2;
-        grid-row: 1 / span 3;
-        margin-top: 0;
-        border-top: 0;
-        border-left: 1px solid var(--color-line);
-        padding: 0 0 0 32px;
-    }
+.booking-copy h2 {
+    max-width: none;
+    color: var(--color-white);
 }
 
 .booking-copy h2 {
@@ -1048,6 +1262,7 @@ p {
 
 .booking-copy > p:not(.eyebrow) {
     margin-bottom: 0;
+    color: rgba(255, 255, 255, 0.86);
 }
 
 /* Before the click: a short note, the button, and a link to Calendly. */
@@ -1058,6 +1273,7 @@ p {
     max-width: 640px;
     border-radius: var(--radius-md);
     background: var(--color-white);
+    color: var(--color-text);
     padding: 28px;
 }
 
@@ -1083,6 +1299,7 @@ p {
     overflow: hidden;
     border-radius: var(--radius-md);
     background: var(--color-white);
+    color: var(--color-text);
 }
 
 /* Small link-style button below the calendar to withdraw the consent. */
@@ -1144,34 +1361,46 @@ p {
     max-width: 680px;
 }
 
+/* The legal pages read like one calm document: a single panel with the
+   sections stacked underneath each other, separated by thin lines. */
 .legal-page-content {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    padding: 34px;
+    display: block;
+    max-width: 860px;
+    padding: 14px 48px;
 }
 
 .legal-page-card {
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.68);
-    padding: 26px;
+    border: 0;
+    border-top: 1px solid var(--color-line);
+    border-radius: 0;
+    background: none;
+    padding: 28px 0;
+}
+
+/* Line the text up with the page heading (also on tablets and phones). */
+.legal-page-main .legal-page-content {
+    margin: 0;
+    padding: 0;
+}
+
+.legal-page-card:first-child {
+    border-top: 0;
+    padding-top: 8px;
 }
 
 .legal-page-card h2 {
-    margin-bottom: 14px;
-    font-size: clamp(1.35rem, 2vw, 1.9rem);
+    margin-bottom: 10px;
+    font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+}
+
+.legal-page-card p + p {
+    margin-top: 12px;
 }
 
 .legal-page-card a {
     color: var(--color-text);
     font-weight: 760;
     overflow-wrap: anywhere;
-}
-
-.legal-warning-card {
-    grid-column: 1 / -1;
-    background: var(--color-sand);
 }
 
 .legal-page-actions {
@@ -1181,18 +1410,40 @@ p {
     margin-top: 24px;
 }
 
-/* Small, calm footer right under the booking block: name and tagline on the
-   left, legal links on the right. */
+/* Calm footer right under the booking block: name and tagline on the left,
+   contact (email and Instagram) in the middle, legal links on the right.
+   Stacks on phones. */
 .site-footer {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px 24px;
-    align-items: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 24px 56px;
+    align-items: start;
     margin-top: 32px;
     border-top: 1px solid var(--color-line);
     color: var(--color-muted);
     font-size: 0.92rem;
-    padding: 20px 4px 32px;
+    padding: 28px 4px 36px;
+}
+
+.site-footer .footer-contact-label {
+    margin: 0 0 6px;
+}
+
+.site-footer .contact-row {
+    color: var(--color-text);
+    font-size: 0.95rem;
+    text-decoration: none;
+}
+
+.site-footer nav {
+    padding-top: 2px;
+}
+
+@media (max-width: 760px) {
+    .site-footer {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
 }
 
 .site-footer strong {
@@ -1263,83 +1514,6 @@ p {
     who asked their system for less motion.
 */
 
-/*
-    Flowing lines behind the hero text stand for movement. They appear once
-    from left to right. The wave motion itself is in index.html (<animate>),
-    and script.js pauses it for visitors who prefer less motion.
-*/
-.hero {
-    position: relative;
-    isolation: isolate;
-}
-
-/*
-    The lines fill only the empty area to the right of the headline, above the
-    intro text, so they never run behind text. script.js measures where the
-    headline ends and sets these variables; the values here are fallbacks.
-*/
-.hero-lines {
-    position: absolute;
-    top: var(--lines-top, 0px);
-    left: var(--lines-left, 60%);
-    z-index: -1;
-    width: var(--lines-width, 40%);
-    height: var(--lines-height, 240px);
-    pointer-events: none;
-    animation: lines-appear 2s ease-out both;
-}
-
-/* Phones have no empty space beside the headline, so the lines are hidden. */
-@media (max-width: 640px) {
-    .hero-lines {
-        display: none;
-    }
-}
-
-.hero-lines.is-hidden {
-    display: none;
-}
-
-.hero-line {
-    fill: none;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
-}
-
-.hero-line-1 {
-    stroke: url("#hero-line-aqua");
-    stroke-width: 7px;
-}
-
-.hero-line-2 {
-    stroke: url("#hero-line-teal");
-    stroke-width: 2px;
-}
-
-.hero-line-3 {
-    stroke: url("#hero-line-aqua");
-    stroke-width: 4px;
-}
-
-.line-aqua {
-    stop-color: var(--color-aqua);
-}
-
-.line-teal {
-    stop-color: var(--color-teal);
-}
-
-
-@keyframes lines-appear {
-    from {
-        clip-path: inset(0 100% 0 0);
-    }
-
-    to {
-        clip-path: inset(0);
-    }
-}
-
 /* Photos zoom in a little inside their rounded frame. */
 .hero-media img,
 .split-media img,
@@ -1361,6 +1535,13 @@ p {
     /* The logo turns slightly, like a small wave hello. */
     .brand:hover .brand-mark {
         transform: rotate(-12deg) scale(1.08);
+    }
+
+    /* "Tatsi in motion" swishes forward, leans like it is moving,
+       springs back, and turns teal. */
+    .brand:hover .brand-name {
+        color: var(--color-teal);
+        animation: brand-swish 700ms ease-out;
     }
 
     .site-nav .nav-cta {
@@ -1434,10 +1615,6 @@ p {
         scroll-behavior: auto;
     }
 
-    .hero-lines {
-        animation: none;
-    }
-
     *,
     *::before,
     *::after {
@@ -1496,26 +1673,10 @@ p {
         padding: 6px 14px;
     }
 
-    .hero,
     .split-section,
     .about-section,
     .legal-page-content {
         grid-template-columns: 1fr;
-    }
-
-    .hero {
-        min-height: 0;
-        padding-top: 20px;
-    }
-
-    .hero-copy {
-        min-height: auto;
-        padding: 42px 0 10px;
-    }
-
-    .hero-media {
-        justify-self: center;
-        width: min(100%, 360px);
     }
 
     .split-media,
@@ -1602,18 +1763,9 @@ p {
         padding: 72px 0;
     }
 
-    .hero-media {
-        width: min(100%, 300px);
-    }
-
     .split-media,
     .about-media {
         width: min(100%, 280px);
-    }
-
-    .site-footer {
-        flex-direction: column;
-        align-items: flex-start;
     }
 
     .button {
@@ -1709,90 +1861,6 @@ p {
     }
 }
 
-/* Hero layout: text and button on the left, photo on the right ------------- */
-
-/* The "Free consultation" button sits right under the intro text. */
-.hero-cta {
-    padding-top: 4px;
-}
-
-/* The label and headline are a separate block, so the flowing lines can sit
-   between the headline and the intro text. */
-.hero-heading {
-    min-width: 0;
-}
-
-/* Phones: label and headline, intro text with button, then the photo. */
-@media (max-width: 640px) {
-    .hero {
-        row-gap: 0;
-    }
-
-    .hero-heading {
-        padding-top: 42px;
-    }
-
-    .hero .hero-copy {
-        padding: 0 0 10px;
-    }
-
-    .hero-media {
-        margin-top: 36px;
-    }
-}
-
-/*
-    From 641px up: the photo is on the right. On the left, next to it, are the
-    label, headline and intro text, then the flowing lines (placed by script.js),
-    then the button. The left block is centred beside the photo.
-*/
-@media (min-width: 641px) {
-    .hero {
-        grid-template-areas:
-            "heading media"
-            "copy media";
-        align-items: start;
-        row-gap: 0;
-        min-height: 0;
-        padding-top: 40px;
-    }
-
-    .hero-heading {
-        grid-area: heading;
-        align-self: end;
-    }
-
-    /* The space above the button is where the flowing lines go. */
-    .hero .hero-copy {
-        grid-area: copy;
-        align-self: start;
-        min-height: 0;
-        padding: 110px 0 0;
-    }
-
-    .hero-media {
-        grid-area: media;
-        align-self: center;
-        margin: 12px 0;
-    }
-}
-
-/* Tablets: the photo column is a little narrower. */
-@media (min-width: 641px) and (max-width: 980px) {
-    .hero {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
-        column-gap: 24px;
-    }
-
-    .hero .hero-copy {
-        padding-top: 80px;
-    }
-
-    .hero-media {
-        justify-self: end;
-    }
-}
-
 /* About layout: the small round portrait sits beside the text --------------- */
 
 .about-section {
@@ -1877,26 +1945,73 @@ p {
     background: var(--color-teal);
 }
 
-/* Tablets: a little less space between the steps and the photo. */
+/* Tablets and phones: the steps use the full width and the photo goes below
+   them, centred. Next to the photo the cards became too narrow. */
 @media (max-width: 980px) {
-    .process-layout {
-        grid-template-columns: minmax(0, 1fr) 344px;
-        gap: 36px;
-    }
-}
-
-/* Phones and small tablets: the photo goes below the steps, centred. */
-@media (max-width: 760px) {
     .process-layout {
         grid-template-columns: minmax(0, 1fr);
         gap: 48px;
     }
+
+    .process-media {
+        justify-self: center;
+    }
 }
 
-/* Phones: the coaching cards stack in one column. */
-@media (max-width: 640px) {
+/* Tablets and phones: the path becomes one line on the left, with the
+   parts one below another in their normal order. */
+@media (max-width: 860px) {
     .coaching-list {
+        position: relative;
+        display: block;
+        padding: 0 0 0 60px;
+    }
+
+    .coaching-list::before {
+        content: "";
+        position: absolute;
+        top: 44px;
+        bottom: 26px;
+        left: calc(26px - var(--path-width) / 2);
+        border-left: var(--path-width) solid var(--color-teal);
+    }
+
+    .coaching-row {
         grid-template-columns: 1fr;
+        gap: 14px;
+        margin-bottom: 14px;
+        direction: ltr;
+    }
+
+    .coaching-row:last-child {
+        margin-bottom: 0;
+    }
+
+    .coaching-row::before,
+    .coaching-row:first-child::after {
+        display: none;
+    }
+
+    .coaching-item {
+        padding: 20px;
+        text-align: left;
+    }
+
+    .coaching-icon {
+        top: 18px;
+        left: -60px;
+        margin-left: 0;
+    }
+
+    /* The line stops at the last icon. */
+    .coaching-row:last-child .coaching-item:last-child::before {
+        content: "";
+        position: absolute;
+        top: 50px;
+        bottom: -40px;
+        left: -40px;
+        width: 16px;
+        background: var(--color-neutral);
     }
 }
 
@@ -1905,24 +2020,14 @@ p {
    two slightly, and a thin teal line around the photo at a small distance.
    The frames keep the 2:3 shape of the photos, so heads, hands and feet are
    never cropped. The sizes differ, so the page does not feel repetitive.
-   The about photo is the exception: a round portrait of the face. */
+   The about photo is the exception: a round portrait of the face. The hero
+   photo has the same line, styled in the Hero section above. */
 
-.hero-media,
 .process-media {
     border-radius: 140px 18px 140px 18px;
     outline: 2px solid var(--color-teal);
     outline-offset: 10px;
     box-shadow: none;
-}
-
-/* The hero photo is a plain upright rectangle with small, equal corners
-   (Tatsiana's choice), with the same thin teal line around it. */
-.hero-media {
-    border-radius: var(--radius-md);
-}
-
-.hero-media {
-    width: min(calc(100% - 24px), 400px);
 }
 
 .process-media {
@@ -1963,10 +2068,6 @@ p {
 
 /* Tablets: all photos a little smaller, still in different sizes. */
 @media (max-width: 980px) {
-    .hero-media {
-        width: min(calc(100% - 24px), 340px);
-    }
-
     .process-media {
         width: min(calc(100% - 24px), 320px);
     }
@@ -1978,17 +2079,12 @@ p {
 
 /* Phones: slightly smaller corners and frame distance. */
 @media (max-width: 640px) {
-    .hero-media,
     .process-media {
         outline-offset: 8px;
     }
 
     .process-media {
         border-radius: 110px 16px 110px 16px;
-    }
-
-    .hero-media {
-        width: min(calc(100% - 20px), 300px);
     }
 
     .process-media {

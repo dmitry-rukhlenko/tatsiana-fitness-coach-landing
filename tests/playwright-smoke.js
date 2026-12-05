@@ -9,7 +9,7 @@ async function runSmokeTest() {
     /*
      * This is a small visual smoke test, not a full test suite.
      * It opens the static page, checks that key sections exist, and verifies
-     * that the language switch changes visible copy from German to English.
+     * that the language switch opens in English by default and that the switch changes visible copy to German.
      */
     const browser = await chromium.launch({ headless: true });
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -62,13 +62,24 @@ async function runSmokeTest() {
         throw new Error(`Expected no tracking scripts, found ${counts.trackingScripts}.`);
     }
 
-    await page.getByRole('button', { name: 'EN', exact: true }).click();
+    // English is the default language when nothing is saved yet.
     await page.waitForFunction(() => document.documentElement.lang === 'en');
 
     const englishHero = await page.locator('h1').textContent();
-    if (!englishHero.includes('Move freer')) {
-        throw new Error(`Language switch did not update the hero title: "${englishHero}".`);
+    if (!englishHero.includes('Build a body')) {
+        throw new Error(`Page did not open in English: "${englishHero}".`);
     }
+
+    await page.getByRole('button', { name: 'DE', exact: true }).click();
+    await page.waitForFunction(() => document.documentElement.lang === 'de');
+
+    const germanHero = await page.locator('h1').textContent();
+    if (!germanHero.includes('Bau dir einen Körper')) {
+        throw new Error(`Language switch did not update the hero title: "${germanHero}".`);
+    }
+
+    await page.getByRole('button', { name: 'EN', exact: true }).click();
+    await page.waitForFunction(() => document.documentElement.lang === 'en');
 
     /*
      * The legal notice is intentionally a separate page.
@@ -79,9 +90,9 @@ async function runSmokeTest() {
         throw new Error(`Expected footer Impressum link to point to impressum.html, found "${impressumHref}".`);
     }
 
-    const privacyHref = await page.locator('footer a[href="impressum.html#privacy"]').getAttribute('href');
-    if (privacyHref !== 'impressum.html#privacy') {
-        throw new Error(`Expected footer privacy link to point to impressum.html#privacy, found "${privacyHref}".`);
+    const privacyHref = await page.locator('footer a[href="datenschutz.html"]').getAttribute('href');
+    if (privacyHref !== 'datenschutz.html') {
+        throw new Error(`Expected footer privacy link to point to datenschutz.html, found "${privacyHref}".`);
     }
 
     await page.setViewportSize({ width: 390, height: 844 });
@@ -150,16 +161,19 @@ async function runSmokeTest() {
         throw new Error('Impressum page does not mention § 5 DDG.');
     }
 
-    if (await page.locator('#privacy').count() !== 1) {
-        throw new Error('Impressum page does not expose a privacy section.');
-    }
-
     await page.getByRole('button', { name: 'DE', exact: true }).click();
     await page.waitForFunction(() => document.documentElement.lang === 'de');
 
     const germanImpressumTitle = await page.locator('h1').textContent();
     if (germanImpressumTitle.trim() !== 'Impressum') {
         throw new Error(`Language switch did not update the Impressum title: "${germanImpressumTitle}".`);
+    }
+
+    await page.goto(pathToFileURL(path.join(projectRoot, 'datenschutz.html')).href);
+
+    const privacyTitle = await page.locator('h1').textContent();
+    if (!['Datenschutzerklärung', 'Privacy Policy'].includes(privacyTitle.trim())) {
+        throw new Error(`Unexpected privacy page title: "${privacyTitle}".`);
     }
 
     await browser.close();

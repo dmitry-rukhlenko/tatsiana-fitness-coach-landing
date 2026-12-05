@@ -9,8 +9,8 @@
 */
 
 document.addEventListener('DOMContentLoaded', () => {
-    const supportedLanguages = ['de', 'en'];
-    const defaultLanguage = 'de';
+    const supportedLanguages = ['en', 'de'];
+    const defaultLanguage = 'en';
 
     /*
         Centralized translation data keeps the HTML clean.
@@ -24,73 +24,77 @@ document.addEventListener('DOMContentLoaded', () => {
             navAbout: 'Über mich',
             navFaq: 'FAQ',
             navContact: 'Kontakt',
+            navHome: 'Startseite',
             navCta: 'Kostenlose Beratung',
             heroEyebrow: 'Tatsiana Rukhlenko Fitness Coaching',
-            heroTitle: 'Freier bewegen. Stärker trainieren. Besser fühlen.',
-            heroLead: 'Kostenlose Online-Beratung für Erwachsene, die mehr Bewegungsfreiheit, bessere Haltung und ein Training suchen, das wirklich in den Alltag passt.',
+            heroTitle: 'Bau dir einen Körper auf, der mit dem Leben mithält, das du dir wünschst.',
+            heroLead: 'Ich helfe vielbeschäftigten Frauen, sich frei zu bewegen und sich in ihrem Körper stark und selbstbewusst zu fühlen.',
             heroPrimary: 'Kostenlose Beratung',
+            heroFact1: 'Online oder vor Ort',
+            heroFact2: '1:1-Coaching',
+            heroFact3: 'Training & Ernährung',
+            heroFact4: 'Individueller Ansatz',
             mobileCtaPrimary: 'Termin buchen',
-            mobileCtaEmail: 'Email',
-            forYouEyebrow: 'Für wen',
-            forYouTitle: 'Keine Lust mehr, dich von deinem Körper ausbremsen zu lassen?',
+            mobileCtaEmail: 'E-Mail',
+            forYouTitle: 'Hast du es satt, dich von deinem Körper ausgebremst zu fühlen?',
             forYouLead: 'Mit mir an deiner Seite kannst du:',
-            benefit1: 'Einen gesunden, starken Rücken bekommen und langes Sitzen ausgleichen',
+            benefit1: 'Deinen Rücken stärken und langes Sitzen ausgleichen',
             benefit2: 'Deine Haltung verbessern und dich in deinem Körper selbstbewusster fühlen',
-            benefit3: 'Muskeln aufbauen, die deinem Körper helfen, sich als Ganzes zu bewegen',
-            benefit4: 'Deinem Körper vertrauen lernen und Freude an Bewegung erleben',
-            benefit5: 'Alles machen, was du liebst, ohne dich von deinem Körper eingeschränkt zu fühlen',
+            benefit3: 'Muskeln aufbauen, damit sich dein Körper als Einheit bewegt',
+            benefit4: 'Deinem Körper vertrauen lernen und Freude an Bewegung finden',
+            benefit5: 'Alles tun, was du liebst, ohne dich von deinem Körper eingeschränkt zu fühlen',
             servicesTitle: 'Mein Ansatz',
             coachingTitle: 'Davon profitierst du:',
-            coachingStartTitle: 'Persönlicher Start',
-            coachingStartText: '1:1-Onboarding-Call (30 Min.): Wir besprechen deine Ausgangssituation und setzen gemeinsam deine Ziele.',
-            coachingPlanTitle: 'Training, das zu dir passt',
-            coachingPlanText: 'Individuelle Trainingspläne für zu Hause, Alternativpläne für den Urlaub und regelmäßige Fortschrittsanalysen mit Anpassungen.',
-            coachingExercisesTitle: 'Sorgfältig ausgewählter Trainingsplan',
-            coachingExercisesText: 'Sorgfältig ausgewählte Übungen für deine individuellen Bedürfnisse, die Mobility- und Krafttraining verbinden.',
+            coachingStartTitle: 'Ein persönlicher Start',
+            coachingStartText: 'Ein 1:1-Onboarding-Call, in dem wir gemeinsam alle Bereiche des Coachings durchgehen, zum Beispiel deinen individuellen Trainingsplan, die Tracking-Funktionen und die Ernährung. Zusammen legen wir deine Ziele fest, und ich zeige dir den Weg, wie du sie erreichst.',
+            coachingPlanTitle: 'Passt leicht in deinen Alltag',
+            coachingPlanText: 'Ich biete dir einen flexiblen Ansatz: Du entscheidest, ob du zu Hause oder im Fitnessstudio trainierst.',
+            coachingExercisesTitle: 'Sorgfältig zusammengestellter Trainingsplan',
+            coachingExercisesText: 'Gezielt ausgewählte Übungen, abgestimmt auf deine individuellen Bedürfnisse: Mobility- und Krafttraining kombiniert, mit progressiver Belastungssteigerung.',
             coachingFeedbackTitle: 'Feedback und 1:1-Training',
-            coachingFeedbackText: 'Feedback zu deiner Übungsausführung, live oder per Video, und feste Termine für Online-Personal-Training 1:1.',
+            coachingFeedbackText: 'Feedback zu deiner Technik, live oder per Video, und feste Termine für 1:1-Online-Personal-Training.',
             coachingNutritionTitle: 'Ernährung leicht gemacht',
-            coachingNutritionText: 'Gemeinsam legen wir deine Ernährungsziele fest. Du bekommst einfache Tools, um sie im Blick zu behalten, und leicht umsetzbare Tipps auf Basis deiner Ernährungsanalyse.',
+            coachingNutritionText: 'Gemeinsam legen wir deine Ernährungsziele fest. Du bekommst einfache Tools, um sie zu tracken, und leicht umsetzbare Anpassungen auf Basis deiner Ernährungsanalyse.',
             coachingSupportTitle: 'Tägliche Begleitung und Motivation',
-            coachingSupportText: 'Täglicher Chat-Support und ein wöchentlicher Check-in in der App: Rückblick, neue Wochenziele und Feedback, bei Bedarf als 10-minütiges Gespräch.',
+            coachingSupportText: 'Täglicher Chat-Support und ein wöchentlicher Check-in in der App: Rückblick, neue Wochenziele und Feedback, bei Bedarf mit einem 10-minütigen Call.',
             servicesLead: 'Ich zeige dir, wie du Fitness und Ernährung effektiv, gesund und mit Freude angehst.',
             servicesCta: 'Kostenlose Beratung',
             mobilityServicesTitle: 'Mobility-Fokus',
             processEyebrow: 'Ablauf',
-            processTitle: 'Von der Anfrage zum klaren nächsten Schritt.',
-            processOneTitle: 'Termin wählen',
-            processOneText: 'Du wählst im Kalender einen freien Termin, der dir passt.',
-            processTwoTitle: 'Bestätigung erhalten',
-            processTwoText: 'Du bekommst per E-Mail eine Bestätigung mit allen Details.',
-            processThreeTitle: 'Online sprechen',
-            processThreeText: 'Im Gespräch klären wir, was dich bewegt, was dich einschränkt und welche Richtung Sinn ergibt.',
-            processFourTitle: 'Nächsten Schritt kennen',
-            processFourText: 'Du bekommst eine klare Empfehlung, ohne medizinische Diagnose oder unrealistische Versprechen.',
+            processTitle: 'Vom ersten Kontakt bis zur langfristigen Zusammenarbeit.',
+            processOneTitle: 'Kennenlernen',
+            processOneText: 'Ein kurzes Telefonat (15 Min.): Du erzählst mir von deinen Zielen und Erwartungen, und wir entscheiden, ob eine Zusammenarbeit passen könnte.',
+            processTwoTitle: 'Dein persönlicher Ansatz',
+            processTwoText: 'In einem Videocall (30 Min.) stelle ich dir einen Ansatz vor, der auf deine Bedürfnisse zugeschnitten ist, und du entscheidest, ob er zu dir passt.',
+            processThreeTitle: '1:1-Onboarding',
+            processThreeText: 'In 1:1-Sessions (je 1 Stunde), online oder vor Ort, gehen wir deinen Trainingsplan gemeinsam durch. Ich gebe dir alle Werkzeuge an die Hand, die du für die bestmöglichen Ergebnisse brauchst: Trainingsprogramm, Ernährung, Gewohnheiten, Tracking und mehr.',
+            processFourTitle: 'Langfristige Zusammenarbeit',
+            processFourText: 'Ich bin für dich da: Ich motiviere dich, beantworte deine Fragen, korrigiere deine Technik und passe dein Trainingsprogramm laufend an.',
             aboutEyebrow: 'Über mich',
             aboutTitle: 'Gib deinem Körper die Bewegung, die er verdient, und erlebe, wie sich dein Leben zum Besseren verändert.',
             aboutTextOne: 'Viele Jahre lang habe ich gegen meinen Körper trainiert statt mit ihm: zu intensiv, zu oft, ohne genug Erholung, ohne klare Struktur und ohne auf meine Ernährung zu achten.',
-            aboutTextTwo: 'Die Ausbildung zur zertifizierten Personal Trainerin hat meinen Blick darauf verändert. Ich habe gelernt, effektiv, gesund und mit Freude zu trainieren: mit weniger Quälerei, aber mehr Spaß und besseren Ergebnissen.',
-            aboutTextThree: '2025 habe ich Calisthenics für mich entdeckt, und es ist schnell meine liebste Form des Krafttrainings geworden. Damit fühle ich mich stark und selbstbewusst in meinem Körper. Zusammen mit gezieltem Mobility-Training kann ich mich heute frei bewegen und habe mir einen Körper aufgebaut, auf den ich mich verlassen kann.',
+            aboutTextTwo: 'Die Ausbildung zur zertifizierten Personal Trainerin hat meinen Blick auf Training verändert. Ich habe gelernt, effektiv, gesund und mit Freude zu trainieren: mit weniger Quälerei, aber mehr Spaß und besseren Ergebnissen.',
+            aboutTextThree: '2025 habe ich Calisthenics für mich entdeckt, und es ist schnell meine liebste Form des Krafttrainings geworden. Damit fühle ich mich stark und selbstbewusst in meinem Körper. Zusammen mit regelmäßigem Mobility-Training kann ich mich heute frei bewegen und habe mir einen Körper aufgebaut, auf den ich mich verlassen kann.',
             aboutTextFour: 'Genau dabei möchte ich auch dich unterstützen.',
             certTitle: 'Qualifikationen',
             certPersonal: 'Personal Trainerin',
             certGroup: 'Group-Fitness-Trainerin',
             certPilates: 'Pilates-Trainerin',
-            certZumba: 'Zumba-Instructorin',
+            certZumba: 'Zumba-Trainerin',
             faqEyebrow: 'FAQ',
-            faqTitle: 'Häufige Fragen vor der ersten Beratung.',
-            faqOneQuestion: 'Ist das nur für sportliche Menschen?',
-            faqOneAnswer: 'Nein. Die Beratung ist besonders sinnvoll, wenn du einen verständlichen Einstieg suchst und wissen möchtest, wie du ohne Überforderung anfangen kannst.',
-            faqTwoQuestion: 'Geht es um Schmerzbehandlung?',
-            faqTwoAnswer: 'Nein. Das Coaching ersetzt keine medizinische Diagnose oder Therapie. Wir sprechen vorsichtig über Bewegungseinschränkungen und alltagstaugliche Trainingsmöglichkeiten.',
+            faqOneQuestion: 'Brauche ich ein bestimmtes Fitnesslevel?',
+            faqOneAnswer: 'Auf keinen Fall. Ich helfe dir gern dabei, bei null anzufangen.',
+            faqTwoQuestion: 'Brauche ich eine Mitgliedschaft im Fitnessstudio?',
+            faqTwoAnswer: 'Nein. Dein Training lässt sich so anpassen, dass du zu Hause trainieren kannst. Wenn du lieber ins Fitnessstudio gehst, passen wir deinen Plan natürlich daran an.',
             faqThreeQuestion: 'Brauche ich Equipment?',
-            faqThreeAnswer: 'Für die erste Beratung nicht. Wenn später ein Training entsteht, wird es an dein Umfeld angepasst: Zuhause, Studio oder einfache Hilfsmittel.',
-            faqFourQuestion: 'Wie buche ich aktuell einen Termin?',
-            faqFourAnswer: 'Wähle unten auf der Seite im Kalender einen Termin. Du bekommst danach eine Bestätigung per E-Mail.',
+            faqThreeAnswer: 'Das hängt von deinem Level und deinen Zielen ab. Auch wenn du Equipment brauchst, bleibt es sehr überschaubar, zum Beispiel Widerstandsbänder oder Kurzhanteln.',
+            faqCostQuestion: 'Was kostet das Coaching?',
+            faqCostAnswer: 'Ich biete verschiedene Pakete und Ansätze an, je nach deiner aktuellen Situation. Alles über den Ansatz und die Kosten erfährst du im 30-minütigen Videocall.',
+            faqDecisionQuestion: 'Muss ich mich direkt nach dem ersten Gespräch entscheiden?',
+            faqDecisionAnswer: 'Nein, überhaupt nicht. Im 15-minütigen Telefonat bekommst du einen ersten Eindruck und erzählst mir von deinen aktuellen Zielen. Danach bekommst du im 30-minütigen Videocall mehr Informationen und ein Angebot, das auf dich zugeschnitten ist.',
             faqFiveQuestion: 'In welcher Sprache findet das Coaching statt?',
-            faqFiveAnswer: 'Auf Deutsch oder Englisch, ganz wie du möchtest. Das gilt für die Beratung, das Training und den Chat.',
-            contactEyebrow: 'Lieber direkt schreiben?',
-            bookingEyebrow: 'Online buchen',
+            faqFiveAnswer: 'Auf Deutsch oder Englisch, ganz wie du möchtest.',
+            contactEyebrow: 'Kontakt',
             bookingTitle: 'Buche deine kostenlose Beratung',
             bookingLead: 'Wähle in meinem Kalender einen Termin, der dir passt.',
             bookingConsentText: 'Der Kalender wird von Calendly (USA) bereitgestellt und erst geladen, wenn du auf den Button klickst. Calendly kann dann Cookies setzen und Daten wie deine IP-Adresse verarbeiten. Deine Auswahl wird auf diesem Gerät gespeichert, damit der Kalender beim nächsten Besuch direkt erscheint. Du kannst ihn jederzeit wieder ausblenden.',
@@ -100,43 +104,56 @@ document.addEventListener('DOMContentLoaded', () => {
             bookingExternal: 'Calendly in neuem Tab öffnen',
             impressumTitle: 'Impressum',
             impressumProvider: 'Angaben gemäß § 5 DDG',
-            addressPlaceholder: 'Adresse folgt',
             legalContact: 'Kontakt',
-            vatPlaceholder: 'folgt',
-            impressumNote: 'Hinweis: Adresse, USt-IdNr. und weitere Pflichtangaben müssen vor dem öffentlichen Launch final geprüft und ergänzt werden.',
             privacyTitle: 'Datenschutzerklärung',
-            privacyIntro: 'Diese MVP-Version verwendet keine Analytics-Skripte, keine Marketing-Pixel und keine eingebetteten Drittanbieter-Widgets.',
-            privacyForm: 'Wenn du das Formular nutzt, öffnet dein E-Mail-Programm eine vorbereitete Nachricht. Die Verarbeitung erfolgt dann über deine E-Mail-App und den E-Mail-Dienst der Empfängerin.',
-            privacyRights: 'Du kannst Auskunft, Berichtigung oder Löschung deiner personenbezogenen Daten verlangen. Die finale Datenschutzerklärung muss vor dem Launch rechtlich geprüft werden.',
+            privacyPageEyebrow: 'Datenschutz',
+            privacyPageIntro: 'Hier erfährst du, welche Daten beim Besuch dieser Website verarbeitet werden und welche Rechte du hast.',
+            privacyControllerHeading: 'Verantwortliche',
+            privacyOverviewHeading: 'Überblick',
+            privacyEmailHeading: 'Kontakt per E-Mail',
+            privacyCalendlyHeading: 'Terminbuchung mit Calendly',
+            privacyStorageHeading: 'Gespeicherte Einstellungen',
+            privacyRightsHeading: 'Deine Rechte',
+            privacyHostingHeading: 'Hosting und Server-Log-Dateien',
+            privacyHosting: 'Diese Website wird bei GitHub Pages gehostet (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Wenn du die Website aufrufst, speichert GitHub automatisch technische Daten in sogenannten Server-Log-Dateien, zum Beispiel deine IP-Adresse, Datum und Uhrzeit des Aufrufs, die aufgerufene Seite, die zuvor besuchte Seite sowie Browsertyp und Betriebssystem. Das ist technisch nötig, um die Website auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist mein berechtigtes Interesse an einer sicheren und funktionierenden Website (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übermittelt werden.',
+            privacyHostingMore: 'Mehr dazu in der Datenschutzerklärung von GitHub:',
+            privacySslHeading: 'SSL- bzw. TLS-Verschlüsselung',
+            privacySsl: 'Diese Website nutzt aus Sicherheitsgründen eine SSL- bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennst du am Schloss-Symbol und an „https://“ in der Adresszeile deines Browsers. So können Daten, die du an diese Website überträgst, nicht von Dritten mitgelesen werden.',
+            privacyInstagramHeading: 'Link zu Instagram',
+            privacyInstagram: 'Auf dieser Website verlinke ich mein Instagram-Profil. Das ist ein einfacher Link und kein eingebettetes Plugin: Beim Aufruf dieser Website werden keine Daten an Instagram übertragen. Erst wenn du auf den Link klickst, öffnet sich Instagram (Meta Platforms Ireland Limited), und es gilt dessen Datenschutzerklärung.',
+            privacyRetentionHeading: 'Speicherdauer',
+            privacyRetention: 'Soweit oben keine genauere Speicherdauer genannt ist, speichere ich personenbezogene Daten nur so lange, wie es für den jeweiligen Zweck nötig ist. Wenn du die Löschung verlangst oder eine Einwilligung widerrufst, lösche ich deine Daten, sofern keine gesetzlichen Aufbewahrungsfristen (zum Beispiel aus dem Steuerrecht) dagegensprechen.',
+            privacyObjectionHeading: 'Widerspruchsrecht',
+            privacyObjection: 'Wenn ich Daten auf Grundlage meines berechtigten Interesses verarbeite (Art. 6 Abs. 1 lit. f DSGVO), kannst du dieser Verarbeitung jederzeit aus Gründen widersprechen, die sich aus deiner besonderen Situation ergeben (Art. 21 DSGVO). Ich verarbeite deine Daten dann nicht mehr, es sei denn, ich kann zwingende schutzwürdige Gründe nachweisen, die deine Interessen überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.',
+            privacyIntro: 'Diese Website verwendet keine Analyse- oder Marketing-Tools. Beim Aufruf der Seite werden keine Cookies gesetzt. Schriften und Symbole sind direkt auf dieser Website gespeichert und werden nicht von fremden Servern geladen.',
+            privacyEmail: 'Wenn du mir eine E-Mail schreibst, verarbeite ich deine Angaben (zum Beispiel Name, E-Mail-Adresse und Inhalt der Nachricht), um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b DSGVO). Ich lösche diese Daten, sobald sie dafür nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen.',
+            privacyCalendly: 'Für die Terminbuchung nutze ich Calendly (Calendly LLC, USA). Der Kalender wird erst geladen, wenn du auf „Kalender anzeigen“ klickst. Mit diesem Klick willigst du ein, dass Calendly Cookies setzt und Daten wie deine IP-Adresse und deine Buchungsangaben verarbeitet (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Dabei können Daten in die USA übermittelt werden; Calendly ist nach dem EU-US Data Privacy Framework zertifiziert. Du kannst deine Einwilligung jederzeit widerrufen, indem du auf „Kalender ausblenden und Auswahl vergessen“ klickst.',
+            privacyStorage: 'Im Speicher deines Browsers werden nur zwei Einstellungen abgelegt: deine Sprachauswahl, wenn du die Sprache wechselst, und deine Entscheidung zum Kalender. Diese Angaben bleiben auf deinem Gerät und werden nicht an mich gesendet.',
+            privacyRights: 'Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Eine Einwilligung kannst du jederzeit für die Zukunft widerrufen. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren.',
             footerTagline: 'Mobility & Fitness Coaching für mehr Bewegungsfreiheit im Alltag.',
             footerImpressum: 'Impressum',
             footerPrivacy: 'Datenschutz',
             legalHomeLabel: 'Tatsi in motion – Zur Startseite von Tatsiana Rukhlenko',
             legalPageEyebrow: 'Anbieterkennzeichnung',
             legalPageTitle: 'Impressum',
-            legalPageIntro: 'Angaben gemäß § 5 DDG. Diese Seite enthält typische Pflichtangaben für den MVP und muss vor dem öffentlichen Launch mit den finalen Daten geprüft und ergänzt werden.',
+            legalPageIntro: 'Hier findest du die gesetzlichen Angaben zu dieser Website.',
             legalProviderHeading: 'Angaben gemäß § 5 DDG',
             legalCountry: 'Deutschland',
+            legalContactPhoneLabel: 'Mobil:',
             legalContactEmailLabel: 'E-Mail:',
             legalContactInstagramLabel: 'Instagram:',
-            legalContactNote: 'Eine Telefonnummer oder ein weiterer unmittelbarer elektronischer Kontaktweg sollte ergänzt werden, sobald die finalen Kontaktdaten vorliegen.',
-            legalVatHeading: 'Umsatzsteuer',
-            legalVatText: 'Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: folgt',
+            legalWIdHeading: 'Wirtschafts-Identifikationsnummer',
+            legalWIdText: 'Wirtschafts-Identifikationsnummer gemäß § 139c Abgabenordnung: DE427668029-00001',
             legalResponsibleHeading: 'Verantwortlich für den Inhalt',
-            legalResponsibleNote: 'Falls die Website später journalistisch-redaktionelle Inhalte enthält, muss diese Angabe vor dem Launch nach § 18 Abs. 2 MStV final geprüft werden.',
-            legalOdrHeading: 'EU-Streitschlichtung',
-            legalOdrPrefix: 'Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung bereit:',
             legalConsumerHeading: 'Verbraucherstreitbeilegung',
-            legalConsumerText: 'Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.',
+            legalConsumerText: 'Ich bin nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.',
             legalContentLiabilityHeading: 'Haftung für Inhalte',
-            legalContentLiabilityText: 'Als Diensteanbieterin sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Wir bemühen uns, die Inhalte aktuell und korrekt zu halten. Eine Gewähr für Vollständigkeit, Richtigkeit und Aktualität wird jedoch nicht übernommen.',
+            legalContentLiabilityText: 'Als Diensteanbieterin bin ich für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Ich bemühe mich, die Inhalte aktuell und korrekt zu halten. Eine Gewähr für Vollständigkeit, Richtigkeit und Aktualität wird jedoch nicht übernommen.',
             legalLinksLiabilityHeading: 'Haftung für Links',
-            legalLinksLiabilityText: 'Diese Website kann Links zu externen Websites Dritter enthalten, auf deren Inhalte wir keinen Einfluss haben. Für diese fremden Inhalte ist der jeweilige Anbieter oder Betreiber der verlinkten Seite verantwortlich. Bei Bekanntwerden von Rechtsverletzungen entfernen wir entsprechende Links zeitnah.',
+            legalLinksLiabilityText: 'Diese Website kann Links zu externen Websites Dritter enthalten, auf deren Inhalte ich keinen Einfluss habe. Für diese fremden Inhalte ist der jeweilige Anbieter oder Betreiber der verlinkten Seite verantwortlich. Wenn mir Rechtsverletzungen bekannt werden, entferne ich die entsprechenden Links umgehend.',
             legalCopyrightHeading: 'Urheberrecht',
             legalCopyrightText: 'Die auf dieser Website erstellten Inhalte, Texte, Bilder und Gestaltungen unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung oder sonstige Nutzung außerhalb der Grenzen des Urheberrechts benötigen die vorherige Zustimmung der jeweiligen Rechteinhaberin.',
             legalPhotoCredit: 'Bildnachweis: Fotos von Tatsiana Rukhlenko beziehungsweise mit Zustimmung für diese Website bereitgestellte Trainerfotos.',
-            legalMvpHeading: 'Hinweis zum MVP',
-            legalMvpText: 'Adresse, Telefonnummer beziehungsweise weiterer Kontaktweg, Umsatzsteuerdaten, Qualifikationen und gegebenenfalls weitere Pflichtangaben müssen vor Veröffentlichung final ergänzt und rechtlich geprüft werden.',
             legalBackHome: 'Zurück zur Startseite',
             legalPrivacyLink: 'Datenschutzerklärung'
         },
@@ -147,17 +164,21 @@ document.addEventListener('DOMContentLoaded', () => {
             navAbout: 'About me',
             navFaq: 'FAQ',
             navContact: 'Contact',
+            navHome: 'Homepage',
             navCta: 'Free consultation',
             heroEyebrow: 'Tatsiana Rukhlenko Fitness Coaching',
             heroTitle: 'Build a body that keeps up with the life you want.',
             heroLead: 'I help busy women move freely and feel strong and confident in their bodies.',
             heroPrimary: 'Free consultation',
+            heroFact1: 'Online or in person',
+            heroFact2: '1:1 coaching',
+            heroFact3: 'Training & nutrition',
+            heroFact4: 'Individual approach',
             mobileCtaPrimary: 'Book a time',
             mobileCtaEmail: 'Email',
-            forYouEyebrow: 'Who it helps',
             forYouTitle: 'Tired of feeling held back by your body?',
             forYouLead: 'Working with me will help you:',
-            benefit1: 'Get a healthy, strong back and counteract long hours of sitting',
+            benefit1: 'Strengthen your back and balance out long hours of sitting',
             benefit2: 'Improve your posture and feel more confident in your body',
             benefit3: 'Build muscles that help your body move together as a whole',
             benefit4: 'Learn to trust your body and find joy in movement',
@@ -165,11 +186,11 @@ document.addEventListener('DOMContentLoaded', () => {
             servicesTitle: 'My approach',
             coachingTitle: 'You will benefit from:',
             coachingStartTitle: 'A personal start',
-            coachingStartText: 'A 1:1 onboarding call (30 min) to talk through where you are now and set your goals together.',
-            coachingPlanTitle: 'Training that fits you',
-            coachingPlanText: 'Individual training plans for home, alternative plans for holidays, and regular progress reviews with adjustments.',
+            coachingStartText: 'A 1:1 onboarding call where we go through all parts of the coaching together, such as your individual training plan, the tracking features, and nutrition. Together we set your goals, and I show you the approach to reach them.',
+            coachingPlanTitle: 'Easy to fit into your daily life',
+            coachingPlanText: 'I offer a flexible approach: you choose whether you want to train at home or at the gym.',
             coachingExercisesTitle: 'Carefully chosen training plan',
-            coachingExercisesText: 'A thorough selection of exercises based on your specific needs, combining mobility and strength training.',
+            coachingExercisesText: 'A thorough selection of exercises based on your specific needs, combining mobility and strength training, with a progressive increase in training load.',
             coachingFeedbackTitle: 'Feedback and 1:1 training',
             coachingFeedbackText: 'Feedback on your technique, live or by video, and fixed appointments for 1:1 online personal training.',
             coachingNutritionTitle: 'Nutrition made easy',
@@ -180,15 +201,15 @@ document.addEventListener('DOMContentLoaded', () => {
             servicesCta: 'Free consultation',
             mobilityServicesTitle: 'Mobility focus',
             processEyebrow: 'Process',
-            processTitle: 'From request to a clear next step.',
-            processOneTitle: 'Choose a time',
-            processOneText: 'You pick a free slot in the calendar that suits you.',
-            processTwoTitle: 'Get a confirmation',
-            processTwoText: 'You receive a confirmation with all the details by email.',
-            processThreeTitle: 'Talk online',
-            processThreeText: 'In the call, we clarify what moves you, what limits you, and which direction makes sense.',
-            processFourTitle: 'Know the next step',
-            processFourText: 'You receive a clear recommendation without medical diagnosis or unrealistic promises.',
+            processTitle: 'From our first contact to working together long term.',
+            processOneTitle: 'Get to know each other',
+            processOneText: 'A short phone call (15 min): you tell me about your goals and expectations, and we decide if working together could be the right fit.',
+            processTwoTitle: 'Your personal approach',
+            processTwoText: 'In a video call (30 min), I present an approach tailored to your needs, and you decide whether it suits you.',
+            processThreeTitle: '1:1 onboarding',
+            processThreeText: 'In 1:1 sessions (1 hour each), online or in person, we go through your training plan together. I give you all the tools you need for the best possible results: training programme, nutrition, habits, tracking and more.',
+            processFourTitle: 'Working together long term',
+            processFourText: 'I’m here for you: I motivate you, answer your questions, correct your technique and continuously adapt your training programme.',
             aboutEyebrow: 'About me',
             aboutTitle: 'Give your body the movement it deserves and see your life change for the better.',
             aboutTextOne: 'For many years, I trained against my body instead of with it: too intense, too often, without enough rest, without a clear structure, and without paying attention to nutrition.',
@@ -201,19 +222,19 @@ document.addEventListener('DOMContentLoaded', () => {
             certPilates: 'Pilates instructor',
             certZumba: 'Zumba instructor',
             faqEyebrow: 'FAQ',
-            faqTitle: 'Common questions before the first consultation.',
-            faqOneQuestion: 'Is this only for athletic people?',
-            faqOneAnswer: 'No. The consultation is especially useful if you want an understandable start and want to begin without overwhelm.',
-            faqTwoQuestion: 'Is this pain treatment?',
-            faqTwoAnswer: 'No. Coaching does not replace medical diagnosis or therapy. We carefully discuss movement limitations and practical training options.',
+            faqOneQuestion: 'Do I need a specific fitness level?',
+            faqOneAnswer: 'Absolutely not. I’m happy to help you start from zero.',
+            faqTwoQuestion: 'Do I need a gym membership?',
+            faqTwoAnswer: 'No. Your workouts can be adapted to training at home. If you prefer to go to the gym, of course we will adapt your plan to that.',
             faqThreeQuestion: 'Do I need equipment?',
-            faqThreeAnswer: 'Not for the first consultation. If training is developed later, it can be adapted to your setting: home, gym, or simple tools.',
-            faqFourQuestion: 'How do I book a time right now?',
-            faqFourAnswer: 'Choose a time in the calendar at the bottom of the page. You will receive a confirmation by email.',
+            faqThreeAnswer: 'It depends on your level and goals. Even if you need equipment, it stays very manageable, for example resistance bands or dumbbells.',
+            faqCostQuestion: 'What does the coaching cost?',
+            faqCostAnswer: 'I offer different packages and approaches depending on your current situation. You will find out everything about the approach and the costs in the 30-minute video call.',
+            faqDecisionQuestion: 'Do I have to decide right after the first call?',
+            faqDecisionAnswer: 'Not at all. The 15-minute call is for you to get a first impression and share your current goals with me. After that, you will get more information and a tailored offer in the 30-minute video call.',
             faqFiveQuestion: 'In which language is the coaching?',
-            faqFiveAnswer: 'In German or English, whichever you prefer. This applies to the consultation, the training, and the chat.',
-            contactEyebrow: 'Prefer to message me directly?',
-            bookingEyebrow: 'Book online',
+            faqFiveAnswer: 'In German or English, whichever you prefer.',
+            contactEyebrow: 'Contact',
             bookingTitle: 'Book your free consultation',
             bookingLead: 'Choose a time that suits you in my calendar.',
             bookingConsentText: 'The calendar is provided by Calendly (USA) and only loads after you click the button. Calendly may then set cookies and process data such as your IP address. Your choice is saved on this device, so the calendar appears directly on your next visit. You can hide it again at any time.',
@@ -223,43 +244,56 @@ document.addEventListener('DOMContentLoaded', () => {
             bookingExternal: 'Open Calendly in a new tab',
             impressumTitle: 'Imprint',
             impressumProvider: 'Information according to Section 5 DDG',
-            addressPlaceholder: 'Address to be added',
             legalContact: 'Contact',
-            vatPlaceholder: 'to be added',
-            impressumNote: 'Note: address, VAT ID, and any further mandatory legal details must be reviewed and completed before public launch.',
             privacyTitle: 'Privacy Policy',
-            privacyIntro: 'This MVP version does not use analytics scripts, marketing pixels, or embedded third-party widgets.',
-            privacyForm: 'When you use the form, your email app opens a prepared message. Processing then happens through your email app and the recipient email service.',
-            privacyRights: 'You may request access, correction, or deletion of your personal data. The final privacy policy must be legally reviewed before launch.',
+            privacyPageEyebrow: 'Privacy',
+            privacyPageIntro: 'Here you can find out which data is processed when you visit this website and what rights you have.',
+            privacyControllerHeading: 'Controller',
+            privacyOverviewHeading: 'Overview',
+            privacyEmailHeading: 'Contact by email',
+            privacyCalendlyHeading: 'Booking with Calendly',
+            privacyStorageHeading: 'Saved settings',
+            privacyRightsHeading: 'Your rights',
+            privacyHostingHeading: 'Hosting and server log files',
+            privacyHosting: 'This website is hosted on GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). When you open the website, GitHub automatically stores technical data in so-called server log files, for example your IP address, the date and time of your visit, the page you opened, the page you came from, and your browser type and operating system. This is technically necessary to deliver the website and protect it against attacks. The legal basis is my legitimate interest in a secure and working website (Art. 6(1)(f) GDPR). Data may be transferred to the USA in the process.',
+            privacyHostingMore: 'More in GitHub’s privacy statement:',
+            privacySslHeading: 'SSL/TLS encryption',
+            privacySsl: 'For security reasons, this website uses SSL/TLS encryption. You can recognise an encrypted connection by the lock symbol and “https://” in your browser’s address bar. This means that data you send to this website cannot be read by third parties.',
+            privacyInstagramHeading: 'Link to Instagram',
+            privacyInstagram: 'This website links to my Instagram profile. It is a simple link, not an embedded plugin: no data is sent to Instagram when you open this website. Only when you click the link does Instagram (Meta Platforms Ireland Limited) open, and its privacy policy applies.',
+            privacyRetentionHeading: 'Storage period',
+            privacyRetention: 'Unless a more specific storage period is mentioned above, I keep personal data only as long as it is needed for the respective purpose. If you request deletion or withdraw your consent, I delete your data unless legal retention periods (for example under tax law) require me to keep it.',
+            privacyObjectionHeading: 'Right to object',
+            privacyObjection: 'If I process data based on my legitimate interest (Art. 6(1)(f) GDPR), you can object to this processing at any time on grounds relating to your particular situation (Art. 21 GDPR). I will then no longer process your data, unless I can demonstrate compelling legitimate grounds that override your interests, or the processing serves to establish, exercise, or defend legal claims.',
+            privacyIntro: 'This website does not use any analytics or marketing tools. No cookies are set when you open the page. Fonts and icons are stored directly on this website and are not loaded from other servers.',
+            privacyEmail: 'If you send me an email, I process your details (for example your name, email address, and the content of your message) to answer your request (Art. 6(1)(b) GDPR). I delete this data once it is no longer needed for that purpose and no legal retention obligations apply.',
+            privacyCalendly: 'For booking appointments, I use Calendly (Calendly LLC, USA). The calendar only loads after you click “Show calendar”. With this click, you consent to Calendly setting cookies and processing data such as your IP address and your booking details (Art. 6(1)(a) GDPR, Section 25(1) TDDDG). Data may be transferred to the USA in the process; Calendly is certified under the EU-U.S. Data Privacy Framework. You can withdraw your consent at any time by clicking “Hide calendar and forget my choice”.',
+            privacyStorage: 'Only two settings are saved in your browser’s storage: your language choice, if you switch the language, and your decision about the calendar. This information stays on your device and is not sent to me.',
+            privacyRights: 'You have the right to access, correction, deletion, restriction of processing, data portability, and objection. You can withdraw any consent at any time with effect for the future. You also have the right to lodge a complaint with a data protection supervisory authority.',
             footerTagline: 'Mobility & Fitness Coaching for more freedom of movement in everyday life.',
             footerImpressum: 'Imprint',
             footerPrivacy: 'Privacy',
             legalHomeLabel: 'Tatsi in motion – Go to Tatsiana Rukhlenko homepage',
             legalPageEyebrow: 'Provider information',
             legalPageTitle: 'Imprint',
-            legalPageIntro: 'Information according to Section 5 DDG. This page contains typical legal notice information for the MVP and must be reviewed and completed with final details before public launch.',
+            legalPageIntro: 'Here you will find the legal information about this website.',
             legalProviderHeading: 'Information according to Section 5 DDG',
             legalCountry: 'Germany',
+            legalContactPhoneLabel: 'Mobile:',
             legalContactEmailLabel: 'Email:',
             legalContactInstagramLabel: 'Instagram:',
-            legalContactNote: 'A phone number or another direct electronic contact option should be added once the final contact details are available.',
-            legalVatHeading: 'VAT',
-            legalVatText: 'VAT identification number according to Section 27a of the German VAT Act: to be added',
+            legalWIdHeading: 'Business identification number',
+            legalWIdText: 'Business identification number (Wirtschafts-Identifikationsnummer) according to Section 139c of the German Fiscal Code: DE427668029-00001',
             legalResponsibleHeading: 'Responsible for content',
-            legalResponsibleNote: 'If the website later contains journalistic-editorial content, this information must be reviewed before launch according to Section 18(2) MStV.',
-            legalOdrHeading: 'EU dispute resolution',
-            legalOdrPrefix: 'The European Commission provides a platform for online dispute resolution:',
             legalConsumerHeading: 'Consumer dispute resolution',
-            legalConsumerText: 'We are not obliged and not willing to participate in dispute resolution proceedings before a consumer arbitration board.',
+            legalConsumerText: 'I am not obliged and not willing to participate in dispute resolution proceedings before a consumer arbitration board.',
             legalContentLiabilityHeading: 'Liability for content',
-            legalContentLiabilityText: 'As a service provider, we are responsible for our own content on these pages under general law. We make reasonable efforts to keep the content current and correct. However, no guarantee is given for completeness, accuracy, or timeliness.',
+            legalContentLiabilityText: 'As a service provider, I am responsible for my own content on these pages under general law. I make reasonable efforts to keep the content current and correct. However, no guarantee is given for completeness, accuracy, or timeliness.',
             legalLinksLiabilityHeading: 'Liability for links',
-            legalLinksLiabilityText: 'This website may contain links to external third-party websites over whose content we have no influence. The respective provider or operator of the linked page is responsible for that third-party content. If we become aware of legal violations, we will remove corresponding links promptly.',
+            legalLinksLiabilityText: 'This website may contain links to external third-party websites over whose content I have no influence. The respective provider or operator of the linked page is responsible for that third-party content. If I become aware of legal violations, I will remove corresponding links promptly.',
             legalCopyrightHeading: 'Copyright',
             legalCopyrightText: 'The content, text, images, and design created for this website are subject to German copyright law. Reproduction, editing, distribution, or other use beyond the limits of copyright law requires prior consent from the respective rights holder.',
             legalPhotoCredit: 'Photo credit: photos of Tatsiana Rukhlenko or trainer photos provided with permission for this website.',
-            legalMvpHeading: 'MVP note',
-            legalMvpText: 'Address, phone number or another contact option, VAT details, qualifications, and any further mandatory information must be finalized and legally reviewed before publication.',
             legalBackHome: 'Back to homepage',
             legalPrivacyLink: 'Privacy Policy'
         }
@@ -405,92 +439,9 @@ document.addEventListener('DOMContentLoaded', () => {
         link.addEventListener('click', scrollToBooking);
     });
 
-    /*
-        The hero lines move with SVG <animate>, which the CSS reduced-motion
-        rule cannot stop. Pause them for visitors who prefer less motion.
-    */
-    const heroLines = document.querySelector('.hero-lines');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    function updateHeroLineMotion() {
-        if (!heroLines || typeof heroLines.pauseAnimations !== 'function') {
-            return;
-        }
-
-        if (reducedMotion.matches) {
-            heroLines.pauseAnimations();
-            heroLines.setCurrentTime(0);
-        } else {
-            heroLines.unpauseAnimations();
-        }
-    }
-
-    reducedMotion.addEventListener('change', updateHeroLineMotion);
-
-    /*
-        Fit the hero lines into the empty area below the intro text, left of
-        the photo and above the button, so they never run behind text or the
-        photo. The text length changes with the language and screen size, so
-        this runs again whenever the layout changes.
-    */
-    const hero = document.querySelector('.hero');
-    const heroLead = hero ? hero.querySelector('.hero-lead') : null;
-    const heroButton = hero ? hero.querySelector('.hero-cta') : null;
-    const heroMedia = hero ? hero.querySelector('.hero-media') : null;
-    const minimumLineWidth = 140;
-    const gapBelowIntro = 4;
-    const gapAboveButton = 12;
-    const gapBeforePhoto = 16;
-    // The thin teal line around the photo sits 10px outside it.
-    const photoLineSpace = 12;
-
-    function positionHeroLines() {
-        if (!heroLines || !hero || !heroLead) {
-            return;
-        }
-
-        const heroBox = hero.getBoundingClientRect();
-        const leadBottom = heroLead.getBoundingClientRect().bottom;
-        const buttonTop = heroButton ? heroButton.getBoundingClientRect().top : heroBox.bottom;
-        const mediaLeft = heroMedia ? heroMedia.getBoundingClientRect().left - photoLineSpace : heroBox.right;
-
-        const top = leadBottom - heroBox.top + gapBelowIntro;
-        const height = buttonTop - heroBox.top - top - gapAboveButton;
-        const left = 0;
-        const width = mediaLeft - heroBox.left - gapBeforePhoto;
-
-        if (width < minimumLineWidth || height < 60) {
-            heroLines.classList.add('is-hidden');
-            return;
-        }
-
-        heroLines.classList.remove('is-hidden');
-        heroLines.style.setProperty('--lines-top', `${Math.round(top)}px`);
-        heroLines.style.setProperty('--lines-left', `${Math.round(left)}px`);
-        heroLines.style.setProperty('--lines-width', `${Math.round(width)}px`);
-        heroLines.style.setProperty('--lines-height', `${Math.round(height)}px`);
-    }
-
-    if (heroLines && hero && 'ResizeObserver' in window) {
-        new ResizeObserver(positionHeroLines).observe(hero);
-    }
-
-    languageButtons.forEach((button) => {
-        button.addEventListener('click', positionHeroLines);
-    });
-
-    if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(positionHeroLines);
-    }
-
     translatePage(getInitialLanguage());
     initializeRevealAnimation();
     initializeMobileConversionBar();
-    updateHeroLineMotion();
-    positionHeroLines();
-
-    // The text slides in slightly on load, so measure again once it has settled.
-    window.setTimeout(positionHeroLines, 800);
 
     /*
         Calendly booking calendar (two-click solution with a remembered choice).

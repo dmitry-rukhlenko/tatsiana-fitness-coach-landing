@@ -9,9 +9,9 @@
         no analytics, no tracking pixels, no fonts from other servers, and no cookie banner.
     -->
     <title>Tatsiana Rukhlenko | Mobility & Fitness Coaching</title>
-    <meta name="description" content="Kostenlose Online-Beratung mit Tatsiana Rukhlenko: Mobility, Bewegungsfreiheit, Haltung und alltagstaugliches Training.">
+    <meta name="description" content="Mobility- und Fitness-Coaching mit Tatsiana Rukhlenko: Ich helfe vielbeschäftigten Frauen, sich frei zu bewegen und sich in ihrem Körper stark und selbstbewusst zu fühlen.">
     <meta property="og:title" content="Tatsiana Rukhlenko | Mobility & Fitness Coaching">
-    <meta property="og:description" content="Mehr Bewegungsfreiheit, bessere Körperkontrolle und ein Trainingsansatz, der zu deinem Alltag passt.">
+    <meta property="og:description" content="Bau dir einen Körper auf, der mit dem Leben mithält, das du dir wünschst.">
     <meta property="og:image" content="images/tatsiana-hero.jpg">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#FFFDF3">
@@ -46,70 +46,30 @@
                 JavaScript swaps copy using data-i18n attributes and stores the choice locally.
             -->
             <div class="language-switcher" aria-label="Language selector">
-                <button class="language-button is-active" type="button" data-lang-switch="de" aria-pressed="true">DE</button>
-                <button class="language-button" type="button" data-lang-switch="en" aria-pressed="false">EN</button>
+                <button class="language-button is-active" type="button" data-lang-switch="en" aria-pressed="true">EN</button>
+                <button class="language-button" type="button" data-lang-switch="de" aria-pressed="false">DE</button>
             </div>
         </div>
     </header>
 
     <main id="main">
         <section class="hero section-panel">
-            <!-- Decorative flowing lines: movement, inspired by the wave in the logo. -->
-            <svg class="hero-lines" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                <defs>
-                    <!-- Soft at both ends, clearly visible in the middle of the empty area. -->
-                    <linearGradient id="hero-line-aqua" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0">
-                        <stop class="line-aqua" offset="0" stop-opacity="0"/>
-                        <stop class="line-aqua" offset="0.12" stop-opacity="0.85"/>
-                        <stop class="line-aqua" offset="0.85" stop-opacity="1"/>
-                        <stop class="line-aqua" offset="1" stop-opacity="0.15"/>
-                    </linearGradient>
-                    <linearGradient id="hero-line-teal" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0">
-                        <stop class="line-teal" offset="0" stop-opacity="0"/>
-                        <stop class="line-teal" offset="0.12" stop-opacity="0.35"/>
-                        <stop class="line-teal" offset="0.85" stop-opacity="0.55"/>
-                        <stop class="line-teal" offset="1" stop-opacity="0.1"/>
-                    </linearGradient>
-                </defs>
-                <!-- Each line slowly flows between three wave shapes, at its own speed. -->
-                <path class="hero-line hero-line-1" d="M0 200 C 220 300, 420 260, 620 160 S 980 20, 1200 110">
-                    <animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0; 0.25; 0.5; 0.75; 1" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1; 0.45 0 0.55 1; 0.45 0 0.55 1"
-                        values="M0 200 C 220 300, 420 260, 620 160 S 980 20, 1200 110;
-                                M0 170 C 240 260, 440 300, 660 190 S 1000 60, 1200 80;
-                                M0 200 C 220 300, 420 260, 620 160 S 980 20, 1200 110;
-                                M0 225 C 200 320, 390 220, 590 130 S 960 0, 1200 140;
-                                M0 200 C 220 300, 420 260, 620 160 S 980 20, 1200 110"/>
-                </path>
-                <path class="hero-line hero-line-2" d="M0 222 C 220 310, 430 282, 640 188 S 985 62, 1200 140">
-                    <animate attributeName="d" dur="11s" repeatCount="indefinite" calcMode="spline" keyTimes="0; 0.25; 0.5; 0.75; 1" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1; 0.45 0 0.55 1; 0.45 0 0.55 1"
-                        values="M0 222 C 220 310, 430 282, 640 188 S 985 62, 1200 140;
-                                M0 250 C 240 330, 400 250, 610 160 S 960 40, 1200 165;
-                                M0 222 C 220 310, 430 282, 640 188 S 985 62, 1200 140;
-                                M0 195 C 200 290, 460 310, 670 215 S 1010 90, 1200 115;
-                                M0 222 C 220 310, 430 282, 640 188 S 985 62, 1200 140"/>
-                </path>
-                <path class="hero-line hero-line-3" d="M0 244 C 220 318, 440 302, 660 216 S 990 104, 1200 170">
-                    <animate attributeName="d" dur="13s" repeatCount="indefinite" calcMode="spline" keyTimes="0; 0.25; 0.5; 0.75; 1" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1; 0.45 0 0.55 1; 0.45 0 0.55 1"
-                        values="M0 244 C 220 318, 440 302, 660 216 S 990 104, 1200 170;
-                                M0 220 C 200 300, 470 320, 690 240 S 1010 130, 1200 150;
-                                M0 244 C 220 318, 440 302, 660 216 S 990 104, 1200 170;
-                                M0 268 C 240 330, 410 280, 630 196 S 970 80, 1200 192;
-                                M0 244 C 220 318, 440 302, 660 216 S 990 104, 1200 170"/>
-                </path>
-            </svg>
-
-            <div class="hero-heading reveal">
+            <!-- Hero: one large sand-coloured card. Text on the left; the framed
+                 photo on the right pokes out above the top edge of the card. -->
+            <div class="hero-text reveal">
                 <p class="eyebrow" data-i18n="heroEyebrow">Tatsiana Rukhlenko Fitness Coaching</p>
-                <h1 data-i18n="heroTitle">Freier bewegen. Stärker trainieren. Besser fühlen.</h1>
-                <p class="hero-lead" data-i18n="heroLead">Kostenlose Online-Beratung für Erwachsene, die mehr Bewegungsfreiheit, bessere Haltung und ein Training suchen, das wirklich in den Alltag passt.</p>
-            </div>
-
-            <div class="hero-copy reveal">
+                <h1 data-i18n="heroTitle">Bau dir einen Körper auf, der mit dem Leben mithält, das du dir wünschst.</h1>
+                <p class="hero-lead" data-i18n="heroLead">Ich helfe vielbeschäftigten Frauen, sich frei zu bewegen und sich in ihrem Körper stark und selbstbewusst zu fühlen.</p>
+                <ul class="hero-facts">
+                    <li data-i18n="heroFact1">Online oder vor Ort</li>
+                    <li data-i18n="heroFact2">1:1-Coaching</li>
+                    <li data-i18n="heroFact3">Training &amp; Ernährung</li>
+                    <li data-i18n="heroFact4">Individueller Ansatz</li>
+                </ul>
                 <div class="hero-cta">
                     <a class="button button-primary" href="#booking" data-i18n="heroPrimary">Kostenlose Beratung</a>
                 </div>
             </div>
-
             <div class="hero-media reveal" aria-label="Tatsiana Rukhlenko portrait">
                 <img src="images/tatsiana-mobility.jpg" width="933" height="1400" fetchpriority="high" alt="Tatsiana Rukhlenko steht in Sportkleidung vor grünen Büschen und lächelt über die Schulter.">
             </div>
@@ -126,48 +86,52 @@
                     <div class="coaching-included">
                         <h3 data-i18n="coachingTitle">Davon profitierst du:</h3>
                         <div class="coaching-list">
-                            <article class="coaching-item">
-                                <span class="coaching-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 21V4"/><path d="M6 4h11l-2.5 4.5L17 13H6"/></svg></span>
-                                <div>
-                                    <h4 data-i18n="coachingStartTitle">Persönlicher Start</h4>
-                                    <p data-i18n="coachingStartText">1:1-Onboarding-Call (30 Min.): Wir besprechen deine Ausgangssituation und setzen gemeinsam deine Ziele.</p>
-                                </div>
-                            </article>
-                            <article class="coaching-item">
-                                <span class="coaching-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><rect x="9" y="3" width="6" height="3.5" rx="1"/><path d="M9 11h6M9 14.5h6M9 18h3.5"/></svg></span>
-                                <div>
-                                    <h4 data-i18n="coachingPlanTitle">Training, das zu dir passt</h4>
-                                    <p data-i18n="coachingPlanText">Individuelle Trainingspläne für zu Hause, Alternativpläne für den Urlaub und regelmäßige Fortschrittsanalysen mit Anpassungen.</p>
-                                </div>
-                            </article>
-                            <article class="coaching-item">
-                                <span class="coaching-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg></span>
-                                <div>
-                                    <h4 data-i18n="coachingExercisesTitle">Sorgfältig ausgewählter Trainingsplan</h4>
-                                    <p data-i18n="coachingExercisesText">Sorgfältig ausgewählte Übungen für deine individuellen Bedürfnisse, die Mobility- und Krafttraining verbinden.</p>
-                                </div>
-                            </article>
-                            <article class="coaching-item">
-                                <span class="coaching-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="6.5" width="12.5" height="11" rx="2"/><path d="M15.5 10.5 21 7.5v9l-5.5-3z"/></svg></span>
-                                <div>
-                                    <h4 data-i18n="coachingFeedbackTitle">Feedback und 1:1-Training</h4>
-                                    <p data-i18n="coachingFeedbackText">Feedback zu deiner Übungsausführung, live oder per Video, und feste Termine für Online-Personal-Training 1:1.</p>
-                                </div>
-                            </article>
-                            <article class="coaching-item">
-                                <span class="coaching-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 19C5 10.5 10.5 5 19 5c0 8.5-5.5 14-14 14z"/><path d="M5 19l7.5-7.5"/></svg></span>
-                                <div>
-                                    <h4 data-i18n="coachingNutritionTitle">Ernährung leicht gemacht</h4>
-                                    <p data-i18n="coachingNutritionText">Gemeinsam legen wir deine Ernährungsziele fest. Du bekommst einfache Tools, um sie im Blick zu behalten, und leicht umsetzbare Tipps auf Basis deiner Ernährungsanalyse.</p>
-                                </div>
-                            </article>
-                            <article class="coaching-item">
-                                <span class="coaching-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 15a2 2 0 0 1-2 2H8.5L4 20.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M12 13.2s-3-1.7-3-3.6a1.5 1.5 0 0 1 3-.4 1.5 1.5 0 0 1 3 .4c0 1.9-3 3.6-3 3.6z"/></svg></span>
-                                <div>
-                                    <h4 data-i18n="coachingSupportTitle">Tägliche Begleitung und Motivation</h4>
-                                    <p data-i18n="coachingSupportText">Täglicher Chat-Support und ein wöchentlicher Check-in in der App: Rückblick, neue Wochenziele und Feedback, bei Bedarf als 10-minütiges Gespräch.</p>
-                                </div>
-                            </article>
+                            <div class="coaching-row">
+                                <article class="coaching-item">
+                                    <span class="coaching-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 21V4"/><path d="M6 4h11l-2.5 4.5L17 13H6"/></svg></span>
+                                    <div>
+                                        <h4 data-i18n="coachingStartTitle">Ein persönlicher Start</h4>
+                                        <p data-i18n="coachingStartText">Ein 1:1-Onboarding-Call, in dem wir gemeinsam alle Bereiche des Coachings durchgehen, zum Beispiel deinen individuellen Trainingsplan, die Tracking-Funktionen und die Ernährung. Zusammen legen wir deine Ziele fest, und ich zeige dir den Weg, wie du sie erreichst.</p>
+                                    </div>
+                                </article>
+                                <article class="coaching-item">
+                                    <span class="coaching-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><rect x="9" y="3" width="6" height="3.5" rx="1"/><path d="M9 11h6M9 14.5h6M9 18h3.5"/></svg></span>
+                                    <div>
+                                        <h4 data-i18n="coachingPlanTitle">Passt leicht in deinen Alltag</h4>
+                                        <p data-i18n="coachingPlanText">Ich biete dir einen flexiblen Ansatz: Du entscheidest, ob du zu Hause oder im Fitnessstudio trainierst.</p>
+                                    </div>
+                                </article>
+                                <article class="coaching-item">
+                                    <span class="coaching-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg></span>
+                                    <div>
+                                        <h4 data-i18n="coachingExercisesTitle">Sorgfältig zusammengestellter Trainingsplan</h4>
+                                        <p data-i18n="coachingExercisesText">Gezielt ausgewählte Übungen, abgestimmt auf deine individuellen Bedürfnisse: Mobility- und Krafttraining kombiniert, mit progressiver Belastungssteigerung.</p>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="coaching-row">
+                                <article class="coaching-item">
+                                    <span class="coaching-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="6.5" width="12.5" height="11" rx="2"/><path d="M15.5 10.5 21 7.5v9l-5.5-3z"/></svg></span>
+                                    <div>
+                                        <h4 data-i18n="coachingFeedbackTitle">Feedback und 1:1-Training</h4>
+                                        <p data-i18n="coachingFeedbackText">Feedback zu deiner Technik, live oder per Video, und feste Termine für 1:1-Online-Personal-Training.</p>
+                                    </div>
+                                </article>
+                                <article class="coaching-item">
+                                    <span class="coaching-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 19C5 10.5 10.5 5 19 5c0 8.5-5.5 14-14 14z"/><path d="M5 19l7.5-7.5"/></svg></span>
+                                    <div>
+                                        <h4 data-i18n="coachingNutritionTitle">Ernährung leicht gemacht</h4>
+                                        <p data-i18n="coachingNutritionText">Gemeinsam legen wir deine Ernährungsziele fest. Du bekommst einfache Tools, um sie zu tracken, und leicht umsetzbare Anpassungen auf Basis deiner Ernährungsanalyse.</p>
+                                    </div>
+                                </article>
+                                <article class="coaching-item">
+                                    <span class="coaching-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 15a2 2 0 0 1-2 2H8.5L4 20.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M12 13.2s-3-1.7-3-3.6a1.5 1.5 0 0 1 3-.4 1.5 1.5 0 0 1 3 .4c0 1.9-3 3.6-3 3.6z"/></svg></span>
+                                    <div>
+                                        <h4 data-i18n="coachingSupportTitle">Tägliche Begleitung und Motivation</h4>
+                                        <p data-i18n="coachingSupportText">Täglicher Chat-Support und ein wöchentlicher Check-in in der App: Rückblick, neue Wochenziele und Feedback, bei Bedarf mit einem 10-minütigen Call.</p>
+                                    </div>
+                                </article>
+                            </div>
                         </div>
                     </div>
 
@@ -176,17 +140,16 @@
             </div>
         </section>
 
-        <section class="content-section" id="for-you">
+        <section class="content-section for-you-section" id="for-you">
             <div class="section-heading reveal">
-                <p class="eyebrow" data-i18n="forYouEyebrow">Für wen</p>
-                <h2 data-i18n="forYouTitle">Keine Lust mehr, dich von deinem Körper ausbremsen zu lassen?</h2>
+                <h2 data-i18n="forYouTitle">Hast du es satt, dich von deinem Körper ausgebremst zu fühlen?</h2>
                 <p data-i18n="forYouLead">Mit mir an deiner Seite kannst du:</p>
             </div>
 
             <ul class="situation-panel reveal">
                 <li class="situation-item">
                     <span class="situation-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-                    <p data-i18n="benefit1">Einen gesunden, starken Rücken bekommen und langes Sitzen ausgleichen</p>
+                    <p data-i18n="benefit1">Deinen Rücken stärken und langes Sitzen ausgleichen</p>
                 </li>
                 <li class="situation-item">
                     <span class="situation-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
@@ -194,15 +157,15 @@
                 </li>
                 <li class="situation-item">
                     <span class="situation-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-                    <p data-i18n="benefit3">Muskeln aufbauen, die deinem Körper helfen, sich als Ganzes zu bewegen</p>
+                    <p data-i18n="benefit3">Muskeln aufbauen, damit sich dein Körper als Einheit bewegt</p>
                 </li>
                 <li class="situation-item">
                     <span class="situation-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-                    <p data-i18n="benefit4">Deinem Körper vertrauen lernen und Freude an Bewegung erleben</p>
+                    <p data-i18n="benefit4">Deinem Körper vertrauen lernen und Freude an Bewegung finden</p>
                 </li>
                 <li class="situation-item">
                     <span class="situation-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-                    <p data-i18n="benefit5">Alles machen, was du liebst, ohne dich von deinem Körper eingeschränkt zu fühlen</p>
+                    <p data-i18n="benefit5">Alles tun, was du liebst, ohne dich von deinem Körper eingeschränkt zu fühlen</p>
                 </li>
             </ul>
         </section>
@@ -210,30 +173,30 @@
         <section class="content-section process-section" id="process">
             <div class="section-heading reveal">
                 <p class="eyebrow" data-i18n="processEyebrow">Ablauf</p>
-                <h2 data-i18n="processTitle">Von der Anfrage zum klaren nächsten Schritt.</h2>
+                <h2 data-i18n="processTitle">Vom ersten Kontakt bis zur langfristigen Zusammenarbeit.</h2>
             </div>
 
             <div class="process-layout">
                 <div class="process-grid">
                     <article class="process-step reveal">
                         <span>1</span>
-                        <h3 data-i18n="processOneTitle">Termin wählen</h3>
-                        <p data-i18n="processOneText">Du wählst im Kalender einen freien Termin, der dir passt.</p>
+                        <h3 data-i18n="processOneTitle">Kennenlernen</h3>
+                        <p data-i18n="processOneText">Ein kurzes Telefonat (15 Min.): Du erzählst mir von deinen Zielen und Erwartungen, und wir entscheiden, ob eine Zusammenarbeit passen könnte.</p>
                     </article>
                     <article class="process-step reveal">
                         <span>2</span>
-                        <h3 data-i18n="processTwoTitle">Bestätigung erhalten</h3>
-                        <p data-i18n="processTwoText">Du bekommst per E-Mail eine Bestätigung mit allen Details.</p>
+                        <h3 data-i18n="processTwoTitle">Dein persönlicher Ansatz</h3>
+                        <p data-i18n="processTwoText">In einem Videocall (30 Min.) stelle ich dir einen Ansatz vor, der auf deine Bedürfnisse zugeschnitten ist, und du entscheidest, ob er zu dir passt.</p>
                     </article>
                     <article class="process-step reveal">
                         <span>3</span>
-                        <h3 data-i18n="processThreeTitle">Online sprechen</h3>
-                        <p data-i18n="processThreeText">Im Gespräch klären wir, was dich bewegt, was dich einschränkt und welche Richtung Sinn ergibt.</p>
+                        <h3 data-i18n="processThreeTitle">1:1-Onboarding</h3>
+                        <p data-i18n="processThreeText">In 1:1-Sessions (je 1 Stunde), online oder vor Ort, gehen wir deinen Trainingsplan gemeinsam durch. Ich gebe dir alle Werkzeuge an die Hand, die du für die bestmöglichen Ergebnisse brauchst: Trainingsprogramm, Ernährung, Gewohnheiten, Tracking und mehr.</p>
                     </article>
                     <article class="process-step reveal">
                         <span>4</span>
-                        <h3 data-i18n="processFourTitle">Nächsten Schritt kennen</h3>
-                        <p data-i18n="processFourText">Du bekommst eine klare Empfehlung, ohne medizinische Diagnose oder unrealistische Versprechen.</p>
+                        <h3 data-i18n="processFourTitle">Langfristige Zusammenarbeit</h3>
+                        <p data-i18n="processFourText">Ich bin für dich da: Ich motiviere dich, beantworte deine Fragen, korrigiere deine Technik und passe dein Trainingsprogramm laufend an.</p>
                     </article>
                 </div>
 
@@ -248,8 +211,8 @@
                 <p class="eyebrow" data-i18n="aboutEyebrow">Über mich</p>
                 <h2 data-i18n="aboutTitle">Gib deinem Körper die Bewegung, die er verdient, und erlebe, wie sich dein Leben zum Besseren verändert.</h2>
                 <p data-i18n="aboutTextOne">Viele Jahre lang habe ich gegen meinen Körper trainiert statt mit ihm: zu intensiv, zu oft, ohne genug Erholung, ohne klare Struktur und ohne auf meine Ernährung zu achten.</p>
-                <p data-i18n="aboutTextTwo">Die Ausbildung zur zertifizierten Personal Trainerin hat meinen Blick darauf verändert. Ich habe gelernt, effektiv, gesund und mit Freude zu trainieren: mit weniger Quälerei, aber mehr Spaß und besseren Ergebnissen.</p>
-                <p data-i18n="aboutTextThree">2025 habe ich Calisthenics für mich entdeckt, und es ist schnell meine liebste Form des Krafttrainings geworden. Damit fühle ich mich stark und selbstbewusst in meinem Körper. Zusammen mit gezieltem Mobility-Training kann ich mich heute frei bewegen und habe mir einen Körper aufgebaut, auf den ich mich verlassen kann.</p>
+                <p data-i18n="aboutTextTwo">Die Ausbildung zur zertifizierten Personal Trainerin hat meinen Blick auf Training verändert. Ich habe gelernt, effektiv, gesund und mit Freude zu trainieren: mit weniger Quälerei, aber mehr Spaß und besseren Ergebnissen.</p>
+                <p data-i18n="aboutTextThree">2025 habe ich Calisthenics für mich entdeckt, und es ist schnell meine liebste Form des Krafttrainings geworden. Damit fühle ich mich stark und selbstbewusst in meinem Körper. Zusammen mit regelmäßigem Mobility-Training kann ich mich heute frei bewegen und habe mir einen Körper aufgebaut, auf den ich mich verlassen kann.</p>
                 <p data-i18n="aboutTextFour">Genau dabei möchte ich auch dich unterstützen.</p>
                 <div class="qualifications">
                     <strong data-i18n="certTitle">Qualifikationen</strong>
@@ -257,7 +220,7 @@
                         <li data-i18n="certPersonal">Personal Trainerin</li>
                         <li data-i18n="certGroup">Group-Fitness-Trainerin</li>
                         <li data-i18n="certPilates">Pilates-Trainerin</li>
-                        <li data-i18n="certZumba">Zumba-Instructorin</li>
+                        <li data-i18n="certZumba">Zumba-Trainerin</li>
                     </ul>
                 </div>
             </div>
@@ -271,29 +234,32 @@
         <section class="content-section faq-section" id="faq">
             <div class="section-heading reveal">
                 <p class="eyebrow" data-i18n="faqEyebrow">FAQ</p>
-                <h2 data-i18n="faqTitle">Häufige Fragen vor der ersten Beratung.</h2>
             </div>
 
             <div class="faq-list">
                 <details class="faq-item reveal">
-                    <summary data-i18n="faqOneQuestion">Ist das nur für sportliche Menschen?</summary>
-                    <p data-i18n="faqOneAnswer">Nein. Die Beratung ist besonders sinnvoll, wenn du einen verständlichen Einstieg suchst und wissen möchtest, wie du ohne Überforderung anfangen kannst.</p>
+                    <summary data-i18n="faqOneQuestion">Brauche ich ein bestimmtes Fitnesslevel?</summary>
+                    <p data-i18n="faqOneAnswer">Auf keinen Fall. Ich helfe dir gern dabei, bei null anzufangen.</p>
                 </details>
                 <details class="faq-item reveal">
-                    <summary data-i18n="faqTwoQuestion">Geht es um Schmerzbehandlung?</summary>
-                    <p data-i18n="faqTwoAnswer">Nein. Das Coaching ersetzt keine medizinische Diagnose oder Therapie. Wir sprechen vorsichtig über Bewegungseinschränkungen und alltagstaugliche Trainingsmöglichkeiten.</p>
+                    <summary data-i18n="faqTwoQuestion">Brauche ich eine Mitgliedschaft im Fitnessstudio?</summary>
+                    <p data-i18n="faqTwoAnswer">Nein. Dein Training lässt sich so anpassen, dass du zu Hause trainieren kannst. Wenn du lieber ins Fitnessstudio gehst, passen wir deinen Plan natürlich daran an.</p>
                 </details>
                 <details class="faq-item reveal">
                     <summary data-i18n="faqThreeQuestion">Brauche ich Equipment?</summary>
-                    <p data-i18n="faqThreeAnswer">Für die erste Beratung nicht. Wenn später ein Training entsteht, wird es an dein Umfeld angepasst: Zuhause, Studio oder einfache Hilfsmittel.</p>
+                    <p data-i18n="faqThreeAnswer">Das hängt von deinem Level und deinen Zielen ab. Auch wenn du Equipment brauchst, bleibt es sehr überschaubar, zum Beispiel Widerstandsbänder oder Kurzhanteln.</p>
                 </details>
                 <details class="faq-item reveal">
-                    <summary data-i18n="faqFourQuestion">Wie buche ich aktuell einen Termin?</summary>
-                    <p data-i18n="faqFourAnswer">Wähle unten auf der Seite im Kalender einen Termin. Du bekommst danach eine Bestätigung per E-Mail.</p>
+                    <summary data-i18n="faqCostQuestion">Was kostet das Coaching?</summary>
+                    <p data-i18n="faqCostAnswer">Ich biete verschiedene Pakete und Ansätze an, je nach deiner aktuellen Situation. Alles über den Ansatz und die Kosten erfährst du im 30-minütigen Videocall.</p>
+                </details>
+                <details class="faq-item reveal">
+                    <summary data-i18n="faqDecisionQuestion">Muss ich mich direkt nach dem ersten Gespräch entscheiden?</summary>
+                    <p data-i18n="faqDecisionAnswer">Nein, überhaupt nicht. Im 15-minütigen Telefonat bekommst du einen ersten Eindruck und erzählst mir von deinen aktuellen Zielen. Danach bekommst du im 30-minütigen Videocall mehr Informationen und ein Angebot, das auf dich zugeschnitten ist.</p>
                 </details>
                 <details class="faq-item reveal">
                     <summary data-i18n="faqFiveQuestion">In welcher Sprache findet das Coaching statt?</summary>
-                    <p data-i18n="faqFiveAnswer">Auf Deutsch oder Englisch, ganz wie du möchtest. Das gilt für die Beratung, das Training und den Chat.</p>
+                    <p data-i18n="faqFiveAnswer">Auf Deutsch oder Englisch, ganz wie du möchtest.</p>
                 </details>
             </div>
         </section>
@@ -305,49 +271,15 @@
         -->
         <section class="booking-section section-panel reveal" id="booking" aria-labelledby="booking-title">
             <div class="booking-copy">
-                <p class="eyebrow" data-i18n="bookingEyebrow">Online buchen</p>
                 <h2 id="booking-title" data-i18n="bookingTitle">Buche deine kostenlose Beratung</h2>
                 <p data-i18n="bookingLead">Wähle in meinem Kalender einen Termin, der dir passt.</p>
-
-                <!-- Direct contact as a quiet alternative to the calendar. id="contact" is linked from the legal page. -->
-                <div class="booking-contact" id="contact">
-                    <p class="booking-contact-label" data-i18n="contactEyebrow">Lieber direkt schreiben?</p>
-                    <div class="contact-list">
-                        <!-- Icons are drawn in the page, so nothing loads from an icon service or Instagram. -->
-                        <a class="contact-row" href="mailto:coaching@tatsi-in-motion.com">
-                            <span class="contact-icon contact-icon-line" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg>
-                            </span>
-                            <em>coaching@tatsi-in-motion.com</em>
-                        </a>
-                        <a class="contact-row" href="https://www.instagram.com/tatsi_in_motion/" target="_blank" rel="noopener noreferrer" aria-label="Instagram tatsi_in_motion">
-                            <span class="contact-icon contact-icon-instagram" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" focusable="false">
-                                    <defs>
-                                        <radialGradient id="instagram-gradient" cx="0.3" cy="1.07" r="1.15">
-                                            <stop offset="0" stop-color="#FFDD55"/>
-                                            <stop offset="0.1" stop-color="#FFDD55"/>
-                                            <stop offset="0.5" stop-color="#FF543E"/>
-                                            <stop offset="1" stop-color="#C837AB"/>
-                                        </radialGradient>
-                                    </defs>
-                                    <rect width="24" height="24" rx="6.5" fill="url(#instagram-gradient)"/>
-                                    <rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
-                                    <circle cx="12" cy="12" r="3.3" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
-                                    <circle cx="15.9" cy="8.1" r="0.95" fill="#FFFFFF"/>
-                                </svg>
-                            </span>
-                            <em>tatsi_in_motion</em>
-                        </a>
-                    </div>
-                </div>
             </div>
 
             <div class="booking-embed" id="booking-embed" data-calendly-url="https://calendly.com/coaching-tatsi-in-motion/30min">
                 <div class="booking-consent">
                     <p class="booking-consent-text">
                         <span data-i18n="bookingConsentText">Der Kalender wird von Calendly (USA) bereitgestellt und erst geladen, wenn du auf den Button klickst. Calendly kann dann Cookies setzen und Daten wie deine IP-Adresse verarbeiten. Deine Auswahl wird auf diesem Gerät gespeichert, damit der Kalender beim nächsten Besuch direkt erscheint. Du kannst ihn jederzeit wieder ausblenden.</span>
-                        <a href="impressum.html#privacy" data-i18n="bookingPrivacyLink">Mehr in der Datenschutzerklärung</a>
+                        <a href="datenschutz.html" data-i18n="bookingPrivacyLink">Mehr in der Datenschutzerklärung</a>
                     </p>
                     <button class="button button-primary" type="button" id="booking-load" data-i18n="bookingButton">Kalender anzeigen</button>
                     <a class="booking-external" href="https://calendly.com/coaching-tatsi-in-motion/30min" target="_blank" rel="noopener noreferrer" data-i18n="bookingExternal">Calendly in neuem Tab öffnen</a>
@@ -364,7 +296,7 @@
         <a class="mobile-conversion-primary" href="#booking" data-i18n="mobileCtaPrimary">Termin buchen</a>
         <a class="mobile-conversion-secondary" href="mailto:coaching@tatsi-in-motion.com" aria-label="Email Tatsiana Rukhlenko">
             <svg class="mobile-email-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg>
-            <span data-i18n="mobileCtaEmail">Email</span>
+            <span data-i18n="mobileCtaEmail">E-Mail</span>
         </a>
     </aside>
 
@@ -373,9 +305,41 @@
             <strong>Tatsiana Rukhlenko</strong>
             <p data-i18n="footerTagline">Mobility & Fitness Coaching für mehr Bewegungsfreiheit im Alltag.</p>
         </div>
+        <!-- Direct contact. id="contact" is linked from the legal page. -->
+        <div class="footer-contact" id="contact">
+            <p class="footer-contact-label" data-i18n="contactEyebrow">Kontakt</p>
+            <div class="contact-list">
+                <!-- Icons are drawn in the page, so nothing loads from an icon service or Instagram. -->
+                <a class="contact-row" href="mailto:coaching@tatsi-in-motion.com">
+                    <span class="contact-icon contact-icon-line" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg>
+                    </span>
+                    <em>coaching@tatsi-in-motion.com</em>
+                </a>
+                <a class="contact-row" href="https://www.instagram.com/tatsi_in_motion/" target="_blank" rel="noopener noreferrer" aria-label="Instagram tatsi_in_motion">
+                    <span class="contact-icon contact-icon-instagram" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <defs>
+                                <radialGradient id="instagram-gradient" cx="0.3" cy="1.07" r="1.15">
+                                    <stop offset="0" stop-color="#FFDD55"/>
+                                    <stop offset="0.1" stop-color="#FFDD55"/>
+                                    <stop offset="0.5" stop-color="#FF543E"/>
+                                    <stop offset="1" stop-color="#C837AB"/>
+                                </radialGradient>
+                            </defs>
+                            <rect width="24" height="24" rx="6.5" fill="url(#instagram-gradient)"/>
+                            <rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
+                            <circle cx="12" cy="12" r="3.3" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
+                            <circle cx="15.9" cy="8.1" r="0.95" fill="#FFFFFF"/>
+                        </svg>
+                    </span>
+                    <em>tatsi_in_motion</em>
+                </a>
+            </div>
+        </div>
         <nav aria-label="Footer navigation">
             <a href="impressum.html" data-i18n="footerImpressum">Impressum</a>
-            <a href="impressum.html#privacy" data-i18n="footerPrivacy">Datenschutz</a>
+            <a href="datenschutz.html" data-i18n="footerPrivacy">Datenschutz</a>
         </nav>
     </footer>
 
