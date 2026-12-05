@@ -6,16 +6,22 @@
    ========================================================================== */
 
 :root {
-    /* Selected "Premium Pastel" color scheme from the approved requirements. */
-    --color-bg: #FAF7F2;
-    --color-lavender: #EDE1EF;
-    --color-mint: #D8FFF9;
-    --color-accent: #B9A3C8;
-    --color-text: #26222A;
-    --color-muted: #62586A;
-    --color-line: rgba(38, 34, 42, 0.12);
+    /*
+        Brand palette: beige background, two warm neutrals and one very light
+        aqua for large surfaces, and two teal colors from the logo for small
+        accents only. No purple. Text is the near-black of the logo letter.
+    */
+    --color-bg: #FFFDF3;
+    --color-neutral: #FAF8EE;
+    --color-sand: #F0ECDF;
+    --color-mist: #F4FFFE;
+    --color-aqua: #BCF7F3;
+    --color-teal: #1D6964;
+    --color-text: #14292A;
+    --color-muted: #4D5E5E;
+    --color-line: rgba(20, 41, 42, 0.12);
     --color-white: #FFFFFF;
-    --color-deep: #211D26;
+    --color-deep: #1D6964;
 
     /* Reusable sizing values keep spacing consistent across the page. */
     --container: 1160px;
@@ -23,15 +29,58 @@
     --radius-sm: 10px;
     --radius-md: 18px;
     --radius-lg: 30px;
-    --shadow-soft: 0 18px 48px rgba(38, 34, 42, 0.12);
-    --shadow-card: 0 10px 24px rgba(185, 163, 200, 0.16);
+    --shadow-soft: 0 18px 48px rgba(20, 41, 42, 0.12);
+    --shadow-card: 0 10px 24px rgba(29, 105, 100, 0.08);
     --transition: 180ms ease;
 
     /*
-        System fonts avoid external Google Fonts requests.
-        This keeps the MVP simpler for privacy and cookie compliance.
+        Philosopher is for normal text, Lora is for headings, and Dancing Script
+        is only for the name in the header and the quotes. The other fonts
+        are backups if a file does not load.
     */
-    --font-main: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-main: "Philosopher", "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-heading: "Lora", Georgia, "Times New Roman", serif;
+    --font-script: "Dancing Script", "Segoe Script", "Snell Roundhand", cursive;
+}
+
+/*
+    The font files are stored in this project, so browsers never contact Google
+    Fonts or another font service. Their licenses are in the fonts folder.
+    "swap" shows the text in a backup font until the file is ready.
+*/
+@font-face {
+    font-family: "Lora";
+    src: url("fonts/lora-latin-700-normal.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Dancing Script";
+    src: url("fonts/dancing-script-latin-700-normal.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Philosopher has small letters, so size-adjust makes them easier to read. */
+@font-face {
+    font-family: "Philosopher";
+    src: url("fonts/philosopher-latin-400-normal.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    size-adjust: 106%;
+}
+
+@font-face {
+    font-family: "Philosopher";
+    src: url("fonts/philosopher-latin-700-normal.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    size-adjust: 106%;
 }
 
 * {
@@ -50,10 +99,6 @@ body {
     font-family: var(--font-main);
     line-height: 1.55;
     overflow-x: hidden;
-}
-
-body.menu-open {
-    overflow: hidden;
 }
 
 img {
@@ -86,7 +131,7 @@ textarea {
     left: 16px;
     top: 16px;
     z-index: 1000;
-    transform: translateY(-120%);
+    transform: translateY(calc(-100% - 24px));
     border-radius: 999px;
     background: var(--color-deep);
     color: var(--color-white);
@@ -107,7 +152,7 @@ textarea {
     z-index: 100;
     min-height: var(--header-height);
     border-bottom: 1px solid var(--color-line);
-    background: rgba(250, 247, 242, 0.9);
+    background: rgba(255, 253, 243, 0.9);
     backdrop-filter: blur(18px);
 }
 
@@ -132,25 +177,47 @@ textarea {
 }
 
 .brand-mark {
-    display: grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: var(--color-lavender);
-    color: var(--color-text);
-    font-size: 0.78rem;
+    display: block;
+    flex: none;
+    width: 46px;
+    height: 46px;
 }
 
+.brand-name {
+    display: inline-block;
+    font-family: var(--font-script);
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    transform-origin: left bottom;
+    transition: color 260ms ease;
+}
+
+@keyframes brand-swish {
+    0%   { transform: translateX(0) skewX(0); }
+    35%  { transform: translateX(7px) skewX(-12deg); }
+    65%  { transform: translateX(-2px) skewX(4deg); }
+    85%  { transform: translateX(1px) skewX(-1deg); }
+    100% { transform: translateX(0) skewX(0); }
+}
+
+/* Only the menu has the teal background (same as the buttons); the logo part
+   keeps the page color. Menu links are white.
+   On wide screens it is a rounded band next to the logo. */
 .site-nav {
     display: flex;
     justify-content: flex-end;
     align-items: center;
     gap: 20px;
+    justify-self: end;
+    border-radius: 999px;
+    background: var(--color-teal);
+    padding: 6px 6px 6px 24px;
 }
 
 .site-nav a {
-    color: var(--color-muted);
+    color: var(--color-white);
     font-size: 0.94rem;
     font-weight: 650;
     text-decoration: none;
@@ -159,14 +226,15 @@ textarea {
 
 .site-nav a:hover,
 .site-nav a:focus-visible {
-    color: var(--color-text);
+    color: var(--color-aqua);
 }
 
 .site-nav .nav-cta {
-    border: 1px solid var(--color-text);
+    border: 1px solid var(--color-white);
     border-radius: 999px;
     padding: 10px 16px;
-    color: var(--color-text);
+    background: var(--color-white);
+    color: var(--color-teal);
 }
 
 .language-switcher {
@@ -191,35 +259,14 @@ textarea {
 }
 
 .language-button.is-active {
-    background: var(--color-text);
+    background: var(--color-teal);
     color: var(--color-white);
-}
-
-.menu-toggle {
-    display: none;
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--color-line);
-    border-radius: 50%;
-    background: var(--color-white);
-    cursor: pointer;
-}
-
-.menu-toggle span {
-    display: block;
-    width: 18px;
-    height: 2px;
-    margin: 4px auto;
-    border-radius: 999px;
-    background: var(--color-text);
-    transition: transform var(--transition), opacity var(--transition);
 }
 
 /* Shared layout ----------------------------------------------------------- */
 
 .section-panel,
 .content-section,
-.consultation-section,
 .site-footer {
     width: min(var(--container), calc(100% - 36px));
     margin: 0 auto;
@@ -240,7 +287,7 @@ textarea {
 
 .eyebrow {
     margin: 0 0 14px;
-    color: #7F638F;
+    color: var(--color-teal);
     font-size: 0.92rem;
     font-weight: 820;
     letter-spacing: 0;
@@ -255,10 +302,27 @@ p {
 }
 
 h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+/*
+    Very long words wrap instead of being cut off. For a clean break, add a soft
+    hyphen to the word (&shy; in HTML or its Unicode escape in script.js).
+*/
+h3,
+h4 {
+    overflow-wrap: break-word;
+}
+
+h1,
 h2 {
     width: 100%;
     max-width: 820px;
-    line-height: 1.02;
+    line-height: 1.18;
     letter-spacing: 0;
     overflow-wrap: break-word;
     text-wrap: balance;
@@ -266,20 +330,18 @@ h2 {
 
 h1 {
     margin-bottom: 24px;
-    font-size: clamp(2.75rem, 5.7vw, 5.1rem);
-    font-weight: 820;
+    font-size: clamp(2.3rem, 4.3vw, 3.7rem);
 }
 
 h2 {
     margin-bottom: 18px;
-    font-size: clamp(2.2rem, 5vw, 4.8rem);
-    font-weight: 800;
+    font-size: clamp(1.9rem, 3.4vw, 3rem);
 }
 
 h3 {
     margin-bottom: 10px;
-    font-size: 1.24rem;
-    line-height: 1.18;
+    font-size: 1.12rem;
+    line-height: 1.3;
 }
 
 p {
@@ -306,10 +368,10 @@ p {
 }
 
 .button-primary {
-    border: 1px solid var(--color-text);
-    background: var(--color-text);
+    border: 1px solid var(--color-teal);
+    background: var(--color-teal);
     color: var(--color-white);
-    box-shadow: 0 14px 34px rgba(38, 34, 42, 0.18);
+    box-shadow: 0 14px 34px rgba(29, 105, 100, 0.22);
 }
 
 .button-secondary {
@@ -318,142 +380,127 @@ p {
     color: var(--color-text);
 }
 
-.button-full {
-    width: 100%;
-}
-
 /* Hero -------------------------------------------------------------------- */
 
+/*
+    No background (Tatsiana's choice). Text on the left; on the right the
+    photo with a white frame and a soft shadow.
+    The photo keeps its 2:3 shape, so the head and feet are never cropped.
+*/
 .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.02fr) minmax(360px, 0.78fr);
-    gap: 36px;
-    align-items: stretch;
-    min-height: calc(100svh - var(--header-height) - 54px);
-    padding: 28px 0 56px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: 40px;
+    padding: 48px 0 40px;
 }
 
-.hero-copy {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+.hero-text {
+    align-self: center;
     min-width: 0;
-    min-height: 590px;
-    padding: 50px 0;
 }
 
 .hero-lead {
-    max-width: 620px;
-    margin-bottom: 28px;
-    font-size: clamp(1.08rem, 2vw, 1.34rem);
-}
-
-.hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 18px;
-}
-
-.hero-note {
     max-width: 560px;
-    margin-bottom: 0;
-    font-size: 0.95rem;
+    margin: 20px 0 0;
+    font-size: clamp(1.08rem, 2vw, 1.3rem);
+}
+
+/* Three short facts with check marks (not pills, so they do not look like
+   buttons). */
+.hero-facts {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 12px 32px;
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hero-facts li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--color-text);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* The same check mark as in the benefits section, in a soft aqua circle. */
+.hero-facts li::before {
+    content: "";
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(188, 247, 243, 0.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D6964' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 15px no-repeat;
+}
+
+/* On narrow phones the four facts sit one below another. */
+@media (max-width: 480px) {
+    .hero-facts {
+        grid-template-columns: 1fr;
+    }
+}
+
+.hero-cta {
+    margin-top: 30px;
 }
 
 .hero-media {
     position: relative;
-    min-height: 590px;
+    justify-self: center;
+    /* 24px less than the column, so the thin line around the photo fits. */
+    width: min(calc(100% - 24px), 380px);
+    aspect-ratio: 2 / 3;
     overflow: hidden;
     border-radius: var(--radius-lg);
-    background: var(--color-lavender);
-    box-shadow: var(--shadow-soft);
-}
-
-.hero-media::after {
-    /* The overlay makes the bright photo softer and more aligned with the pastel palette. */
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(250, 247, 242, 0.06), rgba(237, 225, 239, 0.26));
-    pointer-events: none;
+    background: var(--color-sand);
+    /* Like the other photos: a thin teal line at a small distance, no
+       shadow. The shape stays an upright rectangle with equal corners. */
+    outline: 2px solid var(--color-teal);
+    outline-offset: 10px;
 }
 
 .hero-media img {
+    width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 52% 55%;
 }
 
-/* Info tiles -------------------------------------------------------------- */
+/* Tablets: a little less space around everything. */
+@media (max-width: 980px) {
+    .hero {
+        gap: 28px;
+    }
 
-.info-tiles {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-    width: min(var(--container), calc(100% - 36px));
-    margin: 0 auto;
+    .hero-media {
+        width: min(calc(100% - 24px), 300px);
+    }
 }
 
-.info-tile {
-    display: grid;
-    align-content: center;
-    justify-items: center;
-    min-height: 300px;
-    border: 0;
-    border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.88);
-    box-shadow: var(--shadow-card);
-    padding: 42px 28px;
-    text-align: center;
-    transform-origin: center;
-    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background-color var(--transition);
-}
+/* Phones: text first, then the photo. */
+@media (max-width: 640px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 8px 0 24px;
+    }
 
-.info-tile:hover,
-.info-tile:focus-within {
-    transform: translateY(-6px) scale(1.018);
-    background: rgba(255, 255, 255, 0.96);
-    box-shadow: 0 12px 28px rgba(185, 163, 200, 0.24);
-}
+    .hero-text {
+        padding: 24px 0 30px;
+    }
 
-.tile-icon {
-    display: grid;
-    place-items: center;
-    width: 72px;
-    height: 72px;
-    margin-bottom: 32px;
-    border-radius: 50%;
-    background: var(--color-bg);
-    font-size: 2.15rem;
-    line-height: 1;
-    transform-origin: center;
-    transition: transform var(--transition), background-color var(--transition);
-}
-
-.info-tile:hover .tile-icon,
-.info-tile:focus-within .tile-icon {
-    transform: translateY(-2px) scale(1.08);
-    background: var(--color-mint);
-}
-
-.info-tile h3 {
-    margin: 0 0 18px;
-    color: var(--color-text);
-    font-size: clamp(1.35rem, 1.7vw, 1.78rem);
-    line-height: 1.12;
-}
-
-.info-tile p {
-    max-width: 300px;
-    margin-bottom: 0;
-    font-size: 1.02rem;
+    .hero-media {
+        width: min(calc(100% - 20px), 280px);
+        margin: 0 auto;
+        outline-offset: 8px;
+    }
 }
 
 /* Cards and process ------------------------------------------------------- */
 
-.process-grid,
-.services-menu {
+.process-grid {
     display: grid;
     gap: 18px;
 }
@@ -478,30 +525,59 @@ p {
     height: 42px;
     margin-bottom: 24px;
     border-radius: 50%;
-    background: var(--color-mint);
+    background: var(--color-aqua);
     color: var(--color-text);
     font-weight: 820;
 }
 
+/* "Who it helps" (#for-you): centred heading and intro text on top, then
+   one white panel with the five benefits side by side as columns. Each
+   column has the same teal check mark in a soft aqua circle and the
+   sentence; thin lines separate the columns. */
+.for-you-section .section-heading {
+    margin-right: auto;
+    margin-bottom: 44px;
+    margin-left: auto;
+    text-align: center;
+}
+
+.for-you-section .section-heading p {
+    margin-bottom: 0;
+    font-size: 1.1rem;
+}
+
+/* A short aqua line under the intro text, like the lines in the hero. */
+.for-you-section .section-heading::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 4px;
+    margin: 22px auto 0;
+    border-radius: 999px;
+    background: var(--color-aqua);
+}
+
 .situation-panel {
     display: grid;
-    gap: 0;
-    overflow: hidden;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: 0;
+    border: 1px solid rgba(29, 105, 100, 0.08);
     border-radius: var(--radius-lg);
-    background: rgba(255, 255, 255, 0.82);
+    background: var(--color-white);
     box-shadow: var(--shadow-card);
+    list-style: none;
+    padding: 36px 0;
 }
 
 .situation-item {
     display: grid;
-    grid-template-columns: 64px minmax(180px, 0.42fr) minmax(0, 1fr);
-    gap: 22px;
-    align-items: center;
-    padding: 28px;
+    align-content: start;
+    gap: 14px;
+    padding: 4px 26px;
 }
 
 .situation-item + .situation-item {
-    border-top: 1px solid var(--color-line);
+    border-left: 1px solid var(--color-line);
 }
 
 .situation-icon {
@@ -510,31 +586,113 @@ p {
     width: 52px;
     height: 52px;
     border-radius: 50%;
-    background: var(--color-mint);
-    color: var(--color-text);
-    font-size: 1.4rem;
-    font-weight: 820;
+    background: rgba(188, 247, 243, 0.5);
+    color: var(--color-teal);
 }
 
-.situation-item h3,
+.situation-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
 .situation-item p {
-    margin-bottom: 0;
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.45;
 }
 
+/* Tablets: two columns; the fifth benefit uses the full width. */
+@media (max-width: 980px) {
+    .situation-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 8px 0;
+    }
+
+    .situation-item {
+        grid-template-columns: 52px minmax(0, 1fr);
+        grid-template-rows: auto;
+        align-items: center;
+        column-gap: 16px;
+        padding: 22px 26px;
+    }
+
+    .situation-item + .situation-item {
+        border-left: 0;
+    }
+
+    .situation-item:nth-child(n + 3) {
+        border-top: 1px solid var(--color-line);
+    }
+
+    .situation-item:nth-child(even) {
+        border-left: 1px solid var(--color-line);
+    }
+
+    .situation-item:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Phones: one column. */
+@media (max-width: 640px) {
+    .for-you-section .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .situation-panel {
+        grid-template-columns: 1fr;
+        padding: 4px 0;
+    }
+
+    .situation-item {
+        grid-template-columns: 42px minmax(0, 1fr);
+        column-gap: 14px;
+        padding: 16px 18px;
+    }
+
+    .situation-item:nth-child(n + 2) {
+        border-top: 1px solid var(--color-line);
+    }
+
+    .situation-item:nth-child(even) {
+        border-left: 0;
+    }
+
+    .situation-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .situation-icon svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .situation-item p {
+        font-size: 0.98rem;
+    }
+}
+
+/* The process reads as a sequence: teal step numbers sit on one thin teal
+   line that runs down the left of the cards (see "The process" below). */
 .process-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    position: relative;
+    gap: 24px;
 }
 
 .process-step {
-    background: var(--color-lavender);
+    position: relative;
+    background: var(--color-white);
 }
 
 .process-step:hover,
 .process-step:focus-within {
     transform: translateY(-10px) scale(1.026);
-    border-color: rgba(185, 163, 200, 0.34);
-    background: #F1E8F3;
-    box-shadow: 0 18px 38px rgba(185, 163, 200, 0.3);
+    border-color: rgba(29, 105, 100, 0.25);
+    background: var(--color-white);
+    box-shadow: 0 18px 38px rgba(29, 105, 100, 0.14);
 }
 
 .process-step:active {
@@ -542,7 +700,18 @@ p {
 }
 
 .process-step span {
-    background: var(--color-white);
+    position: absolute;
+    z-index: 1;
+    top: -66px;
+    left: 0;
+    margin: 0;
+    background: var(--color-teal);
+    color: var(--color-white);
+    box-shadow: 0 0 0 6px var(--color-bg);
+}
+
+.process-step p {
+    margin-bottom: 0;
 }
 
 /* Services --------------------------------------------------------------- */
@@ -560,7 +729,7 @@ p {
 
 .services-layout {
     display: grid;
-    grid-template-columns: minmax(280px, 0.52fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 18px;
     align-items: stretch;
 }
@@ -569,9 +738,9 @@ p {
     display: grid;
     align-content: center;
     gap: 22px;
+    border: 1px solid var(--color-line);
     border-radius: var(--radius-lg);
-    background: var(--color-lavender);
-    box-shadow: var(--shadow-card);
+    background: var(--color-neutral);
     padding: clamp(28px, 4vw, 52px);
 }
 
@@ -581,8 +750,15 @@ p {
     gap: 18px;
 }
 
+/* Small teal label "My approach", then the promise as the big heading. */
+.services-feature-copy .eyebrow {
+    margin: 0 0 -8px;
+}
+
 .services-feature-copy h2 {
+    max-width: 780px;
     margin-bottom: 0;
+    text-wrap: pretty;
 }
 
 .services-feature-copy p:not(.eyebrow) {
@@ -595,73 +771,6 @@ p {
     margin-top: 8px;
 }
 
-.services-feature-media {
-    min-height: 620px;
-    overflow: hidden;
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-card);
-}
-
-.services-feature-media img {
-    height: 100%;
-    object-fit: cover;
-    object-position: 30% 45%;
-}
-
-.services-menu {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.service-topic {
-    display: grid;
-    gap: 12px;
-    align-items: start;
-    border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.72);
-    padding: 18px;
-    transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
-}
-
-.service-topic:hover,
-.service-topic:focus-within {
-    transform: translateY(-4px);
-    background: rgba(255, 255, 255, 0.92);
-    box-shadow: 0 10px 22px rgba(185, 163, 200, 0.18);
-}
-
-.service-topic-icon {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: var(--color-bg);
-    font-size: 1.45rem;
-    line-height: 1;
-    transform-origin: center;
-    transition: transform var(--transition), background-color var(--transition);
-}
-
-.service-topic:hover .service-topic-icon,
-.service-topic:focus-within .service-topic-icon {
-    transform: translateY(-2px) scale(1.08);
-    background: var(--color-mint);
-}
-
-.service-topic h4 {
-    margin: 0 0 8px;
-    color: var(--color-text);
-    font-size: clamp(1.12rem, 1.6vw, 1.34rem);
-    line-height: 1.16;
-}
-
-.service-topic p {
-    margin-bottom: 0;
-    font-size: 0.98rem;
-}
-
 .services-feature > .button {
     width: fit-content;
 }
@@ -671,26 +780,26 @@ p {
 .split-section,
 .about-section {
     display: grid;
-    grid-template-columns: minmax(320px, 0.84fr) minmax(0, 1fr);
+    grid-template-columns: minmax(280px, 0.6fr) minmax(0, 1fr);
     gap: 48px;
     align-items: center;
     padding: 58px;
-    background: var(--color-mint);
-}
-
-#offer {
-    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.84fr);
+    background: var(--color-sand);
 }
 
 .about-section {
-    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.82fr);
-    background: var(--color-lavender);
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.6fr);
+    border: 1px solid var(--color-line);
+    background: var(--color-white);
 }
 
 .split-media,
 .about-media {
     overflow: hidden;
-    min-height: 560px;
+    justify-self: center;
+    /* Same 2:3 shape as the photos, so hands and feet stay visible. */
+    width: min(100%, 340px);
+    aspect-ratio: 2 / 3;
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-soft);
 }
@@ -705,7 +814,7 @@ p {
     object-position: 52% 45%;
 }
 
-#offer .split-media img {
+.process-media img {
     transform: scale(1.12);
     transform-origin: 58% 42%;
 }
@@ -718,6 +827,12 @@ p {
 .about-copy {
     max-width: 580px;
     min-width: 0;
+}
+
+/* The About heading is a full sentence, so it is a bit smaller than other headings. */
+.about-copy h2 {
+    font-size: clamp(1.45rem, 3vw, 2.1rem);
+    text-wrap: pretty;
 }
 
 .check-list {
@@ -743,64 +858,169 @@ p {
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: var(--color-accent);
+    background: var(--color-teal);
 }
 
-.placeholder-note,
-.scheduling-note,
-.response-card {
+/* "What's included in the coaching": six parts on one path (Tatsiana's
+   choice, to show that all parts work together). */
+.coaching-included {
+    margin: 4px 0 26px;
+}
+
+.coaching-included h3 {
+    margin-bottom: 14px;
+    font-size: 1.2rem;
+}
+
+/* The path: one solid dark teal line that runs in the free space above the
+   white blocks - left to right above the first row, a curve down on the
+   right, and back from right to left above the second row, ending at the
+   last icon. Each icon sits on the line, directly above its block.
+   --path-lift is how far the line runs above the blocks. */
+.coaching-list {
+    --path-gap: 64px;
+    --path-turn: 36px;
+    --path-lift: 22px;
+    --path-width: 3px;
     display: grid;
-    gap: 6px;
+    gap: var(--path-gap);
+    padding: 48px var(--path-turn) 0 0;
+}
+
+.coaching-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* Straight part of the line, from the first icon of the row to the right
+   edge. Row 2 starts at its last icon, which sits on the left. */
+.coaching-row::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--path-lift) * -1 - var(--path-width) / 2);
+    left: calc((100% - 44px) / 6);
+    right: 0;
+    border-top: var(--path-width) solid var(--color-teal);
+}
+
+/* The curve on the right that leads the line down to the second row. */
+.coaching-row:first-child::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--path-lift) * -1 - var(--path-width) / 2);
+    right: calc(var(--path-turn) * -1);
+    box-sizing: border-box;
+    width: var(--path-turn);
+    height: calc(100% + var(--path-gap) + var(--path-width));
+    border: var(--path-width) solid var(--color-teal);
+    border-left: 0;
+    border-radius: 0 var(--path-turn) var(--path-turn) 0;
+}
+
+/* The second row runs back from right to left: part 4 sits on the right. */
+.coaching-row:nth-child(2) {
+    direction: rtl;
+}
+
+.coaching-item {
+    position: relative;
+    z-index: 1;
+    direction: ltr;
+    padding: 38px 22px 24px;
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.coaching-item:hover,
+.coaching-item:focus-within {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(29, 105, 100, 0.12);
+}
+
+/* Dark teal icon circle on the line, with a ring in the background colour,
+   so the line seems to run into it. */
+.coaching-icon {
+    position: absolute;
+    top: calc(var(--path-lift) * -1 - 26px);
+    left: 50%;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 52px;
+    height: 52px;
+    margin-left: -26px;
+    border: 5px solid var(--color-neutral);
+    border-radius: 50%;
+    background: var(--color-teal);
+    color: var(--color-white);
+    line-height: 1;
+}
+
+/* Simple line icons (drawn in index.html), instead of emojis. */
+.coaching-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.coaching-item h4 {
+    margin: 0 0 8px;
+    color: var(--color-text);
+    font-size: clamp(1.12rem, 1.6vw, 1.3rem);
+    line-height: 1.16;
+}
+
+.coaching-item p {
+    margin-bottom: 0;
+    font-size: 0.98rem;
+}
+
+/* Qualifications in "About me": a soft box with a short list, each item with
+   a small teal dot. Two columns where there is room. */
+.qualifications {
+    display: grid;
+    gap: 12px;
     margin-top: 26px;
     border: 1px solid var(--color-line);
     border-radius: var(--radius-md);
     background: rgba(255, 255, 255, 0.5);
-    padding: 18px;
+    padding: 18px 20px;
 }
 
-.placeholder-note span,
-.scheduling-note span {
-    color: var(--color-muted);
-}
-
-.response-card {
-    gap: 14px;
-    border-color: rgba(255, 255, 255, 0.14);
-    background: rgba(255, 255, 255, 0.08);
-}
-
-.response-card ul {
+.qualification-list {
     display: grid;
-    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 24px;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.response-card li {
+.qualification-list li {
     position: relative;
-    padding-left: 24px;
-    color: rgba(255, 255, 255, 0.76);
+    padding-left: 22px;
+    color: var(--color-muted);
 }
 
-.response-card li::before {
+.qualification-list li::before {
     content: "";
     position: absolute;
     left: 0;
-    top: 0.62em;
+    top: 0.6em;
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: var(--color-mint);
+    background: var(--color-teal);
 }
 
-.response-card a {
-    width: fit-content;
-    color: var(--color-white);
-    font-weight: 760;
-    text-decoration-color: rgba(255, 255, 255, 0.42);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 5px;
+@media (max-width: 480px) {
+    .qualification-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 /* FAQ --------------------------------------------------------------------- */
@@ -809,83 +1029,174 @@ p {
     max-width: 920px;
 }
 
+/* Only the small "FAQ" label, no heading, so the questions follow closely. */
+.faq-section .section-heading {
+    margin-bottom: 18px;
+}
+
+/* All questions in one white panel, separated by thin lines. */
 .faq-list {
-    display: grid;
-    gap: 12px;
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+    box-shadow: var(--shadow-card);
+    padding: 6px 36px;
 }
 
 .faq-item {
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.62);
-    padding: 0;
-    transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition), border-color var(--transition);
+    border-bottom: 1px solid var(--color-line);
 }
 
-.faq-item:hover,
-.faq-item[open] {
-    transform: translateY(-2px);
-    border-color: rgba(185, 163, 200, 0.35);
-    background: rgba(255, 255, 255, 0.88);
-    box-shadow: 0 16px 42px rgba(38, 34, 42, 0.08);
+.faq-item:last-child {
+    border-bottom: 0;
 }
 
+/* The question, with a round "+" button on the right instead of the
+   browser's small triangle. */
 .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
     cursor: pointer;
-    padding: 22px 24px;
+    padding: 24px 0;
     color: var(--color-text);
+    font-size: 1.08rem;
     font-weight: 760;
+    list-style: none;
+    transition: color var(--transition);
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "";
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(188, 247, 243, 0.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D6964' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / 18px no-repeat;
+    transition: background-color var(--transition), transform 260ms ease;
+}
+
+.faq-item summary:hover {
+    color: var(--color-teal);
+}
+
+.faq-item summary:hover::after {
+    transform: rotate(90deg);
+}
+
+/* An open question: the button turns dark green and shows a "−". */
+.faq-item[open] summary {
+    color: var(--color-teal);
+}
+
+.faq-item[open] summary::after {
+    background: var(--color-teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E") center / 18px no-repeat;
+    transform: none;
+}
+
+.faq-item summary:focus-visible {
+    outline: 3px solid rgba(29, 105, 100, 0.6);
+    outline-offset: 4px;
+    border-radius: var(--radius-sm);
 }
 
 .faq-item p {
+    max-width: 680px;
     margin: 0;
-    padding: 0 24px 24px;
+    padding: 0 56px 26px 0;
+}
+
+@media (max-width: 640px) {
+    .faq-list {
+        padding: 2px 20px;
+    }
+
+    .faq-item summary {
+        padding: 20px 0;
+        font-size: 1rem;
+    }
+
+    .faq-item p {
+        padding-right: 0;
+    }
 }
 
 /* Consultation form ------------------------------------------------------- */
 
-.contact-panel {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1fr);
-    gap: 26px;
-    align-items: center;
-    margin-bottom: 24px;
-    background: var(--color-mint);
-    padding: 38px 46px;
-}
-
-.contact-panel-heading h2 {
-    max-width: 500px;
-    margin-bottom: 0;
-    font-size: clamp(1.65rem, 3vw, 2.75rem);
+/* Direct contact in the footer: a small "Contact" label, then email and
+   Instagram. */
+.footer-contact-label {
+    margin: 0 0 6px;
+    color: var(--color-teal);
+    font-size: 0.92rem;
+    font-weight: 820;
 }
 
 .contact-list {
     display: grid;
-    gap: 14px;
+    gap: 2px;
+    margin-left: -8px;
 }
 
+/* Icon and value only: the logo already says what each link is. */
 .contact-row {
     display: grid;
-    grid-template-columns: 32px auto 1fr;
+    grid-template-columns: 36px minmax(0, 1fr);
     gap: 10px;
     align-items: center;
     width: fit-content;
     max-width: 100%;
     border-radius: 14px;
     color: var(--color-text);
-    font-size: clamp(1rem, 1.45vw, 1.3rem);
+    font-size: 1rem;
     font-weight: 820;
     letter-spacing: 0;
-    padding: 6px 10px;
+    padding: 4px 8px;
     text-decoration: none;
     transition: transform var(--transition), background-color var(--transition);
 }
 
-.contact-row span {
-    font-size: 1.25rem;
+.contact-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
     transform-origin: center;
-    transition: transform var(--transition);
+    transition: transform var(--transition), background-color var(--transition), color var(--transition);
+}
+
+/* Email: teal line icon in a round aqua circle, like the other round icons. */
+.contact-icon-line {
+    border-radius: 50%;
+    background: var(--color-aqua);
+    color: var(--color-teal);
+}
+
+.contact-icon-line svg,
+.mobile-email-icon {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Instagram: the colorful app-style icon keeps its own colors. */
+.contact-icon-instagram svg {
+    display: block;
+    width: 32px;
+    height: 32px;
+}
+
+.mobile-email-icon {
+    width: 18px;
+    height: 18px;
 }
 
 .contact-row em {
@@ -907,119 +1218,122 @@ p {
     background: rgba(255, 255, 255, 0.4);
 }
 
-.contact-row:hover span,
-.contact-row:focus-visible span {
-    transform: scale(1.12) rotate(-4deg);
+.contact-row:hover .contact-icon,
+.contact-row:focus-visible .contact-icon {
+    transform: scale(1.08) rotate(-4deg);
 }
 
-.consultation-section {
-    display: grid;
-    grid-template-columns: minmax(0, 0.86fr) minmax(340px, 0.74fr);
-    gap: 44px;
-    align-items: start;
-    border-radius: var(--radius-lg);
-    background: var(--color-deep);
-    padding: 64px;
-}
-
-.consultation-section h2,
-.consultation-section .eyebrow,
-.consultation-section strong {
+.contact-row:hover .contact-icon-line,
+.contact-row:focus-visible .contact-icon-line {
+    background: var(--color-teal);
     color: var(--color-white);
 }
 
-.consultation-section p,
-.consultation-section span,
-.form-helper,
-.privacy-check {
-    color: rgba(255, 255, 255, 0.74);
-}
-
-.consultation-section .scheduling-note {
-    border-color: transparent;
-    background: var(--color-white);
-}
-
-.consultation-section .scheduling-note strong {
-    color: var(--color-text);
-}
-
-.consultation-section .scheduling-note span {
-    color: var(--color-muted);
-}
-
-.consultation-form {
-    display: grid;
-    gap: 16px;
-    border-radius: var(--radius-lg);
-    background: var(--color-white);
-    padding: 28px;
-}
-
-.consultation-form label,
-.consultation-form .privacy-check {
-    color: var(--color-text);
-}
-
-.consultation-form .privacy-check span,
-.consultation-form .form-helper {
-    color: var(--color-muted);
-}
-
-.form-row {
-    display: grid;
-    gap: 8px;
-}
-
-.form-row label {
-    font-weight: 760;
-}
-
-.form-row input,
-.form-row select,
-.form-row textarea {
-    width: 100%;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-sm);
-    background: var(--color-bg);
-    color: var(--color-text);
-    padding: 13px 14px;
-}
-
-.form-row textarea {
-    resize: vertical;
-}
-
-.form-row input:focus,
-.form-row select:focus,
-.form-row textarea:focus,
-.privacy-check input:focus-visible,
 .language-button:focus-visible,
-.menu-toggle:focus-visible,
-.button:focus-visible {
-    outline: 3px solid rgba(185, 163, 200, 0.54);
+.button:focus-visible,
+.booking-hide:focus-visible {
+    outline: 3px solid rgba(29, 105, 100, 0.6);
     outline-offset: 3px;
 }
 
-.privacy-check {
+/* Calendly booking -------------------------------------------------------- */
+
+/* One green block: the heading and short text across the full width
+   (Tatsiana's choice), the calendar box below. */
+.booking-section {
     display: grid;
-    grid-template-columns: 20px 1fr;
-    gap: 12px;
-    align-items: start;
-    font-size: 0.92rem;
+    gap: 28px;
+    margin-top: 24px;
+    /* Dark green block (Tatsiana's choice) with light text; the calendar
+       box itself stays white. */
+    background: var(--color-teal);
+    color: rgba(255, 255, 255, 0.86);
+    padding: 56px;
 }
 
-.privacy-check input {
-    width: 18px;
-    height: 18px;
-    margin-top: 3px;
+.booking-copy h2 {
+    max-width: none;
+    color: var(--color-white);
 }
 
-.form-helper {
+.booking-copy h2 {
+    margin-bottom: 10px;
+}
+
+.booking-copy > p:not(.eyebrow) {
+    margin-bottom: 0;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+/* Before the click: a short note, the button, and a link to Calendly. */
+.booking-consent {
+    display: grid;
+    justify-items: start;
+    gap: 16px;
+    max-width: 640px;
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    color: var(--color-text);
+    padding: 28px;
+}
+
+.booking-consent-text {
     margin: 0;
+    font-size: 0.95rem;
+}
+
+.booking-consent-text a,
+.booking-external {
+    color: var(--color-teal);
+    font-weight: 700;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+.booking-external {
+    font-size: 0.95rem;
+}
+
+/* After the click: the calendar uses the full width of the section. */
+.booking-embed.is-loaded {
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    color: var(--color-text);
+}
+
+/* Small link-style button below the calendar to withdraw the consent. */
+.booking-hide {
+    display: block;
+    margin: 0 auto;
+    border: 0;
+    background: transparent;
     color: var(--color-muted);
-    font-size: 0.92rem;
-    text-align: center;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.9rem;
+    padding: 12px 16px 16px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.booking-hide:hover,
+.booking-hide:focus-visible {
+    color: var(--color-teal);
+}
+
+@media (max-width: 640px) {
+    .booking-section {
+        padding: 24px;
+    }
+
+    .booking-consent {
+        padding: 20px;
+    }
+
+    .booking-consent .button {
+        width: 100%;
+    }
 }
 
 /* Legal and footer -------------------------------------------------------- */
@@ -1047,34 +1361,46 @@ p {
     max-width: 680px;
 }
 
+/* The legal pages read like one calm document: a single panel with the
+   sections stacked underneath each other, separated by thin lines. */
 .legal-page-content {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    padding: 34px;
+    display: block;
+    max-width: 860px;
+    padding: 14px 48px;
 }
 
 .legal-page-card {
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.68);
-    padding: 26px;
+    border: 0;
+    border-top: 1px solid var(--color-line);
+    border-radius: 0;
+    background: none;
+    padding: 28px 0;
+}
+
+/* Line the text up with the page heading (also on tablets and phones). */
+.legal-page-main .legal-page-content {
+    margin: 0;
+    padding: 0;
+}
+
+.legal-page-card:first-child {
+    border-top: 0;
+    padding-top: 8px;
 }
 
 .legal-page-card h2 {
-    margin-bottom: 14px;
-    font-size: clamp(1.35rem, 2vw, 1.9rem);
+    margin-bottom: 10px;
+    font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+}
+
+.legal-page-card p + p {
+    margin-top: 12px;
 }
 
 .legal-page-card a {
     color: var(--color-text);
     font-weight: 760;
     overflow-wrap: anywhere;
-}
-
-.legal-warning-card {
-    grid-column: 1 / -1;
-    background: var(--color-lavender);
 }
 
 .legal-page-actions {
@@ -1084,29 +1410,68 @@ p {
     margin-top: 24px;
 }
 
+/* Calm footer right under the booking block: name and tagline on the left,
+   contact (email and Instagram) in the middle, legal links on the right.
+   Stacks on phones. */
 .site-footer {
-    display: flex;
-    justify-content: space-between;
-    gap: 24px;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 24px 56px;
+    align-items: start;
+    margin-top: 32px;
     border-top: 1px solid var(--color-line);
-    padding: 28px 0 38px;
+    color: var(--color-muted);
+    font-size: 0.92rem;
+    padding: 28px 4px 36px;
+}
+
+.site-footer .footer-contact-label {
+    margin: 0 0 6px;
+}
+
+.site-footer .contact-row {
+    color: var(--color-text);
+    font-size: 0.95rem;
+    text-decoration: none;
+}
+
+.site-footer nav {
+    padding-top: 2px;
+}
+
+@media (max-width: 760px) {
+    .site-footer {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+.site-footer strong {
+    color: var(--color-text);
+    font-size: 1rem;
 }
 
 .site-footer p {
-    margin: 4px 0 0;
+    margin: 2px 0 0;
 }
 
 .site-footer nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 20px;
 }
 
 .site-footer a {
     color: var(--color-muted);
     font-weight: 650;
     text-decoration: none;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+    color: var(--color-teal);
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 /* Mobile conversion bar --------------------------------------------------- */
@@ -1142,6 +1507,109 @@ p {
     }
 }
 
+/*
+    Playful hover details. They only run on devices with a real mouse
+    (hover: hover), so touch screens never get "stuck" in a hover state.
+    The reduced-motion block below switches all of them off for visitors
+    who asked their system for less motion.
+*/
+
+/* Photos zoom in a little inside their rounded frame. */
+.hero-media img,
+.split-media img,
+.about-media img {
+    transition: transform 700ms ease;
+}
+
+@media (hover: hover) {
+    .hero-media:hover img,
+    .split-media:hover img,
+    .about-media:hover img {
+        transform: scale(1.05);
+    }
+
+    .process-media:hover img {
+        transform: scale(1.17);
+    }
+
+    /* The logo turns slightly, like a small wave hello. */
+    .brand:hover .brand-mark {
+        transform: rotate(-12deg) scale(1.08);
+    }
+
+    /* "Tatsi in motion" swishes forward, leans like it is moving,
+       springs back, and turns teal. */
+    .brand:hover .brand-name {
+        color: var(--color-teal);
+        animation: brand-swish 700ms ease-out;
+    }
+
+    .site-nav .nav-cta {
+        transition: background-color var(--transition), color var(--transition), transform var(--transition);
+    }
+
+    .site-nav .nav-cta:hover {
+        background: var(--color-aqua);
+        color: var(--color-text);
+        transform: scale(1.05);
+    }
+
+    /* Primary buttons grow slightly and their shadow gets deeper. */
+    .button-primary:hover {
+        transform: translateY(-2px) scale(1.03);
+        box-shadow: 0 18px 38px rgba(29, 105, 100, 0.3);
+    }
+
+    /* Round icons and step numbers grow and tilt when their card is hovered. */
+    .situation-item:hover .situation-icon,
+    .process-step:hover span {
+        transform: scale(1.18) rotate(-8deg);
+    }
+
+    .situation-item:hover .situation-icon {
+        background: var(--color-teal);
+        color: var(--color-white);
+    }
+
+    .process-step:hover span {
+        background: var(--color-aqua);
+        color: var(--color-text);
+    }
+
+    /* The dots in the check list pop one after another. */
+    .split-copy:hover .check-list li::before {
+        transform: scale(1.35);
+    }
+
+    .split-copy:hover .check-list li:nth-child(2)::before {
+        transition-delay: 80ms;
+    }
+
+    .split-copy:hover .check-list li:nth-child(3)::before {
+        transition-delay: 160ms;
+    }
+}
+
+/* An aqua line grows under the menu links. */
+@media (hover: hover) {
+    .site-nav a:not(.nav-cta) {
+        background: linear-gradient(var(--color-aqua), var(--color-aqua)) left bottom / 0 2px no-repeat;
+        padding-bottom: 3px;
+        transition: color var(--transition), background-size 260ms ease;
+    }
+
+    .site-nav a:not(.nav-cta):hover {
+        background-size: 100% 2px;
+    }
+}
+
+.brand-mark,
+.situation-icon,
+.process-step span,
+.check-list li::before {
+    transition: transform 260ms ease, background-color 260ms ease, color 260ms ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -1159,10 +1627,23 @@ p {
 /* Responsive layout ------------------------------------------------------- */
 
 @media (max-width: 980px) {
+    /* The header gets two rows: logo and language on top, the menu below.
+       --header-height is the height of both rows together. */
+    :root {
+        --header-height: 113px;
+    }
+
+    .site-header,
+    .header-inner {
+        min-height: 0;
+    }
+
     .header-inner {
         display: flex;
-        gap: 10px;
+        flex-wrap: wrap;
+        gap: 0 10px;
         justify-content: space-between;
+        padding: 8px 0 0;
     }
 
     .brand {
@@ -1174,140 +1655,42 @@ p {
         order: 2;
     }
 
-    .menu-toggle {
+    .site-nav {
         order: 3;
-    }
-
-    .site-nav {
-        order: 4;
-    }
-
-    .menu-toggle {
-        display: inline-block;
-    }
-
-    .site-nav {
-        position: fixed;
-        inset: var(--header-height) 18px auto;
-        display: grid;
-        gap: 0;
-        overflow: hidden;
-        border: 1px solid var(--color-line);
-        border-radius: var(--radius-md);
-        background: var(--color-white);
-        box-shadow: var(--shadow-soft);
-        opacity: 0;
-        pointer-events: none;
-        transform: translateY(-10px);
-        transition: opacity var(--transition), transform var(--transition);
-    }
-
-    .site-nav.is-open {
-        opacity: 1;
-        pointer-events: auto;
-        transform: translateY(0);
-    }
-
-    .site-nav a {
-        padding: 16px 18px;
-        border-bottom: 1px solid var(--color-line);
-    }
-
-    .site-nav a:last-child {
-        border-bottom: 0;
+        flex: 1 0 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px 26px;
+        margin-top: 6px;
+        border-radius: 0;
+        padding: 8px 0;
+        /* Stretches the sand band to both edges of the screen. */
+        box-shadow: 0 0 0 100vmax var(--color-teal);
+        clip-path: inset(0 -100vmax);
     }
 
     .site-nav .nav-cta {
-        margin: 12px;
-        text-align: center;
+        padding: 6px 14px;
     }
 
-    .menu-toggle.is-open span:nth-child(1) {
-        transform: translateY(6px) rotate(45deg);
-    }
-
-    .menu-toggle.is-open span:nth-child(2) {
-        opacity: 0;
-    }
-
-    .menu-toggle.is-open span:nth-child(3) {
-        transform: translateY(-6px) rotate(-45deg);
-    }
-
-    .hero,
     .split-section,
     .about-section,
-    .contact-panel,
-    .consultation-section,
     .legal-page-content {
         grid-template-columns: 1fr;
     }
 
-    #offer {
-        grid-template-columns: 1fr;
-    }
-
-    .hero {
-        min-height: 0;
-        padding-top: 20px;
-    }
-
-    .hero-copy {
-        min-height: auto;
-        padding: 42px 0 10px;
-    }
-
-    .hero-media,
     .split-media,
     .about-media {
-        min-height: 520px;
-    }
-
-    .info-tiles,
-    .situation-panel,
-    .process-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        justify-self: center;
+        width: min(100%, 320px);
     }
 
     .services-layout {
         grid-template-columns: 1fr;
     }
 
-    .services-feature-media {
-        min-height: 520px;
-        order: 2;
-    }
-
-    .services-feature {
-        order: 1;
-    }
-
-    .situation-panel {
-        gap: 18px;
-        overflow: visible;
-        background: transparent;
-        box-shadow: none;
-    }
-
-    .situation-item {
-        grid-template-columns: 56px minmax(0, 1fr);
-        border-radius: var(--radius-md);
-        background: rgba(255, 255, 255, 0.82);
-        box-shadow: var(--shadow-card);
-    }
-
-    .situation-item + .situation-item {
-        border-top: 0;
-    }
-
-    .situation-item p {
-        grid-column: 2;
-    }
-
     .split-section,
     .about-section,
-    .contact-panel,
-    .consultation-section,
     .legal-page-content {
         padding: 34px;
     }
@@ -1315,22 +1698,39 @@ p {
 
 @media (max-width: 640px) {
     :root {
-        --header-height: 70px;
+        --header-height: 124px;
+    }
+
+    /* Phones: smaller menu text, so the five items fit in two short rows. */
+    .header-inner {
+        padding: 6px 0 0;
+    }
+
+    .site-nav {
+        gap: 2px 16px;
+        margin-top: 4px;
+        padding: 6px 0;
+    }
+
+    .site-nav a {
+        font-size: 0.88rem;
+    }
+
+    .site-nav .nav-cta {
+        padding: 4px 12px;
     }
 
     body {
         padding-bottom: calc(86px + env(safe-area-inset-bottom));
     }
 
-    body.consultation-in-view {
+    body.booking-in-view {
         padding-bottom: 0;
     }
 
     .header-inner,
-    .info-tiles,
     .section-panel,
     .content-section,
-    .consultation-section,
     .legal-page-main,
     .site-footer {
         width: min(360px, calc(100% - 28px));
@@ -1338,18 +1738,21 @@ p {
         margin-right: auto;
     }
 
-    .brand span:last-child {
-        max-width: 128px;
+    .brand-name {
+        /* Two lines on phones, so the name does not touch the DE/EN buttons. */
+        max-width: 96px;
+        font-size: 1.35rem;
         line-height: 1.05;
+        white-space: normal;
     }
 
     h1 {
-        font-size: clamp(2.08rem, 8.8vw, 2.45rem);
-        line-height: 1.06;
+        font-size: clamp(1.65rem, 7.6vw, 2.05rem);
+        line-height: 1.2;
     }
 
     h2 {
-        font-size: clamp(2rem, 9vw, 3.15rem);
+        font-size: clamp(1.5rem, 6.6vw, 2.2rem);
     }
 
     .language-button {
@@ -1360,25 +1763,13 @@ p {
         padding: 72px 0;
     }
 
-    .hero-media,
     .split-media,
     .about-media {
-        min-height: 440px;
-    }
-
-    .hero-actions,
-    .site-footer {
-        flex-direction: column;
+        width: min(100%, 280px);
     }
 
     .button {
         width: 100%;
-    }
-
-    .info-tiles,
-    .situation-panel,
-    .process-grid {
-        grid-template-columns: 1fr;
     }
 
     .services-feature {
@@ -1390,18 +1781,8 @@ p {
         width: 100%;
     }
 
-    .services-feature-media {
-        min-height: 420px;
-    }
-
-    .services-menu {
-        grid-template-columns: 1fr;
-    }
-
     .split-section,
     .about-section,
-    .contact-panel,
-    .consultation-section,
     .legal-page-content {
         padding: 24px;
     }
@@ -1418,26 +1799,9 @@ p {
         display: none;
     }
 
-    .info-tile {
-        min-height: auto;
-    }
-
-    .contact-list {
-        gap: 12px;
-    }
-
     .contact-row {
-        grid-template-columns: 28px 1fr;
-        gap: 8px 10px;
-        font-size: 0.98rem;
-    }
-
-    .contact-row em {
-        grid-column: 2;
-    }
-
-    .consultation-form {
-        padding: 20px;
+        gap: 10px;
+        font-size: 0.95rem;
     }
 
     .mobile-conversion-bar {
@@ -1451,15 +1815,15 @@ p {
         gap: 10px;
         align-items: center;
         border-radius: 18px;
-        background: rgba(250, 247, 242, 0.94);
-        box-shadow: 0 12px 28px rgba(38, 34, 42, 0.18);
+        background: rgba(255, 253, 243, 0.94);
+        box-shadow: 0 12px 28px rgba(20, 41, 42, 0.18);
         padding: 10px;
         padding-bottom: max(10px, env(safe-area-inset-bottom));
         transform: translateY(0);
         transition: opacity var(--transition), transform var(--transition);
     }
 
-    body.consultation-in-view .mobile-conversion-bar {
+    body.booking-in-view .mobile-conversion-bar {
         opacity: 0;
         pointer-events: none;
         transform: translateY(calc(100% + 18px));
@@ -1479,14 +1843,14 @@ p {
     }
 
     .mobile-conversion-primary {
-        background: var(--color-text);
+        background: var(--color-teal);
         color: var(--color-white);
         padding: 0 18px;
     }
 
     .mobile-conversion-secondary {
         gap: 6px;
-        background: var(--color-mint);
+        background: var(--color-aqua);
         color: var(--color-text);
         padding: 0 14px;
     }
@@ -1494,5 +1858,245 @@ p {
     .mobile-conversion-primary:active,
     .mobile-conversion-secondary:active {
         transform: translateY(1px) scale(0.99);
+    }
+}
+
+/* About layout: the small round portrait sits beside the text --------------- */
+
+.about-section {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+}
+
+/* Tablets: text on the left, portrait on the right. */
+@media (max-width: 980px) {
+    .about-section {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 28px;
+    }
+}
+
+/* Phones and small tablets: the portrait sits on the right, next to the label
+   and the heading. The paragraphs below use the full width. "display:
+   contents" lets the text parts take part in the section grid directly. */
+@media (max-width: 760px) {
+    .about-section {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "eyebrow photo"
+            "title photo"
+            "text text";
+        column-gap: 20px;
+        row-gap: 0;
+    }
+
+    .about-copy {
+        display: contents;
+    }
+
+    .about-copy > .eyebrow {
+        grid-area: eyebrow;
+        align-self: end;
+    }
+
+    .about-copy > h2 {
+        grid-area: title;
+    }
+
+    .about-copy > :not(.eyebrow):not(h2) {
+        grid-column: 1 / -1;
+    }
+
+    .about-media {
+        grid-area: photo;
+        align-self: center;
+    }
+}
+
+/* The process: the four steps stand under each other on every screen
+   (Tatsiana's choice), with the stone-wall photo on the right. The numbers
+   sit on a line that runs down the left side, next to their cards. */
+.process-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 384px;
+    gap: 56px;
+    align-items: center;
+}
+
+.process-grid {
+    grid-template-columns: 1fr;
+    padding-top: 0;
+    padding-left: 62px;
+}
+
+.process-step span {
+    top: 22px;
+    left: -62px;
+}
+
+.process-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 64px;
+    bottom: -46px;
+    left: -42px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--color-teal);
+}
+
+/* Tablets and phones: the steps use the full width and the photo goes below
+   them, centred. Next to the photo the cards became too narrow. */
+@media (max-width: 980px) {
+    .process-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 48px;
+    }
+
+    .process-media {
+        justify-self: center;
+    }
+}
+
+/* Tablets and phones: the path becomes one line on the left, with the
+   parts one below another in their normal order. */
+@media (max-width: 860px) {
+    .coaching-list {
+        position: relative;
+        display: block;
+        padding: 0 0 0 60px;
+    }
+
+    .coaching-list::before {
+        content: "";
+        position: absolute;
+        top: 44px;
+        bottom: 26px;
+        left: calc(26px - var(--path-width) / 2);
+        border-left: var(--path-width) solid var(--color-teal);
+    }
+
+    .coaching-row {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-bottom: 14px;
+        direction: ltr;
+    }
+
+    .coaching-row:last-child {
+        margin-bottom: 0;
+    }
+
+    .coaching-row::before,
+    .coaching-row:first-child::after {
+        display: none;
+    }
+
+    .coaching-item {
+        padding: 20px;
+        text-align: left;
+    }
+
+    .coaching-icon {
+        top: 18px;
+        left: -60px;
+        margin-left: 0;
+    }
+
+    /* The line stops at the last icon. */
+    .coaching-row:last-child .coaching-item:last-child::before {
+        content: "";
+        position: absolute;
+        top: 50px;
+        bottom: -40px;
+        left: -40px;
+        width: 16px;
+        background: var(--color-neutral);
+    }
+}
+
+/* Photo styles --------------------------------------------------------------
+   All large photos share one frame: two opposite corners strongly rounded,
+   two slightly, and a thin teal line around the photo at a small distance.
+   The frames keep the 2:3 shape of the photos, so heads, hands and feet are
+   never cropped. The sizes differ, so the page does not feel repetitive.
+   The about photo is the exception: a round portrait of the face. The hero
+   photo has the same line, styled in the Hero section above. */
+
+.process-media {
+    border-radius: 140px 18px 140px 18px;
+    outline: 2px solid var(--color-teal);
+    outline-offset: 10px;
+    box-shadow: none;
+}
+
+.process-media {
+    width: min(calc(100% - 24px), 360px);
+}
+
+/* About: a round portrait. The photo is enlarged inside the circle, so the
+   face and shoulders fill it. */
+.about-media {
+    justify-self: center;
+    width: 180px;
+    margin: 10px 10px 0;
+    aspect-ratio: auto;
+    overflow: visible;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.about-portrait {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    outline: 2px solid var(--color-teal);
+    outline-offset: 10px;
+    background: var(--color-sand);
+}
+
+.about-portrait img {
+    position: absolute;
+    top: -80%;
+    left: -100%;
+    width: 300%;
+    max-width: none;
+    height: auto;
+    object-fit: fill;
+}
+
+/* Tablets: all photos a little smaller, still in different sizes. */
+@media (max-width: 980px) {
+    .process-media {
+        width: min(calc(100% - 24px), 320px);
+    }
+
+    .about-media {
+        width: 150px;
+    }
+}
+
+/* Phones: slightly smaller corners and frame distance. */
+@media (max-width: 640px) {
+    .process-media {
+        outline-offset: 8px;
+    }
+
+    .process-media {
+        border-radius: 110px 16px 110px 16px;
+    }
+
+    .process-media {
+        width: min(calc(100% - 20px), 290px);
+    }
+
+    .about-media {
+        width: 110px;
+        margin: 8px 8px 0;
+    }
+
+    .about-portrait {
+        outline-offset: 6px;
     }
 }

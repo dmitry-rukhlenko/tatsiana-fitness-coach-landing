@@ -46,6 +46,10 @@
 
 3.6. Добавить cookie/settings control, чтобы пользователь мог позже изменить своё согласие.
 
+3.7. На странице есть календарь Calendly (секция `#booking`). Он загружается только после клика «Kalender anzeigen» (two-click), поэтому cookie banner не нужен. Этот клик считается согласием и сохраняется в `localStorage` (`calendlyConsent`), чтобы при следующих визитах календарь показывался сразу; ссылка «Kalender ausblenden und Auswahl vergessen» отзывает согласие. Это тоже описать в `Datenschutzerklärung`. Перед запуском добавить в `Datenschutzerklärung` раздел о Calendly: какой сервис, какие данные (IP-адрес, данные бронирования, cookies Calendly), передача в США (Calendly, EU-U.S. Data Privacy Framework / SCC), правовая основа и ссылка на политику конфиденциальности Calendly. Юридически проверить.
+
+3.8. Контактная форма (`mailto:`) удалена: запись теперь только через Calendly, связь по email. В `Datenschutzerklärung` (`impressum.html`, текст `privacyForm` в `script.js`) всё ещё описана форма, которая открывает E-Mail-программу. Этот абзац убрать или заменить при юридической проверке. Контакты обновлены на `coaching@tatsi-in-motion.com` и Instagram `@tatsi_in_motion`; проверить, что этот адрес указан и в Impressum (§ 5 DDG) как рабочий.
+
 ## 4. Развитие контента
 
 4.1. Добавлять отзывы клиентов только с явным разрешением.
