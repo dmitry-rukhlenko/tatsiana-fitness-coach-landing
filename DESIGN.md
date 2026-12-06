@@ -66,11 +66,13 @@ the near-black of the logo letter, without a purple tint.
 ## Layout
 
 - Main container: `--container: 1160px`.
-- Section order: hero, My approach (`#services`), who it helps (`#for-you`),
-  process (with the stone-wall photo), about, FAQ, booking calendar,
+- Section order (December 2026, after feedback from Tatsiana's business
+  coach): hero, "Sound familiar?" (`#for-you`), every starting point
+  (`#start`), everyday life (`#everyday`), the whole concept / My approach
+  (`#services`), process (with the stone-wall photo), about, FAQ, booking calendar,
   footer with contact.
 - The menu is always visible, with no menu button. It has five items: My
-  approach / Mein Ansatz (`#services`), The process / Der Ablauf (`#process`),
+  approach / Mein Ansatz (`#for-you`, so it starts at "Sound familiar?" and covers the first three sections and the concept), The process / Der Ablauf (`#process`),
   About me / Ãber mich (`#about`), FAQ (`#faq`), and the Free consultation /
   Kostenlose Beratung button (`#booking`). From 981px up it sits in one row
   next to the logo. On smaller screens the header has two rows: logo and
@@ -99,26 +101,24 @@ the near-black of the logo letter, without a purple tint.
   (Tatsiana's choice): to the right of the text from 761px up, and on smaller
   screens to the right of the label and heading, with the paragraphs below
   at full width.
-- The "My approach" card (`#services`) starts with the small teal label "Mein
-  Ansatz" / "My approach", then the promise "I will show you how to approach
-  fitness and nutritionâ¦" as the big heading (Tatsiana's choice).
-- The sentence "Give your body the movement it deserves and see your life
-  change for the better." is the heading of the About section (it replaced
-  "Training should feel like more freedomâ¦", and is no longer a quote in
-  "My approach"). Because it is a full sentence, it is a bit smaller than
-  other headings. There is no separate quote on the page any more.
+- The "My approach" section (`#services`) shows the whole concept: the small
+  teal label "Mein Ansatz" / "My approach", the heading "Ein ganzheitliches
+  Konzept, alles aus einer Hand." and a round graphic (see Components).
+- The About heading is the before-and-after story "Vom Training gegen meinen
+  Körper zum Training mit ihm." / "From training against my body to training
+  with it.", followed by the story in three sentences and one bold closing
+  sentence (the coach asked for three or four sentences).
 - The hero (chosen by Tatsiana from three options, "soft panel", then
   without any background card). On the left: label, headline, intro
-  text, four short facts (`.hero-facts`: online or in person, 1:1 coaching,
-  training & nutrition, individual approach) in a 2x2 grid (one column
+  text, three short facts (`.hero-facts`: at home and without equipment,
+  holistic approach, long-term results) in a wrapping row (one column
   on narrow phones) with check marks, not pills, so they do not look
   like buttons, and the "Free consultation" button. On
   the right: the photo with the same thin teal line as the other photos
   (no shadow), but as an upright rectangle with equal corners. No background
   card, no blue and no decorative circle (her wish). The flowing lines were removed with this
   design. On phones: text first, then the photo.
-- The "My approach" card has no photo and uses the full width (the photo was
-  removed at Tatsiana's request).
+- The concept section has no photo; its round graphic is the visual.
 - The process photo (`.process-media`) also keeps its vertical 2:3 shape on every
   screen. Limit its width, not its height. Do not give photo frames a fixed
   height, because that crops heads, hands, and feet.
@@ -155,24 +155,31 @@ the near-black of the logo letter, without a purple tint.
 - Use rounded corners, but avoid over-rounding cards.
 - Use hover lift and a small zoom only when it helps the user understand interactivity or focus.
 
-### Who It Helps
-
-- Heading "Tired of feeling held back by your body?" / "Keine Lust mehr, dich
-  von deinem KÃ¶rper ausbremsen zu lassen?", then "Working with me will help
-  you:" / "Mit mir an deiner Seite kannst du:".
-- Below, five benefits in Tatsiana's words (`benefit1` to `benefit5`): a
-  healthy, strong back; better posture and confidence; muscles that move
-  together; trust and joy in movement; doing the activities you love.
-- No small label above the heading (Tatsiana removed "Who it helps").
-- The heading, intro text and a short aqua line are centred on top
-  (Tatsiana's choice). Below is one white panel with the five benefits side
-  by side as five columns, separated by thin lines. Each column has the
-  same teal check mark in a soft aqua circle and the sentence, with no
-  numbers (Tatsiana's choice). Tablets: two columns, the fifth benefit
-  across the full width, check mark next to the text. Phones: one column.
-- Tried and replaced: three cards with titles and descriptions; one white
-  list with check marks; heading on the left with cards stacked on the
-  right; a staggered "honeycomb" of cards (Tatsiana found it looked bad).
+- The coach's main point: the page should read like the visitor's own
+  thoughts, not like a list of services. The visitor's situations therefore
+  come directly after the hero.
+- "Sound familiar?" (`#for-you`, no small label): heading "Hast du es satt,
+  dich von deinem Körper ausgebremst zu fühlen?". Below, a before-and-after
+  layout (Tatsiana chose it in December 2026): on the left a white card with
+  the sand pill label "Heute" and six situations in her words (dark text,
+  dashed lines between them; a grey-on-sand version looked dull), a teal circle with a white arrow in the middle,
+  and on the right a light aqua card with a teal border, the teal pill label
+  "Mit mir an deiner Seite" and the five benefits as single white boxes with
+  teal check marks in aqua circles. Up to 860px the cards stack and the
+  arrow points down. Below, the closing sentence "Wenn du dich hier
+  wiederfindest: Es liegt nicht an dir. Dir hat nur der richtige Weg
+  gefehlt." in the script font, then the booking button.
+- Every starting point (`#start`): the handstand photo
+  `tatsiana-about-handstand.jpg` on the left (top-right and bottom-left
+  corners strongly rounded), the heading "Egal, wo du gerade stehst.", three
+  questions as white cards, and the answer "Ich hole dich genau da ab, wo du
+  stehst." in the script font. Phones: photo on top.
+- Everyday life (`#everyday`, no photo): centred heading, three advantages
+  as white cards side by side with the teal icon circle on top (at home
+  without gym or equipment; fits into a busy day; small steps week by week),
+  then a centred bold note, Tatsiana's personal note as a soft aqua quote
+  card and the button. Up to 860px the cards stack, with the icon on the left.
+- Do not state session lengths in minutes until Tatsiana confirms them.
 
 ### Process
 
@@ -185,35 +192,32 @@ the near-black of the logo letter, without a purple tint.
   steps, centred beside them. From 760px down, the photo moves below the
   steps. A one-row layout with a horizontal line was tried and replaced.
 
-### What's Included In The Coaching
+### The Whole Concept (My Approach)
 
-- In the "My approach" card, under the small label and the big heading, the
-  subheading "Davon profitierst du:" / "You will benefit from:"
-  introduces six parts: personal start (flag), easy to fit into daily
-  life (clipboard), training plan with mobility and strength (dumbbell),
-  feedback and 1:1 training (video camera), nutrition (leaf), daily support
-  and motivation (speech bubble with a heart). The "Free consultation"
-  button follows them.
+- The former six "What's included" cards on a path were replaced (coach
+  feedback: one holistic concept, short texts). Five building blocks:
+  Training, Mobility, Ernährung / Nutrition, Gewohnheiten / Habits,
+  Begleitung / Support.
+- On the left a round graphic (`.concept-wheel`, hidden from screen readers
+  because the list repeats it): a teal centre circle "Du / im Mittelpunkt" and
+  the five blocks as white circles with line icons on a dashed ring. On the
+  right a list with a heading and one sentence per block. Tablets and phones:
+  graphic above the list.
 - The icons are simple line drawings (SVG, written directly in
   `index.html`), not emojis (Tatsiana's choice: more professional). Never
   load an icon library from another server.
-- Tatsiana wanted to see that all parts work together, so the six parts sit
-  on one path ("A path", chosen from several options; compared in
-  `demo/coaching-options.html`, `demo/thread-options.html` and
-  `demo/path-options.html`). In `index.html` the parts are grouped into two
-  `.coaching-row`s of three white blocks. One solid dark teal line (3px)
-  runs fully visible in the free space just above the blocks, never behind
-  them: left to right above row 1, a rounded curve down on the right, and
-  back from right to left above row 2, ending at the last icon. No "result"
-  at the end (removed on request). Each icon is a dark teal circle with a
-  white icon and a ring in the background colour, sitting on the line
-  directly above its block. Blocks are centred text and lift slightly on
-  hover.
-- Up to 860px wide the path becomes one straight line on the left, with
-  the icons on it and the blocks one below another in their normal order;
-  the line stops at the last icon.
+- A centred "Kostenloses Kennenlerngespräch buchen" / "Book your free
+  consultation" button (`.section-cta`, key `ctaBook`) follows each larger
+  section. The menu button stays short ("Kennenlerngespräch").
 - Do not add session lengths or frequencies for the 1:1 training until
   Tatsiana confirms them.
+- Below the concept: "Einige Funktionen aus der App" / "Some features from the app"
+  (`.app-preview`). Three real screenshots of her coaching app (nutrition,
+  training plan, exercise; `images/app-*.jpg`, 923x2000) in CSS phone
+  frames (`.phone-frame`: black bezel, metal rim, camera island, side keys),
+  kept small on purpose (her wish), the middle phone slightly larger. Each
+  has a short caption; alt texts are translated via `data-i18n-alt`. On
+  phones the three sit in a row you swipe sideways.
 
 ### FAQ
 
@@ -221,8 +225,9 @@ the near-black of the logo letter, without a purple tint.
 - All questions sit in one white panel, separated by thin lines. Each
   question has a round aqua "+" button on the right; an open question turns
   teal and its button becomes a dark green "−".
-- Questions: fitness level, gym membership, equipment, costs, deciding after
-  the first call (15-minute phone call, then the 30-minute video call), language.
+- Questions: fitness level, gym membership, equipment (not needed to start),
+  costs, language. The question about deciding after the first call was
+  removed on the coach's advice (the page addresses women ready to decide).
 
 ### Booking And Contact
 

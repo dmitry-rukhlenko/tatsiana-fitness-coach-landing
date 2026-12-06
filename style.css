@@ -409,8 +409,8 @@ p {
 /* Three short facts with check marks (not pills, so they do not look like
    buttons). */
 .hero-facts {
-    display: grid;
-    grid-template-columns: repeat(2, max-content);
+    display: flex;
+    flex-wrap: wrap;
     gap: 12px 32px;
     margin: 26px 0 0;
     padding: 0;
@@ -436,10 +436,10 @@ p {
     background: rgba(188, 247, 243, 0.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D6964' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 15px no-repeat;
 }
 
-/* On narrow phones the four facts sit one below another. */
+/* On narrow phones the facts sit one below another. */
 @media (max-width: 480px) {
     .hero-facts {
-        grid-template-columns: 1fr;
+        flex-direction: column;
     }
 }
 
@@ -530,151 +530,6 @@ p {
     font-weight: 820;
 }
 
-/* "Who it helps" (#for-you): centred heading and intro text on top, then
-   one white panel with the five benefits side by side as columns. Each
-   column has the same teal check mark in a soft aqua circle and the
-   sentence; thin lines separate the columns. */
-.for-you-section .section-heading {
-    margin-right: auto;
-    margin-bottom: 44px;
-    margin-left: auto;
-    text-align: center;
-}
-
-.for-you-section .section-heading p {
-    margin-bottom: 0;
-    font-size: 1.1rem;
-}
-
-/* A short aqua line under the intro text, like the lines in the hero. */
-.for-you-section .section-heading::after {
-    content: "";
-    display: block;
-    width: 64px;
-    height: 4px;
-    margin: 22px auto 0;
-    border-radius: 999px;
-    background: var(--color-aqua);
-}
-
-.situation-panel {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    margin: 0;
-    border: 1px solid rgba(29, 105, 100, 0.08);
-    border-radius: var(--radius-lg);
-    background: var(--color-white);
-    box-shadow: var(--shadow-card);
-    list-style: none;
-    padding: 36px 0;
-}
-
-.situation-item {
-    display: grid;
-    align-content: start;
-    gap: 14px;
-    padding: 4px 26px;
-}
-
-.situation-item + .situation-item {
-    border-left: 1px solid var(--color-line);
-}
-
-.situation-icon {
-    display: grid;
-    place-items: center;
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: rgba(188, 247, 243, 0.5);
-    color: var(--color-teal);
-}
-
-.situation-icon svg {
-    width: 26px;
-    height: 26px;
-}
-
-.situation-item p {
-    margin: 0;
-    color: var(--color-text);
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.45;
-}
-
-/* Tablets: two columns; the fifth benefit uses the full width. */
-@media (max-width: 980px) {
-    .situation-panel {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        padding: 8px 0;
-    }
-
-    .situation-item {
-        grid-template-columns: 52px minmax(0, 1fr);
-        grid-template-rows: auto;
-        align-items: center;
-        column-gap: 16px;
-        padding: 22px 26px;
-    }
-
-    .situation-item + .situation-item {
-        border-left: 0;
-    }
-
-    .situation-item:nth-child(n + 3) {
-        border-top: 1px solid var(--color-line);
-    }
-
-    .situation-item:nth-child(even) {
-        border-left: 1px solid var(--color-line);
-    }
-
-    .situation-item:last-child {
-        grid-column: 1 / -1;
-    }
-}
-
-/* Phones: one column. */
-@media (max-width: 640px) {
-    .for-you-section .section-heading {
-        margin-bottom: 30px;
-    }
-
-    .situation-panel {
-        grid-template-columns: 1fr;
-        padding: 4px 0;
-    }
-
-    .situation-item {
-        grid-template-columns: 42px minmax(0, 1fr);
-        column-gap: 14px;
-        padding: 16px 18px;
-    }
-
-    .situation-item:nth-child(n + 2) {
-        border-top: 1px solid var(--color-line);
-    }
-
-    .situation-item:nth-child(even) {
-        border-left: 0;
-    }
-
-    .situation-icon {
-        width: 42px;
-        height: 42px;
-    }
-
-    .situation-icon svg {
-        width: 21px;
-        height: 21px;
-    }
-
-    .situation-item p {
-        font-size: 0.98rem;
-    }
-}
-
 /* The process reads as a sequence: teal step numbers sit on one thin teal
    line that runs down the left of the cards (see "The process" below). */
 .process-grid {
@@ -716,63 +571,10 @@ p {
 
 /* Services --------------------------------------------------------------- */
 
-.services-section {
-    padding-top: clamp(76px, 8vw, 112px);
-    padding-bottom: clamp(78px, 8vw, 116px);
-}
-
 .section-heading-centered {
     margin-right: auto;
     margin-left: auto;
     text-align: center;
-}
-
-.services-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-    align-items: stretch;
-}
-
-.services-feature {
-    display: grid;
-    align-content: center;
-    gap: 22px;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-lg);
-    background: var(--color-neutral);
-    padding: clamp(28px, 4vw, 52px);
-}
-
-.services-feature-copy {
-    display: grid;
-    align-content: start;
-    gap: 18px;
-}
-
-/* Small teal label "My approach", then the promise as the big heading. */
-.services-feature-copy .eyebrow {
-    margin: 0 0 -8px;
-}
-
-.services-feature-copy h2 {
-    max-width: 780px;
-    margin-bottom: 0;
-    text-wrap: pretty;
-}
-
-.services-feature-copy p:not(.eyebrow) {
-    max-width: 520px;
-    margin-bottom: 0;
-}
-
-.services-feature-copy .button {
-    width: fit-content;
-    margin-top: 8px;
-}
-
-.services-feature > .button {
-    width: fit-content;
 }
 
 /* Split and about sections ------------------------------------------------ */
@@ -859,124 +661,6 @@ p {
     height: 12px;
     border-radius: 50%;
     background: var(--color-teal);
-}
-
-/* "What's included in the coaching": six parts on one path (Tatsiana's
-   choice, to show that all parts work together). */
-.coaching-included {
-    margin: 4px 0 26px;
-}
-
-.coaching-included h3 {
-    margin-bottom: 14px;
-    font-size: 1.2rem;
-}
-
-/* The path: one solid dark teal line that runs in the free space above the
-   white blocks - left to right above the first row, a curve down on the
-   right, and back from right to left above the second row, ending at the
-   last icon. Each icon sits on the line, directly above its block.
-   --path-lift is how far the line runs above the blocks. */
-.coaching-list {
-    --path-gap: 64px;
-    --path-turn: 36px;
-    --path-lift: 22px;
-    --path-width: 3px;
-    display: grid;
-    gap: var(--path-gap);
-    padding: 48px var(--path-turn) 0 0;
-}
-
-.coaching-row {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
-}
-
-/* Straight part of the line, from the first icon of the row to the right
-   edge. Row 2 starts at its last icon, which sits on the left. */
-.coaching-row::before {
-    content: "";
-    position: absolute;
-    top: calc(var(--path-lift) * -1 - var(--path-width) / 2);
-    left: calc((100% - 44px) / 6);
-    right: 0;
-    border-top: var(--path-width) solid var(--color-teal);
-}
-
-/* The curve on the right that leads the line down to the second row. */
-.coaching-row:first-child::after {
-    content: "";
-    position: absolute;
-    top: calc(var(--path-lift) * -1 - var(--path-width) / 2);
-    right: calc(var(--path-turn) * -1);
-    box-sizing: border-box;
-    width: var(--path-turn);
-    height: calc(100% + var(--path-gap) + var(--path-width));
-    border: var(--path-width) solid var(--color-teal);
-    border-left: 0;
-    border-radius: 0 var(--path-turn) var(--path-turn) 0;
-}
-
-/* The second row runs back from right to left: part 4 sits on the right. */
-.coaching-row:nth-child(2) {
-    direction: rtl;
-}
-
-.coaching-item {
-    position: relative;
-    z-index: 1;
-    direction: ltr;
-    padding: 38px 22px 24px;
-    border-radius: var(--radius-md);
-    background: var(--color-white);
-    box-shadow: var(--shadow-card);
-    text-align: center;
-    transition: transform var(--transition), box-shadow var(--transition);
-}
-
-.coaching-item:hover,
-.coaching-item:focus-within {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 28px rgba(29, 105, 100, 0.12);
-}
-
-/* Dark teal icon circle on the line, with a ring in the background colour,
-   so the line seems to run into it. */
-.coaching-icon {
-    position: absolute;
-    top: calc(var(--path-lift) * -1 - 26px);
-    left: 50%;
-    display: grid;
-    place-items: center;
-    box-sizing: border-box;
-    width: 52px;
-    height: 52px;
-    margin-left: -26px;
-    border: 5px solid var(--color-neutral);
-    border-radius: 50%;
-    background: var(--color-teal);
-    color: var(--color-white);
-    line-height: 1;
-}
-
-/* Simple line icons (drawn in index.html), instead of emojis. */
-.coaching-icon svg {
-    width: 22px;
-    height: 22px;
-}
-
-.coaching-item h4 {
-    margin: 0 0 8px;
-    color: var(--color-text);
-    font-size: clamp(1.12rem, 1.6vw, 1.3rem);
-    line-height: 1.16;
-}
-
-.coaching-item p {
-    margin-bottom: 0;
-    font-size: 0.98rem;
 }
 
 /* Qualifications in "About me": a soft box with a short list, each item with
@@ -1589,14 +1273,8 @@ p {
     }
 
     /* Round icons and step numbers grow and tilt when their card is hovered. */
-    .situation-item:hover .situation-icon,
     .process-step:hover span {
         transform: scale(1.18) rotate(-8deg);
-    }
-
-    .situation-item:hover .situation-icon {
-        background: var(--color-teal);
-        color: var(--color-white);
     }
 
     .process-step:hover span {
@@ -1632,7 +1310,6 @@ p {
 }
 
 .brand-mark,
-.situation-icon,
 .process-step span,
 .check-list li::before {
     transition: transform 260ms ease, background-color 260ms ease, color 260ms ease;
@@ -1711,10 +1388,6 @@ p {
     .about-media {
         justify-self: center;
         width: min(100%, 320px);
-    }
-
-    .services-layout {
-        grid-template-columns: 1fr;
     }
 
     .split-section,
@@ -1797,15 +1470,6 @@ p {
     }
 
     .button {
-        width: 100%;
-    }
-
-    .services-feature {
-        grid-template-columns: 1fr;
-    }
-
-    .services-feature-copy .button,
-    .services-feature > .button {
         width: 100%;
     }
 
@@ -1986,63 +1650,6 @@ p {
     }
 }
 
-/* Tablets and phones: the path becomes one line on the left, with the
-   parts one below another in their normal order. */
-@media (max-width: 860px) {
-    .coaching-list {
-        position: relative;
-        display: block;
-        padding: 0 0 0 60px;
-    }
-
-    .coaching-list::before {
-        content: "";
-        position: absolute;
-        top: 44px;
-        bottom: 26px;
-        left: calc(26px - var(--path-width) / 2);
-        border-left: var(--path-width) solid var(--color-teal);
-    }
-
-    .coaching-row {
-        grid-template-columns: 1fr;
-        gap: 14px;
-        margin-bottom: 14px;
-        direction: ltr;
-    }
-
-    .coaching-row:last-child {
-        margin-bottom: 0;
-    }
-
-    .coaching-row::before,
-    .coaching-row:first-child::after {
-        display: none;
-    }
-
-    .coaching-item {
-        padding: 20px;
-        text-align: left;
-    }
-
-    .coaching-icon {
-        top: 18px;
-        left: -60px;
-        margin-left: 0;
-    }
-
-    /* The line stops at the last icon. */
-    .coaching-row:last-child .coaching-item:last-child::before {
-        content: "";
-        position: absolute;
-        top: 50px;
-        bottom: -40px;
-        left: -40px;
-        width: 16px;
-        background: var(--color-neutral);
-    }
-}
-
 /* Photo styles --------------------------------------------------------------
    All large photos share one frame: two opposite corners strongly rounded,
    two slightly, and a thin teal line around the photo at a small distance.
@@ -2126,5 +1733,715 @@ p {
 
     .about-portrait {
         outline-offset: 6px;
+    }
+}
+
+/* ==========================================================================
+   Sections from the business coach's feedback
+   Order after the hero: "Sound familiar?" (#for-you), every starting point
+   (#start), everyday life (#everyday), the whole concept (#services), the
+   process, about, FAQ, booking. A booking button follows each larger section.
+   ========================================================================== */
+
+/* Buttons can be long ("Kostenloses Kennenlerngespräch buchen"), so their
+   text may wrap onto a second line on small phones. */
+.button {
+    line-height: 1.25;
+}
+
+/* The centred booking button under a section. */
+.section-cta {
+    display: flex;
+    justify-content: center;
+    margin-top: 44px;
+}
+
+/* The answer to the situations: centred, in the script font. */
+.pain-closing {
+    max-width: 720px;
+    margin: 44px auto 0;
+    color: var(--color-teal);
+    font-family: var(--font-script);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    line-height: 1.25;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.pain-closing + .section-cta {
+    margin-top: 28px;
+}
+
+/* "Sound familiar?": before and after. On the left a sand card "Today" with
+   the visitor's situations, a teal arrow, and on the right a light aqua card
+   "With me by your side" whose benefits sit in single white boxes. */
+.pain-section {
+    padding-top: 72px;
+}
+
+.pain-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr);
+    align-items: stretch;
+}
+
+.pain-card {
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-line);
+    background: var(--color-white);
+    box-shadow: var(--shadow-card);
+    padding: clamp(26px, 3.5vw, 40px);
+}
+
+.pain-card-vision {
+    border: 2px solid var(--color-teal);
+    background: rgba(188, 247, 243, 0.22);
+    box-shadow: none;
+}
+
+/* Small pill labels "Heute" and "Mit mir an deiner Seite". */
+.pain-label {
+    display: inline-block;
+    margin-bottom: 16px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: var(--color-sand);
+    color: var(--color-text);
+    font-size: 1rem;
+    line-height: 1.3;
+}
+
+.pain-card-vision .pain-label {
+    background: var(--color-teal);
+    color: var(--color-white);
+}
+
+/* Teal circle with a white arrow between the two cards. */
+.pain-arrow {
+    position: relative;
+    align-self: center;
+    justify-self: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--color-teal);
+    box-shadow: var(--shadow-card);
+}
+
+.pain-arrow::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 13px;
+    height: 13px;
+    border: solid var(--color-white);
+    border-width: 2.5px 2.5px 0 0;
+    transform: translate(-70%, -50%) rotate(45deg);
+}
+
+.pain-list,
+.vision-list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Situations: muted text, separated by dashed lines. */
+.pain-list li {
+    padding: 14px 0;
+    border-bottom: 1px dashed rgba(20, 41, 42, 0.16);
+    color: var(--color-text);
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.pain-list li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+/* What changes: single white boxes with a teal check mark in an aqua circle. */
+.vision-list {
+    gap: 12px;
+}
+
+.vision-list li {
+    position: relative;
+    padding: 14px 18px 14px 58px;
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    box-shadow: var(--shadow-card);
+    color: var(--color-text);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.vision-list li::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    width: 28px;
+    height: 28px;
+    margin-top: -14px;
+    border-radius: 50%;
+    background: rgba(188, 247, 243, 0.8);
+}
+
+.vision-list li::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 27px;
+    width: 6px;
+    height: 12px;
+    margin-top: -8px;
+    border: solid var(--color-teal);
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+}
+
+/* Every starting point: photo on the left, three questions and the answer. */
+.start-section {
+    display: grid;
+    grid-template-columns: minmax(240px, 0.6fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: center;
+    border: 1px solid var(--color-line);
+    background: var(--color-neutral);
+    padding: clamp(28px, 5vw, 58px);
+}
+
+.start-media {
+    justify-self: center;
+    width: min(calc(100% - 24px), 320px);
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: 18px 140px 18px 140px;
+    outline: 2px solid var(--color-teal);
+    outline-offset: 10px;
+}
+
+.start-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms ease;
+}
+
+.start-copy {
+    min-width: 0;
+}
+
+.start-list {
+    display: grid;
+    gap: 12px;
+    margin: 8px 0 24px;
+    padding: 0;
+    list-style: none;
+}
+
+.start-list li {
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    box-shadow: var(--shadow-card);
+    padding: 16px 20px;
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.35;
+    transition: transform 260ms ease, box-shadow 260ms ease;
+}
+
+/* The answer reads like a personal promise, so it uses the script font. */
+.start-answer {
+    margin-bottom: 26px;
+    color: var(--color-teal);
+    font-family: var(--font-script);
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    line-height: 1.2;
+}
+
+/* Everyday life: centred heading, three advantages as cards side by side
+   (icon on top), then the note, Tatsiana's personal note and the button.
+   No photo (Tatsiana's choice; the handstand photo moved to #start). */
+.everyday-copy {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+}
+
+.everyday-copy h2 {
+    max-width: 20ch;
+    margin: 0 auto 36px;
+    text-wrap: balance;
+}
+
+.everyday-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.everyday-item {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 16px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+    padding: 32px 26px;
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.everyday-item h3 {
+    margin-bottom: 6px;
+}
+
+.everyday-item p {
+    margin: 0;
+}
+
+.everyday-icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--color-teal);
+    color: var(--color-white);
+}
+
+.everyday-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.everyday-note {
+    max-width: 680px;
+    margin-bottom: 20px;
+    color: var(--color-text);
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-wrap: balance;
+}
+
+/* Tatsiana's own experience, as a soft aqua quote card. */
+.everyday-personal {
+    margin-bottom: 30px;
+    border: 1px solid rgba(29, 105, 100, 0.15);
+    border-radius: var(--radius-lg);
+    background: rgba(188, 247, 243, 0.22);
+    padding: 22px 30px;
+    color: var(--color-teal);
+    font-size: 1.08rem;
+    font-style: italic;
+}
+
+/* The whole concept: a round graphic with "you" in the middle and the five
+   building blocks around it, next to a short list (heading + one sentence). */
+.concept-section {
+    border: 1px solid var(--color-line);
+    background: var(--color-neutral);
+    padding: clamp(28px, 5vw, 64px);
+}
+
+.concept-section .section-heading p {
+    margin-bottom: 0;
+    font-size: 1.1rem;
+}
+
+.concept-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: center;
+}
+
+.concept-wheel {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 440px);
+    aspect-ratio: 1;
+}
+
+/* The dashed circle that connects the five blocks. */
+.concept-wheel::before {
+    content: "";
+    position: absolute;
+    inset: 12%;
+    border: 2px dashed rgba(29, 105, 100, 0.35);
+    border-radius: 50%;
+}
+
+.concept-hub {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-content: center;
+    width: 36%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-teal);
+    box-shadow: 0 0 0 10px rgba(188, 247, 243, 0.6);
+    color: var(--color-white);
+    text-align: center;
+    transform: translate(-50%, -50%);
+}
+
+.concept-hub strong {
+    font-family: var(--font-script);
+    font-size: clamp(2.2rem, 6vw, 3.2rem);
+    line-height: 1;
+}
+
+.concept-hub span {
+    font-size: clamp(0.72rem, 1.8vw, 0.95rem);
+    font-weight: 700;
+}
+
+/* Each block sits on the dashed circle (radius 38% of the graphic). */
+.concept-node {
+    position: absolute;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 4px;
+    width: 27%;
+    aspect-ratio: 1;
+    border: 2px solid var(--color-teal);
+    border-radius: 50%;
+    background: var(--color-white);
+    box-shadow: var(--shadow-card);
+    color: var(--color-teal);
+    text-align: center;
+    transform: translate(-50%, -50%);
+    transition: transform 260ms ease, background-color 260ms ease, color 260ms ease;
+}
+
+.concept-node svg {
+    width: clamp(20px, 4.5vw, 28px);
+    height: clamp(20px, 4.5vw, 28px);
+}
+
+.concept-node span {
+    padding: 0 4px;
+    color: var(--color-text);
+    font-size: clamp(0.66rem, 1.6vw, 0.86rem);
+    font-weight: 800;
+    line-height: 1.1;
+    transition: color 260ms ease;
+}
+
+.concept-node-1 { top: 12%; left: 50%; }
+.concept-node-2 { top: 38.3%; left: 86.1%; }
+.concept-node-3 { top: 80.7%; left: 72.3%; }
+.concept-node-4 { top: 80.7%; left: 27.7%; }
+.concept-node-5 { top: 38.3%; left: 13.9%; }
+
+.concept-list {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.concept-list li {
+    border-left: 4px solid var(--color-teal);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    box-shadow: var(--shadow-card);
+    padding: 18px 22px;
+}
+
+.concept-list h3 {
+    margin-bottom: 4px;
+}
+
+.concept-list p {
+    margin: 0;
+}
+
+/* About: the short story ends with one bold sentence and a booking button. */
+.about-closing {
+    color: var(--color-text);
+    font-weight: 700;
+}
+
+.about-copy > .button {
+    margin-top: 26px;
+}
+
+/* Hover effects for the new sections (only with a mouse). */
+@media (hover: hover) {
+    .start-media:hover img {
+        transform: scale(1.05);
+    }
+
+    .start-list li:hover {
+        transform: translateX(6px);
+        box-shadow: 0 14px 28px rgba(29, 105, 100, 0.12);
+    }
+
+    .everyday-item:hover {
+        transform: translateY(-4px);
+        border-color: rgba(29, 105, 100, 0.25);
+        box-shadow: 0 14px 28px rgba(29, 105, 100, 0.12);
+    }
+
+    /* A circle and its block turn teal together (script.js sets .is-active
+       on both when the mouse points at either of them). */
+    .concept-node.is-active {
+        transform: translate(-50%, -50%) scale(1.08);
+        background: var(--color-teal);
+        color: var(--color-white);
+    }
+
+    .concept-node.is-active span,
+    .concept-list li.is-active h3,
+    .concept-list li.is-active p {
+        color: var(--color-white);
+    }
+
+    .concept-list li.is-active {
+        border-left-color: var(--color-aqua);
+        background: var(--color-teal);
+        transform: translateX(6px);
+        box-shadow: 0 14px 28px rgba(29, 105, 100, 0.2);
+    }
+
+    /* "Sound familiar?": a situation slides right and turns teal; a benefit
+       box turns teal with white text, like the concept list. */
+    .pain-list li:hover {
+        color: var(--color-teal);
+        transform: translateX(6px);
+    }
+
+    .vision-list li:hover {
+        background: var(--color-teal);
+        color: var(--color-white);
+        transform: translateX(6px);
+        box-shadow: 0 14px 28px rgba(29, 105, 100, 0.2);
+    }
+}
+
+.pain-list li {
+    transition: color 260ms ease, transform 260ms ease;
+}
+
+.vision-list li {
+    transition: transform 260ms ease, background-color 260ms ease, color 260ms ease, box-shadow 260ms ease;
+}
+
+.concept-list li {
+    transition: transform 260ms ease, background-color 260ms ease, box-shadow 260ms ease;
+}
+
+.concept-list h3,
+.concept-list p {
+    transition: color 260ms ease;
+}
+
+/* Tablets: one column; the concept graphic goes above the list. */
+@media (max-width: 980px) {
+    .concept-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 48px;
+    }
+
+    .concept-wheel {
+        width: min(100%, 380px);
+    }
+}
+
+@media (max-width: 860px) {
+    .everyday-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* One below another: icon on the left again, to keep the cards short. */
+    .everyday-item {
+        grid-template-columns: 52px minmax(0, 1fr);
+        justify-items: stretch;
+        text-align: left;
+        padding: 22px;
+    }
+
+    .pain-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pain-arrow {
+        margin: 14px 0;
+        transform: rotate(90deg);
+    }
+}
+
+@media (max-width: 760px) {
+    .start-section {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 36px;
+        padding: 24px;
+    }
+
+    .start-media {
+        width: min(calc(100% - 24px), 240px);
+        border-radius: 14px 100px 14px 100px;
+    }
+}
+
+@media (max-width: 640px) {
+    .pain-section {
+        padding-top: 48px;
+    }
+
+    .section-cta {
+        margin-top: 32px;
+    }
+
+    .concept-section {
+        padding: 24px;
+    }
+
+    .everyday-item {
+        grid-template-columns: 42px minmax(0, 1fr);
+        gap: 14px;
+        padding: 18px;
+    }
+
+    .everyday-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .everyday-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+}
+
+/* A look inside the app: three real screenshots in simple phone frames
+   (dark bezel, rounded corners, small speaker notch). The middle phone is a
+   little larger. Phones: the three sit in a row you can swipe sideways. */
+.app-preview {
+    margin-top: clamp(48px, 7vw, 80px);
+    text-align: center;
+}
+
+.app-preview-title {
+    margin-bottom: 32px;
+    font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+}
+
+.app-phones {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(20px, 4vw, 48px);
+}
+
+.app-phone {
+    --phone-w: 168px;
+    flex: 0 0 auto;
+    width: var(--phone-w);
+    margin: 0;
+}
+
+.app-phone-main {
+    --phone-w: 192px;
+}
+
+/* Phone body: black bezel, thin metal rim and a soft drop shadow. */
+.phone-frame {
+    position: relative;
+    padding: 7px;
+    border-radius: 30px;
+    background: #0E1112;
+    box-shadow:
+        0 0 0 2px #4A5356,
+        0 0 0 3px #1C2224,
+        0 22px 40px rgba(20, 41, 42, 0.22);
+    transition: transform 320ms ease, box-shadow 320ms ease;
+}
+
+/* Camera island at the top of the screen. */
+.phone-frame::before {
+    content: "";
+    position: absolute;
+    top: 13px;
+    left: 50%;
+    z-index: 1;
+    width: 30%;
+    height: 11px;
+    border-radius: 999px;
+    background: #0E1112;
+    transform: translateX(-50%);
+}
+
+/* Side buttons: two volume keys on the left, power key on the right. */
+.phone-frame::after {
+    content: "";
+    position: absolute;
+    top: 24%;
+    left: -5px;
+    width: 3px;
+    height: 26px;
+    border-radius: 2px 0 0 2px;
+    background: #4A5356;
+    box-shadow:
+        0 36px 0 #4A5356,
+        calc(var(--phone-w) + 7px) 14px 0 #4A5356;
+}
+
+.phone-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 923 / 2000;
+    object-fit: cover;
+    border-radius: 23px;
+}
+
+.app-phone figcaption {
+    margin-top: 16px;
+    color: var(--color-text);
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+@media (hover: hover) {
+    .app-phone:hover .phone-frame {
+        transform: translateY(-6px);
+        box-shadow:
+            0 0 0 2px #4A5356,
+            0 0 0 3px #1C2224,
+            0 30px 50px rgba(20, 41, 42, 0.28);
+    }
+}
+
+@media (max-width: 760px) {
+    .app-phones {
+        justify-content: flex-start;
+        align-items: flex-start;
+        overflow-x: auto;
+        margin: 0 -24px;
+        padding: 12px 32px 24px;
+        scroll-snap-type: x mandatory;
+        scroll-padding: 0 24px;
+    }
+
+    .app-phone,
+    .app-phone-main {
+        --phone-w: 170px;
+        scroll-snap-align: center;
     }
 }
