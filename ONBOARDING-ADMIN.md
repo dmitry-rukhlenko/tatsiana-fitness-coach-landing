@@ -58,9 +58,9 @@ PDF пересобирается из `ONBOARDING.md` через Playwright, к�
 
 ## 3. Защитить `main`
 
-GitHub Pages публикует сайт из ветки `main`, папка `/`. Без защиты любой
-соавтор может запушить в неё напрямую, и правка через минуту окажется на
-живом сайте. Инструкция велит Тане работать через ветки и pull request, но
+Живой сайт <https://tatsi-in-motion.com/> собирается из ветки `main`
+(пункт 8). Без защиты любой соавтор может запушить в неё напрямую, и правка
+через минуту окажется на живом сайте. Инструкция велит Тане работать через ветки и pull request, но
 надёжнее, чтобы это обеспечивал GitHub.
 
 **Сделано 20 ноября 2026:** ruleset `protect-main` создан через API и активен
@@ -161,7 +161,49 @@ gh pr list --repo dmitry-rukhlenko/tatsiana-fitness-coach-landing
 gh pr merge НОМЕР --repo dmitry-rukhlenko/tatsiana-fitness-coach-landing --squash --delete-branch
 ```
 
-После merge GitHub Pages пересоберёт сайт за минуту-две.
+После merge Cloudflare Pages пересоберёт сайт за минуту-две (пункт 8).
 
 Исходные фото в `original images/` в `.gitignore`; если они ей нужны,
 передай отдельно, не через Git.
+
+## 8. Хостинг и домен
+
+Состояние на 6 декабря 2026, проверено снаружи (DNS, HTTPS, GitHub API);
+в панель Cloudflare из этой проверки не заглядывали.
+
+| Что | Где |
+| --- | --- |
+| Домен `tatsi-in-motion.com` | Регистратор IONOS SE, зарегистрирован 1 ноября 2026, продление до 1 ноября 2027 |
+| DNS | Cloudflare, nameservers `jasper.ns.cloudflare.com` и `nelci.ns.cloudflare.com`; записи A/AAAA проксируются через Cloudflare |
+| Хостинг | Cloudflare Pages, проект `tatsiana-fitness-coach-landing` (<https://tatsiana-fitness-coach-landing.pages.dev/>) |
+| Сертификат | Выдан Cloudflare 6 декабря 2026 (Google Trust Services, обновляется сам) |
+| `www` | Отвечает 301 на `https://tatsi-in-motion.com/` |
+| Почта | Осталась на IONOS: MX `mx00.ionos.de`, `mx01.ionos.de`, SPF `include:_spf-eu.ionos.com` |
+
+Содержимое `pages.dev` совпадает с `index.html` на `origin/main`, то есть
+продакшен отражает последний merge. Старая публикация GitHub Pages
+по-прежнему включена и отдаёт ту же страницу:
+<https://dmitry-rukhlenko.github.io/tatsiana-fitness-coach-landing/>. Это
+вторая копия сайта с другим адресом; её стоит либо выключить в Settings →
+Pages, либо оставить как превью и не давать Тане как адрес живого сайта.
+
+Открытые пункты после переезда:
+
+- [ ] Убедиться в панели Cloudflare (Workers & Pages → проект → Settings →
+  Builds & deployments), что проект подключён к репозиторию GitHub и
+  собирает `main` при каждом push. Снаружи этого не видно: Cloudflare не
+  оставляет check-runs или deployments на коммитах GitHub. Если деплой был
+  загрузкой вручную, следующий merge Тани на домен не попадёт.
+- [ ] Решить судьбу копии на GitHub Pages (см. выше).
+- [ ] Поменять адрес живого сайта в `ONBOARDING.md`, `CLAUDE-SETUP.md` и в
+  копии `CLAUDE-SETUP.md` внутри `handoff-tanya/`, затем пересобрать PDF и
+  архив (пункт 1). Там пока указан адрес GitHub Pages.
+
+Если сразу после смены DNS сайт не открывается на одном устройстве, а на
+другом открывается, это кеш старых записей IONOS: на старом адресе нет TLS
+для домена, и браузер показывает ошибку защищённого соединения. Старые
+записи жили с TTL около часа; на Mac кеш сбрасывается так:
+
+```bash
+sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
+```
