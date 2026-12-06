@@ -1023,6 +1023,34 @@ p {
     }
 }
 
+/* Hover: the box lifts gently like the other cards. Each qualification
+   under the mouse slides a little to the right, turns teal, and its dot
+   grows. */
+.qualifications,
+.qualification-list li,
+.qualification-list li::before {
+    transition: transform 260ms ease, background-color 260ms ease,
+        border-color 260ms ease, box-shadow 260ms ease, color 260ms ease;
+}
+
+@media (hover: hover) {
+    .qualifications:hover {
+        transform: translateY(-6px);
+        border-color: rgba(29, 105, 100, 0.25);
+        background: var(--color-white);
+        box-shadow: 0 18px 38px rgba(29, 105, 100, 0.14);
+    }
+
+    .qualification-list li:hover {
+        transform: translateX(4px);
+        color: var(--color-teal);
+    }
+
+    .qualification-list li:hover::before {
+        transform: scale(1.5);
+    }
+}
+
 /* FAQ --------------------------------------------------------------------- */
 
 .faq-section {
