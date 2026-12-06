@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
             navHome: 'Startseite',
             navCta: 'Kostenlose Beratung',
             heroEyebrow: 'Tatsiana Rukhlenko Fitness Coaching',
-            heroTitle: 'Bau dir einen Körper auf, der mit dem Leben mithält, das du dir wünschst.',
+            heroTitle: 'Ein starker und beweglicher Körper für ein Leben voller Möglichkeiten.',
             heroLead: 'Ich helfe vielbeschäftigten Frauen, sich frei zu bewegen und sich in ihrem Körper stark und selbstbewusst zu fühlen.',
             heroPrimary: 'Kostenlose Beratung',
             heroFact1: 'Online oder vor Ort',
