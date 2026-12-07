@@ -71,6 +71,10 @@ the near-black of the logo letter, without a purple tint.
   (`#start`), everyday life (`#everyday`), the whole concept / My approach
   (`#services`), process (with the stone-wall photo), about, FAQ, booking calendar,
   footer with contact.
+- While scrolling, the menu marks the part the visitor is reading
+  (`initializeActiveNav` in `script.js`, class `.is-current`, `aria-current`):
+  aqua text with a full aqua line under it; the booking button turns aqua.
+  Nothing is marked on the hero.
 - The menu is always visible, with no menu button. It has five items: My
   approach / Mein Ansatz (`#for-you`, so it starts at "Sound familiar?" and covers the first three sections and the concept), The process / Der Ablauf (`#process`),
   About me / Ãber mich (`#about`), FAQ (`#faq`), and the Free consultation /

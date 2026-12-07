@@ -498,6 +498,66 @@ document.addEventListener('DOMContentLoaded', () => {
     initializeRevealAnimation();
     initializeMobileConversionBar();
     initializeConceptLinks();
+    initializeActiveNav();
+
+    /*
+        The menu shows where the visitor is: the link of the part they are
+        reading gets the "is-current" class. A part starts at its link target
+        and runs until the next link target, so "My approach" stays marked
+        through all sections up to "The process". Above the first target
+        (the hero) no link is marked.
+    */
+    function initializeActiveNav() {
+        const links = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'));
+        const parts = links
+            .map((link) => ({ link, target: document.querySelector(link.getAttribute('href')) }))
+            .filter((part) => part.target);
+
+        if (!parts.length) {
+            return;
+        }
+
+        let scheduled = false;
+
+        function update() {
+            scheduled = false;
+            const header = document.querySelector('.site-header');
+            const line = (header ? header.offsetHeight : 0) + window.innerHeight * 0.3;
+            const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+            let current = null;
+
+            parts.forEach((part) => {
+                if (part.target.getBoundingClientRect().top <= line) {
+                    current = part;
+                }
+            });
+
+            if (atBottom) {
+                current = parts[parts.length - 1];
+            }
+
+            parts.forEach((part) => {
+                const isCurrent = part === current;
+                part.link.classList.toggle('is-current', isCurrent);
+                if (isCurrent) {
+                    part.link.setAttribute('aria-current', 'location');
+                } else {
+                    part.link.removeAttribute('aria-current');
+                }
+            });
+        }
+
+        function schedule() {
+            if (!scheduled) {
+                scheduled = true;
+                window.requestAnimationFrame(update);
+            }
+        }
+
+        window.addEventListener('scroll', schedule, { passive: true });
+        window.addEventListener('resize', schedule);
+        update();
+    }
 
     /*
         "My approach": a circle in the graphic and its block in the list belong
