@@ -2445,3 +2445,20 @@ p {
         scroll-snap-align: center;
     }
 }
+/* The menu link of the part the visitor is reading: aqua text with a full
+   aqua line underneath (the hover line, but fixed). The booking button turns
+   aqua. Set by initializeActiveNav() in script.js. */
+.site-nav a:not(.nav-cta) {
+    padding-bottom: 3px;
+}
+
+.site-nav a.is-current:not(.nav-cta) {
+    color: var(--color-aqua);
+    background: linear-gradient(var(--color-aqua), var(--color-aqua)) left bottom / 100% 2px no-repeat;
+}
+
+.site-nav .nav-cta.is-current {
+    border-color: var(--color-aqua);
+    background: var(--color-aqua);
+    color: var(--color-teal);
+}
