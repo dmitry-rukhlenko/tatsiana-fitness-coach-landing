@@ -29,13 +29,13 @@
 
     <header class="site-header" id="top">
         <div class="header-inner">
-            <a class="brand" href="#top" aria-label="Tatsi in motion – Tatsiana Rukhlenko home">
+            <a class="brand" href="#top" aria-label="Tatsi in motion – Tatsiana Rukhlenko, zur Startseite" data-i18n-aria-label="brandHomeLabel">
                 <img class="brand-mark" src="images/logo.png" alt="" width="46" height="46">
                 <span class="brand-name" lang="en">Tatsi in motion</span>
             </a>
 
             <!-- The menu is always visible: no menu button, on every screen size. -->
-            <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+            <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation" data-i18n-aria-label="mainNavLabel">
                 <a href="#for-you" data-i18n="navServices">Mein Ansatz</a>
                 <a href="#process" data-i18n="navProcess">Der Ablauf</a>
                 <a href="#about" data-i18n="navAbout">Über mich</a>
@@ -47,7 +47,7 @@
                 The language buttons do not reload the page.
                 JavaScript swaps copy using data-i18n attributes and stores the choice locally.
             -->
-            <div class="language-switcher" aria-label="Language selector">
+            <div class="language-switcher" aria-label="Sprachauswahl" data-i18n-aria-label="languageLabel">
                 <button class="language-button is-active" type="button" data-lang-switch="en" aria-pressed="true">EN</button>
                 <button class="language-button" type="button" data-lang-switch="de" aria-pressed="false">DE</button>
             </div>
@@ -71,8 +71,8 @@
                     <a class="button button-primary" href="#booking" data-i18n="ctaBook">Kostenloses Kennenlerngespräch buchen</a>
                 </div>
             </div>
-            <div class="hero-media reveal" aria-label="Tatsiana Rukhlenko portrait">
-                <img src="images/tatsiana-mobility.jpg" width="933" height="1400" fetchpriority="high" alt="Tatsiana Rukhlenko steht in Sportkleidung vor grünen Büschen und lächelt über die Schulter.">
+            <div class="hero-media reveal" aria-label="Porträt von Tatsiana Rukhlenko" data-i18n-aria-label="heroPortraitLabel">
+                <img src="images/tatsiana-mobility.jpg" width="933" height="1400" fetchpriority="high" alt="Tatsiana Rukhlenko steht in Sportkleidung vor grünen Büschen und lächelt über die Schulter." data-i18n-alt="heroImageAlt">
             </div>
         </section>
 
@@ -86,8 +86,8 @@
             </div>
 
             <div class="pain-layout">
-                <div class="pain-card reveal">
-                    <h3 class="pain-label" data-i18n="painToday">Heute</h3>
+                <div class="pain-card pain-card-today reveal">
+                    <h3 class="pain-label" data-i18n="painToday">Kennst du das?</h3>
                     <ul class="pain-list">
                         <li data-i18n="pain3">Dein Körper fühlt sich älter an, als du wirklich bist.</li>
                         <li data-i18n="pain5">Du hast schon fünfmal angefangen, dann aber die Motivation verloren.</li>
@@ -95,8 +95,7 @@
                         <li data-i18n="pain1">Du sitzt stundenlang am Schreibtisch, und langsam sieht man es an deiner Haltung.</li>
                         <li data-i18n="pain2">Deine Freund:innen gehen bouldern, und du sagst ab, weil dein Körper nicht mithält.</li>
                         <li data-i18n="pain4">Du zahlst für eine Fitnessstudio-Mitgliedschaft, hast aber keine Zeit hinzugehen.</li>
-                    </ul>
-                </div>
+                    </ul>                </div>
 
                 <div class="pain-arrow" aria-hidden="true"></div>
 
@@ -122,7 +121,7 @@
         <!-- Every starting point is welcome (coach feedback, point 3), with the handstand photo. -->
         <section class="content-section start-section section-panel" id="start">
             <div class="start-media reveal">
-                <img src="images/tatsiana-about-handstand.jpg" width="933" height="1400" loading="lazy" alt="Tatsiana Rukhlenko macht draußen einen Handstand auf einer Steinmauer, ganz ohne Equipment.">
+                <img src="images/tatsiana-about-handstand.jpg" width="933" height="1400" loading="lazy" alt="Tatsiana Rukhlenko macht draußen einen Handstand auf einer Steinmauer, ganz ohne Equipment." data-i18n-alt="handstandImageAlt">
             </div>
             <div class="start-copy reveal">
                 <h2 data-i18n="startTitle">Egal, wo du gerade stehst.</h2>
@@ -167,9 +166,13 @@
                     </article>
                 </div>
 
-                <p class="everyday-note reveal" data-i18n="everydayNote">Genau das ist der Unterschied zu all den Anläufen, die vorher nicht geklappt haben.</p>
-                <p class="everyday-note everyday-personal reveal" data-i18n="everydayPersonal">Ich weiß, wie sich das anfühlt: Ich arbeite selbst im Büro und habe mir trotzdem einen starken, beweglichen Körper aufgebaut. Das schaffst du auch.</p>
-                <a class="button button-primary reveal" href="#booking" data-i18n="ctaBook">Kostenloses Kennenlerngespräch buchen</a>
+                <div class="everyday-close reveal">
+                    <h3 class="everyday-note"><span data-i18n="everydayNoteStart">Genau </span><mark data-i18n="everydayNoteMark">das ist der Unterschied</mark><span data-i18n="everydayNoteEnd"> zu all den Anläufen, die vorher nicht geklappt haben.</span></h3>
+                    <div class="everyday-personal">
+                        <p data-i18n="everydayPersonal">Ich weiß, wie sich das anfühlt: Ich arbeite selbst im Büro und habe mir trotzdem einen starken, beweglichen Körper aufgebaut. Das schaffst du auch.</p>
+                        <a class="button button-primary" href="#booking" data-i18n="ctaBook">Kostenloses Kennenlerngespräch buchen</a>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -293,7 +296,7 @@
                 </div>
 
                 <div class="split-media process-media reveal">
-                    <img src="images/tatsiana-offer.jpg" width="2000" height="3000" loading="lazy" alt="Tatsiana Rukhlenko sitzt draußen auf einer Steinmauer und macht eine Mobility-Übung.">
+                    <img src="images/tatsiana-offer.jpg" width="2000" height="3000" loading="lazy" alt="Tatsiana Rukhlenko sitzt draußen auf einer Steinmauer und macht eine Mobility-Übung." data-i18n-alt="offerImageAlt">
                 </div>
             </div>
 
@@ -322,7 +325,7 @@
             </div>
             <div class="about-media reveal">
                 <div class="about-portrait">
-                    <img src="images/tatsiana-hero.jpg" width="1200" height="1800" loading="lazy" alt="Porträt von Tatsiana Rukhlenko, die im Park lächelt.">
+                    <img src="images/tatsiana-hero.jpg" width="1200" height="1800" loading="lazy" alt="Porträt von Tatsiana Rukhlenko, die im Park lächelt." data-i18n-alt="aboutImageAlt">
                 </div>
             </div>
         </section>
@@ -367,8 +370,8 @@
         -->
         <section class="booking-section section-panel reveal" id="booking" aria-labelledby="booking-title">
             <div class="booking-copy">
-                <h2 id="booking-title" data-i18n="bookingTitle">Buche dein kostenloses Kennenlerngespräch</h2>
-                <p data-i18n="bookingLead">Wähle in meinem Kalender einen Termin, der dir passt.</p>
+                <h2 id="booking-title" data-i18n="bookingTitle">Bereit für deine Veränderung?</h2>
+                <p data-i18n="bookingLead">Buche dein kostenloses Kennenlerngespräch.</p>
             </div>
 
             <div class="booking-embed" id="booking-embed" data-calendly-url="https://calendly.com/coaching-tatsi-in-motion/30min">
@@ -388,9 +391,9 @@
         Mobile visitors often decide while scrolling, not only inside the hero.
         This compact bottom bar keeps the main conversion action reachable on touch screens.
     -->
-    <aside class="mobile-conversion-bar" aria-label="Mobile consultation actions">
+    <aside class="mobile-conversion-bar" aria-label="Schnellkontakt" data-i18n-aria-label="mobileBarLabel">
         <a class="mobile-conversion-primary" href="#booking" data-i18n="mobileCtaPrimary">Termin buchen</a>
-        <a class="mobile-conversion-secondary" href="mailto:coaching@tatsi-in-motion.com" aria-label="Email Tatsiana Rukhlenko">
+        <a class="mobile-conversion-secondary" href="mailto:coaching@tatsi-in-motion.com" aria-label="E-Mail an Tatsiana Rukhlenko" data-i18n-aria-label="emailLabel">
             <svg class="mobile-email-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg>
             <span data-i18n="mobileCtaEmail">E-Mail</span>
         </a>
@@ -433,7 +436,7 @@
                 </a>
             </div>
         </div>
-        <nav aria-label="Footer navigation">
+        <nav aria-label="Navigation in der Fußzeile" data-i18n-aria-label="footerNavLabel">
             <a href="impressum.html" data-i18n="footerImpressum">Impressum</a>
             <a href="datenschutz.html" data-i18n="footerPrivacy">Datenschutz</a>
         </nav>

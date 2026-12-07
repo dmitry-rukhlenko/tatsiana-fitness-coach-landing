@@ -164,9 +164,10 @@ the near-black of the logo letter, without a purple tint.
   come directly after the hero.
 - "Sound familiar?" (`#for-you`, no small label): heading "Hast du es satt,
   dich von deinem Körper ausgebremst zu fühlen?". Below, a before-and-after
-  layout (Tatsiana chose it in December 2026): on the left a white card with
-  the sand pill label "Heute" and six situations in her words (dark text,
-  dashed lines between them; a grey-on-sand version looked dull), a teal circle with a white arrow in the middle,
+  layout (Tatsiana chose it in December 2026): on the left a warm sand card
+  (her choice "option D"; a dark card with crosses looked too negative) with
+  the white pill label "Kennst du das?", six situations in her words as soft
+  white boxes without symbols (no closing line); a teal circle with a white arrow in the middle,
   and on the right a light aqua card with a teal border, the teal pill label
   "Mit mir an deiner Seite" and the five benefits as single white boxes with
   teal check marks in aqua circles. Up to 860px the cards stack and the
@@ -181,8 +182,15 @@ the near-black of the logo letter, without a purple tint.
 - Everyday life (`#everyday`, no photo): centred heading, three advantages
   as white cards side by side with the teal icon circle on top (at home
   without gym or equipment; fits into a busy day; small steps week by week),
-  then a centred bold note, Tatsiana's personal note as a soft aqua quote
-  card and the button. Up to 860px the cards stack, with the icon on the left.
+  then a closing block without a box: on the left the note as a big Lora
+  heading with an aqua marker on "das ist der Unterschied", on the right
+  Tatsiana's personal note in the script font (no signature) and the button,
+  next to an aqua line. Up to 860px the cards stack, with the icon on the
+  left, and the closing block stacks and is centred.
+- About me (`#about`): the closing line "Und genau dabei möchte ich dir
+  helfen." is set in the script font (Dancing Script, teal).
+- Image descriptions (alt) and screen-reader labels are translated too
+  (`data-i18n-alt`, `data-i18n-aria-label`).
 - Do not state session lengths in minutes until Tatsiana confirms them.
 
 ### Process
@@ -228,8 +236,9 @@ the near-black of the logo letter, without a purple tint.
 
 - Only the small "FAQ" label, no heading (removed at Tatsiana's request).
 - All questions sit in one white panel, separated by thin lines. Each
-  question has a round aqua "+" button on the right; an open question turns
-  teal and its button becomes a dark green "−".
+  question has a round aqua "+" button directly on its left (Tatsiana's
+  choice); the answer is indented to line up with the question text. An open
+  question turns teal and its button becomes a dark green "−".
 - Questions: fitness level, gym membership, equipment (not needed to start),
   costs, language. The question about deciding after the first call was
   removed on the coach's advice (the page addresses women ready to decide).
