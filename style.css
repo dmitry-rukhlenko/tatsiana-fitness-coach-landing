@@ -2338,113 +2338,200 @@ p {
 }
 
 .app-preview-title {
+    max-width: 30ch;
+    margin-right: auto;
+    margin-left: auto;
+    text-wrap: balance;
     margin-bottom: 32px;
     font-size: clamp(1.35rem, 2.4vw, 1.7rem);
 }
 
-.app-phones {
-    display: flex;
-    justify-content: center;
+/* One phone lying tilted on the page (3D), next to the list of features.
+   The phone body gets its thickness from stacked shadows below it and casts
+   a soft shadow "on the table". */
+.app-showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     align-items: center;
-    gap: clamp(20px, 4vw, 48px);
+    gap: clamp(24px, 5vw, 64px);
+    max-width: 940px;
+    margin: 0 auto;
+    text-align: left;
 }
 
-.app-phone {
-    --phone-w: 168px;
-    flex: 0 0 auto;
-    width: var(--phone-w);
-    margin: 0;
+.phone-stage {
+    display: grid;
+    place-items: center;
+    padding: 24px 0 56px;
+    background: radial-gradient(closest-side, rgba(188, 247, 243, 0.55), rgba(188, 247, 243, 0));
+    perspective: 1700px;
 }
 
-.app-phone-main {
-    --phone-w: 192px;
-}
-
-/* Phone body: black bezel, thin metal rim and a soft drop shadow. */
-.phone-frame {
+.phone-3d {
     position: relative;
-    padding: 7px;
-    border-radius: 30px;
-    background: #0E1112;
+    width: clamp(220px, 24vw, 260px);
+    padding: 8px;
+    border-radius: 36px;
+    background: linear-gradient(145deg, #3A4245 0%, #0E1112 38%, #0E1112 70%, #2A3134 100%);
     box-shadow:
-        0 0 0 2px #4A5356,
-        0 0 0 3px #1C2224,
-        0 22px 40px rgba(20, 41, 42, 0.22);
-    transition: transform 320ms ease, box-shadow 320ms ease;
+        0 1px 0 #2E3639,
+        0 3px 0 #252C2F,
+        0 5px 0 #1E2427,
+        0 7px 0 #181D1F,
+        0 9px 0 #131718,
+        0 30px 40px rgba(20, 41, 42, 0.28),
+        0 60px 80px rgba(20, 41, 42, 0.18);
+    transform: rotateX(34deg) rotateZ(26deg);
+    transform-style: preserve-3d;
+    transition: transform 700ms ease;
 }
 
-/* Camera island at the top of the screen. */
-.phone-frame::before {
+/* Camera island. */
+.phone-3d::before {
     content: "";
     position: absolute;
-    top: 13px;
+    top: 15px;
     left: 50%;
-    z-index: 1;
+    z-index: 2;
     width: 30%;
-    height: 11px;
+    height: 12px;
     border-radius: 999px;
     background: #0E1112;
     transform: translateX(-50%);
 }
 
-/* Side buttons: two volume keys on the left, power key on the right. */
-.phone-frame::after {
+/* Power key on the right edge. */
+.phone-3d::after {
     content: "";
     position: absolute;
-    top: 24%;
-    left: -5px;
+    top: 26%;
+    right: -3px;
     width: 3px;
-    height: 26px;
-    border-radius: 2px 0 0 2px;
-    background: #4A5356;
-    box-shadow:
-        0 36px 0 #4A5356,
-        calc(var(--phone-w) + 7px) 14px 0 #4A5356;
+    height: 44px;
+    border-radius: 0 2px 2px 0;
+    background: #3A4245;
 }
 
-.phone-frame img {
-    display: block;
-    width: 100%;
-    height: auto;
+.phone-3d-screen {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    background: #0E1112;
     aspect-ratio: 923 / 2000;
-    object-fit: cover;
-    border-radius: 23px;
 }
 
-.app-phone figcaption {
-    margin-top: 16px;
+.phone-3d-screen img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 600ms ease;
+}
+
+.phone-3d-screen img.is-active {
+    opacity: 1;
+}
+
+/* A soft light reflection on the glass. */
+.phone-3d-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 38%);
+    pointer-events: none;
+}
+
+.app-features {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.app-feature {
+    position: relative;
+    width: 100%;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    padding: 18px 20px 18px 54px;
+    background: var(--color-white);
+    box-shadow: var(--shadow-card);
     color: var(--color-text);
+    font: inherit;
+    font-size: 1.05rem;
     font-weight: 700;
     line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 260ms ease, color 260ms ease, transform 260ms ease;
+}
+
+.app-feature::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 20px;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--color-teal);
+    border-radius: 50%;
+    transform: translateY(-50%);
+    transition: background-color 260ms ease, border-color 260ms ease;
+}
+
+.app-feature.is-active {
+    border-color: var(--color-teal);
+    background: var(--color-teal);
+    color: var(--color-white);
+}
+
+.app-feature.is-active::before {
+    border-color: var(--color-aqua);
+    background: var(--color-aqua);
+}
+
+.app-feature:focus-visible {
+    outline: 3px solid var(--color-aqua);
+    outline-offset: 3px;
 }
 
 @media (hover: hover) {
-    .app-phone:hover .phone-frame {
-        transform: translateY(-6px);
-        box-shadow:
-            0 0 0 2px #4A5356,
-            0 0 0 3px #1C2224,
-            0 30px 50px rgba(20, 41, 42, 0.28);
+    .app-showcase:hover .phone-3d {
+        transform: rotateX(22deg) rotateZ(16deg);
+    }
+
+    .app-feature:not(.is-active):hover {
+        color: var(--color-teal);
+        transform: translateX(6px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .phone-3d,
+    .phone-3d-screen img,
+    .app-feature {
+        transition: none;
     }
 }
 
 @media (max-width: 760px) {
-    .app-phones {
-        justify-content: flex-start;
-        align-items: flex-start;
-        overflow-x: auto;
-        margin: 0 -24px;
-        padding: 12px 32px 24px;
-        scroll-snap-type: x mandatory;
-        scroll-padding: 0 24px;
+    .app-showcase {
+        grid-template-columns: 1fr;
+        gap: 8px;
     }
 
-    .app-phone,
-    .app-phone-main {
-        --phone-w: 170px;
-        scroll-snap-align: center;
+    .phone-stage {
+        padding: 0 0 28px;
+    }
+
+    .phone-3d {
+        width: 165px;
     }
 }
+
 /* The menu link of the part the visitor is reading: aqua text with a full
    aqua line underneath (the hover line, but fixed). The booking button turns
    aqua. Set by initializeActiveNav() in script.js. */

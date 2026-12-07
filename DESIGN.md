@@ -107,7 +107,7 @@ the near-black of the logo letter, without a purple tint.
   at full width.
 - The "My approach" section (`#services`) shows the whole concept: the small
   teal label "Mein Ansatz" / "My approach", the heading "Ein ganzheitliches
-  Konzept, alles aus einer Hand." and a round graphic (see Components).
+  Konzept." and a round graphic (see Components).
 - The About heading is the before-and-after story "Vom Training gegen meinen
   Körper zum Training mit ihm." / "From training against my body to training
   with it.", followed by the story in three sentences and one bold closing
@@ -215,13 +215,14 @@ the near-black of the logo letter, without a purple tint.
   section. The menu button stays short ("Kennenlerngespräch").
 - Do not add session lengths or frequencies for the 1:1 training until
   Tatsiana confirms them.
-- Below the concept: "Einige Funktionen aus der App" / "Some features from the app"
-  (`.app-preview`). Three real screenshots of her coaching app (nutrition,
-  training plan, exercise; `images/app-*.jpg`, 923x2000) in CSS phone
-  frames (`.phone-frame`: black bezel, metal rim, camera island, side keys),
-  kept small on purpose (her wish), the middle phone slightly larger. Each
-  has a short caption; alt texts are translated via `data-i18n-alt`. On
-  phones the three sit in a row you swipe sideways.
+- Below the concept: "Alles in einer App: Du musst dir nichts mehr selbst zusammensuchen." / "Everything in one app: no more piecing it all together yourself." (moved here from under the concept heading)
+  (`.app-preview`). One phone lying tilted in 3D (`.phone-3d`, her wish,
+  instead of three flat phones). Its screen switches every 4 seconds between
+  three real screenshots of her app (training plan, nutrition, exercise;
+  `images/app-*.jpg`, 923x2000). Beside it (below it on phones) the three
+  features as buttons (`.app-feature`); the one shown is teal, and a click
+  shows its screenshot. No automatic switching with "reduce motion".
+  Alt texts are translated via `data-i18n-alt`.
 
 ### FAQ
 

@@ -64,8 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
             everydayStepsText: 'Du musst nicht alles auf einmal umstellen. Jede Woche bekommst du kleine, machbare Schritte.',
             everydayNote: 'Genau das ist der Unterschied zu all den Anläufen, die vorher nicht geklappt haben.',
             everydayPersonal: 'Ich weiß, wie sich das anfühlt: Ich arbeite selbst im Büro und habe mir trotzdem einen starken, beweglichen Körper aufgebaut. Das schaffst du auch.',
-            conceptTitle: 'Ein ganzheitliches Konzept, alles aus einer Hand.',
-            conceptLead: 'Alles in einer App: Du musst dir nichts mehr selbst zusammensuchen.',
+            conceptTitle: 'Ein ganzheitliches Konzept.',
             conceptHub: 'Du',
             conceptHubText: 'im Mittelpunkt',
             conceptTrainingTitle: 'Training',
@@ -78,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
             conceptHabitsText: 'Schritt für Schritt wird Bewegung ein fester Teil deines Lebens, auch wenn die Woche stressig wird.',
             conceptSupportTitle: 'Begleitung',
             conceptSupportText: 'Täglicher Chat, wöchentlicher Check-in in der App und Feedback zu deiner Technik, online oder vor Ort.',
-            appTitle: 'Einige Funktionen aus der App',
+            appTitle: 'Alles in einer App: Du musst dir nichts mehr selbst zusammensuchen.',
             appNutritionCaption: 'Kalorien und Nährwerte im Blick',
             appNutritionAlt: 'Screenshot der App: Ernährungsübersicht mit Kalorien, Nährwerten und Rezept des Tages.',
             appPlanCaption: 'Dein Trainingsplan für zu Hause',
@@ -98,8 +97,9 @@ document.addEventListener('DOMContentLoaded', () => {
             processFourText: 'Ich bin für dich da: Ich motiviere dich, beantworte deine Fragen, korrigiere deine Technik und passe dein Trainingsprogramm laufend an.',
             aboutEyebrow: 'Über mich',
             aboutTitle: 'Vom Training gegen meinen Körper zum Training mit ihm.',
-            aboutTextOne: 'Ich war schon immer sportlich, aber nicht unbedingt gesund: Ich habe oft übertrainiert, und mein unterer Rücken und meine Knie haben regelmäßig wehgetan. Erst die Ausbildung zur Personal Trainerin hat mir gezeigt, wie ich mit meinem Körper trainiere statt gegen ihn. Heute bin ich dank Calisthenics und Mobility beweglicher als mit 16, als ich viermal pro Woche geturnt habe, und kann mich auf meinen Körper verlassen.',
-            aboutTextTwo: 'Genau dabei möchte ich auch dich unterstützen.',
+            aboutTextOne: 'Jahrelang habe ich meinen Körper hart gefordert, ohne wirklich zu verstehen, was er braucht und wie ich ihn durch Bewegung unterstützen kann. Ich habe gegen meinen Körper gearbeitet statt mit ihm, und mein Verhältnis zu Sport und Essen war ungesund. In dieser Zeit hatte ich Schmerzen im unteren Rücken und in den Knien, mein Gewicht schwankte ständig, und ich fühlte mich unsicher in meinem Körper.',
+            aboutTextChange: 'Alles änderte sich mit meiner Ausbildung zur Fitnesstrainerin. Sie hat meinen Blick komplett verändert: Ich habe gelernt, Kraft, Mobility und Ernährung auf gesunde Weise zu verbinden. Heute bin ich beweglicher als mit 16 und habe mir einen Körper aufgebaut, auf den ich mich verlassen kann.',
+            aboutTextTwo: 'Und genau dabei möchte ich dir helfen.',
             certTitle: 'Qualifikationen',
             certPersonal: 'Personal Trainerin',
             certGroup: 'Group-Fitness-Trainerin',
@@ -193,7 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
             heroEyebrow: 'Tatsiana Rukhlenko Fitness Coaching',
             heroTitle: 'Build a body that keeps up with the life you want.',
             heroLead: 'I help busy women move freely and feel strong and confident in their bodies, even with a desk job and a full calendar.',
-            heroFact1: 'At home, no equipment needed',
+            heroFact1: 'No gym or equipment needed',
             heroFact2: 'Holistic approach',
             heroFact4: 'Long-term results',
             mobileCtaPrimary: 'Book a time',
@@ -228,8 +228,7 @@ document.addEventListener('DOMContentLoaded', () => {
             everydayStepsText: 'You don’t have to change everything at once. Every week, you get small, doable steps.',
             everydayNote: 'This is exactly what makes the difference to all the attempts that didn’t work before.',
             everydayPersonal: 'I know how it feels: I work in an office myself and still built a strong, mobile body. You can do it too.',
-            conceptTitle: 'One holistic concept, everything from one place.',
-            conceptLead: 'Everything in one app: no more piecing it all together yourself.',
+            conceptTitle: 'One holistic concept.',
             conceptHub: 'You',
             conceptHubText: 'at the centre',
             conceptTrainingTitle: 'Training',
@@ -242,7 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
             conceptHabitsText: 'Step by step, movement becomes a lasting part of your life, even when the week gets stressful.',
             conceptSupportTitle: 'Support',
             conceptSupportText: 'Daily chat, a weekly check-in in the app, and feedback on your technique, online or in person.',
-            appTitle: 'Some features from the app',
+            appTitle: 'Everything in one app: no more piecing it all together yourself.',
             appNutritionCaption: 'Calories and nutrients at a glance',
             appNutritionAlt: 'App screenshot: nutrition overview with calories, nutrients and the recipe of the day.',
             appPlanCaption: 'Your home training plan',
@@ -262,8 +261,9 @@ document.addEventListener('DOMContentLoaded', () => {
             processFourText: 'I’m here for you: I motivate you, answer your questions, correct your technique and continuously adapt your training programme.',
             aboutEyebrow: 'About me',
             aboutTitle: 'From training against my body to training with it.',
-            aboutTextOne: 'I have always been sporty, but not necessarily healthy: I often overtrained, and my lower back and knees hurt regularly. Becoming a personal trainer showed me how to train with my body instead of against it. Today, thanks to calisthenics and mobility, I am more mobile than at 16, when I did gymnastics four times a week, and I can rely on my body.',
-            aboutTextTwo: 'This is exactly what I want to help you with, too.',
+            aboutTextOne: 'For years, I pushed my body hard without really understanding what it needed or how I could support it through movement. I was working against my body instead of with it, and I had an unhealthy relationship with exercise and food. During that time, I struggled with lower back and knee pain, my weight kept going up and down, and I felt insecure in my body.',
+            aboutTextChange: 'Everything changed when I became a fitness instructor. It completely shifted my perspective: I learned to combine strength, mobility and nutrition in a healthy way. Today, I am more mobile than I was at 16, and I have built a body I can rely on.',
+            aboutTextTwo: 'And that is exactly what I want to help you with.',
             certTitle: 'Qualifications',
             certPersonal: 'Personal trainer',
             certGroup: 'Group fitness instructor',
@@ -499,6 +499,57 @@ document.addEventListener('DOMContentLoaded', () => {
     initializeMobileConversionBar();
     initializeConceptLinks();
     initializeActiveNav();
+    initializeAppShowcase();
+
+    /*
+        App section: one phone, three screenshots. Every few seconds the
+        phone shows the next screenshot and the matching feature in the list
+        is marked. Clicking a feature shows its screenshot right away. With
+        "reduce motion" switched on, the screen only changes on click.
+    */
+    function initializeAppShowcase() {
+        const images = Array.from(document.querySelectorAll('.phone-3d-screen img'));
+        const buttons = Array.from(document.querySelectorAll('.app-feature'));
+
+        if (!images.length || images.length !== buttons.length) {
+            return;
+        }
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let current = 0;
+        let timer = null;
+
+        function show(index) {
+            current = index;
+            images.forEach((image, i) => image.classList.toggle('is-active', i === index));
+            buttons.forEach((button, i) => {
+                button.classList.toggle('is-active', i === index);
+                button.setAttribute('aria-pressed', String(i === index));
+            });
+        }
+
+        function start() {
+            if (reduceMotion) {
+                return;
+            }
+            window.clearInterval(timer);
+            timer = window.setInterval(() => show((current + 1) % images.length), 4000);
+        }
+
+        buttons.forEach((button, index) => {
+            button.addEventListener('click', () => {
+                show(index);
+                start();
+            });
+        });
+
+        images.forEach((image) => {
+            image.loading = 'eager';
+        });
+
+        show(0);
+        start();
+    }
 
     /*
         The menu shows where the visitor is: the link of the part they are
