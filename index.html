@@ -10,9 +10,11 @@
     -->
     <title>Tatsiana Rukhlenko | Mobility & Fitness Coaching</title>
     <meta name="description" content="Mobility- und Fitness-Coaching mit Tatsiana Rukhlenko: Ich helfe vielbeschäftigten Frauen, sich frei zu bewegen und sich in ihrem Körper stark und selbstbewusst zu fühlen.">
+    <link rel="canonical" href="https://tatsi-in-motion.com/">
+    <meta property="og:url" content="https://tatsi-in-motion.com/">
     <meta property="og:title" content="Tatsiana Rukhlenko | Mobility & Fitness Coaching">
     <meta property="og:description" content="Ein starker und beweglicher Körper für ein Leben voller Möglichkeiten.">
-    <meta property="og:image" content="images/tatsiana-hero.jpg">
+    <meta property="og:image" content="https://tatsi-in-motion.com/images/tatsiana-hero.jpg">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#FFFDF3">
     <link rel="icon" href="images/logo.png" type="image/png">
@@ -178,8 +180,7 @@
         <section class="content-section concept-section section-panel" id="services">
             <div class="section-heading section-heading-centered reveal">
                 <p class="eyebrow" data-i18n="servicesTitle">Mein Ansatz</p>
-                <h2 data-i18n="conceptTitle">Ein ganzheitliches Konzept, alles aus einer Hand.</h2>
-                <p data-i18n="conceptLead">Alles in einer App: Du musst dir nichts mehr selbst zusammensuchen.</p>
+                <h2 data-i18n="conceptTitle">Ein ganzheitliches Konzept.</h2>
             </div>
 
             <div class="concept-layout">
@@ -234,28 +235,25 @@
                 </ul>
             </div>
 
-            <!-- A look inside the app: real screenshots from Tatsiana's coaching app in phone frames. -->
+            <!-- A look inside the app: real screenshots from Tatsiana's coaching app on one tilted 3D phone. -->
             <div class="app-preview">
-                <h3 class="app-preview-title reveal" data-i18n="appTitle">Einige Funktionen aus der App</h3>
-                <div class="app-phones">
-                    <figure class="app-phone reveal">
-                        <div class="phone-frame">
-                            <img src="images/app-ernaehrung.jpg" width="923" height="2000" loading="lazy" data-i18n-alt="appNutritionAlt" alt="Screenshot der App: Ernährungsübersicht mit Kalorien, Nährwerten und Rezept des Tages.">
+                <h3 class="app-preview-title reveal" data-i18n="appTitle">Alles in einer App: Du musst dir nichts mehr selbst zusammensuchen.</h3>
+                <div class="app-showcase reveal">
+                    <!-- One tilted 3D phone. Its screen switches between the three screenshots; the list beside it says which one is shown. -->
+                    <div class="phone-stage">
+                        <div class="phone-3d">
+                            <div class="phone-3d-screen">
+                                <img class="is-active" src="images/app-trainingsplan.jpg" width="923" height="2000" loading="lazy" data-i18n-alt="appPlanAlt" alt="Screenshot der App: Trainingsplan „Home“ mit Übungen, Sätzen und Wiederholungen.">
+                                <img src="images/app-ernaehrung.jpg" width="923" height="2000" loading="lazy" data-i18n-alt="appNutritionAlt" alt="Screenshot der App: Ernährungsübersicht mit Kalorien, Nährwerten und Rezept des Tages.">
+                                <img src="images/app-uebung.jpg" width="923" height="2000" loading="lazy" data-i18n-alt="appExerciseAlt" alt="Screenshot der App: Übung „Elevated Pike Pushups“ mit den trainierten Muskeln.">
+                            </div>
                         </div>
-                        <figcaption data-i18n="appNutritionCaption">Kalorien und Nährwerte im Blick</figcaption>
-                    </figure>
-                    <figure class="app-phone app-phone-main reveal">
-                        <div class="phone-frame">
-                            <img src="images/app-trainingsplan.jpg" width="923" height="2000" loading="lazy" data-i18n-alt="appPlanAlt" alt="Screenshot der App: Trainingsplan „Home“ mit Übungen, Sätzen und Wiederholungen.">
-                        </div>
-                        <figcaption data-i18n="appPlanCaption">Dein Trainingsplan für zu Hause</figcaption>
-                    </figure>
-                    <figure class="app-phone reveal">
-                        <div class="phone-frame">
-                            <img src="images/app-uebung.jpg" width="923" height="2000" loading="lazy" data-i18n-alt="appExerciseAlt" alt="Screenshot der App: Übung „Elevated Pike Pushups“ mit den trainierten Muskeln.">
-                        </div>
-                        <figcaption data-i18n="appExerciseCaption">Jede Übung mit Video und Erklärung</figcaption>
-                    </figure>
+                    </div>
+                    <ul class="app-features">
+                        <li><button class="app-feature is-active" type="button" aria-pressed="true" data-i18n="appPlanCaption">Dein Trainingsplan für zu Hause</button></li>
+                        <li><button class="app-feature" type="button" aria-pressed="false" data-i18n="appNutritionCaption">Kalorien und Nährwerte im Blick</button></li>
+                        <li><button class="app-feature" type="button" aria-pressed="false" data-i18n="appExerciseCaption">Jede Übung mit Video und Erklärung</button></li>
+                    </ul>
                 </div>
             </div>
 
@@ -308,8 +306,9 @@
             <div class="about-copy reveal">
                 <p class="eyebrow" data-i18n="aboutEyebrow">Über mich</p>
                 <h2 data-i18n="aboutTitle">Vom Training gegen meinen Körper zum Training mit ihm.</h2>
-                <p data-i18n="aboutTextOne">Ich war schon immer sportlich, aber nicht unbedingt gesund: Ich habe oft übertrainiert, und mein unterer Rücken und meine Knie haben regelmäßig wehgetan. Erst die Ausbildung zur Personal Trainerin hat mir gezeigt, wie ich mit meinem Körper trainiere statt gegen ihn. Heute bin ich dank Calisthenics und Mobility beweglicher als mit 16, als ich viermal pro Woche geturnt habe, und kann mich auf meinen Körper verlassen.</p>
-                <p class="about-closing" data-i18n="aboutTextTwo">Genau dabei möchte ich auch dich unterstützen.</p>
+                <p data-i18n="aboutTextOne">Jahrelang habe ich meinen Körper hart gefordert, ohne wirklich zu verstehen, was er braucht und wie ich ihn durch Bewegung unterstützen kann. Ich habe gegen meinen Körper gearbeitet statt mit ihm, und mein Verhältnis zu Sport und Essen war ungesund. In dieser Zeit hatte ich Schmerzen im unteren Rücken und in den Knien, mein Gewicht schwankte ständig, und ich fühlte mich unsicher in meinem Körper.</p>
+                <p data-i18n="aboutTextChange">Alles änderte sich mit meiner Ausbildung zur Fitnesstrainerin. Sie hat meinen Blick komplett verändert: Ich habe gelernt, Kraft, Mobility und Ernährung auf gesunde Weise zu verbinden. Heute bin ich beweglicher als mit 16 und habe mir einen Körper aufgebaut, auf den ich mich verlassen kann.</p>
+                <p class="about-closing" data-i18n="aboutTextTwo">Und genau dabei möchte ich dir helfen.</p>
                 <div class="qualifications">
                     <strong data-i18n="certTitle">Qualifikationen</strong>
                     <ul class="qualification-list">
