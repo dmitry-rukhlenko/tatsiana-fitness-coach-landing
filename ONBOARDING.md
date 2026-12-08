@@ -44,7 +44,7 @@
 **Pull request** (читается «пул реквест», сокращённо PR) — просьба «перенесите
 мой черновик на живой сайт». Дмитрий получает уведомление и проверяет.
 
-Адрес живого сайта: <https://dmitry-rukhlenko.github.io/tatsiana-fitness-coach-landing/>
+Адрес живого сайта: <https://tatsi-in-motion.com/>
 
 ---
 

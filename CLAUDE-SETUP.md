@@ -24,8 +24,8 @@
 
 - Репозиторий: <https://github.com/dmitry-rukhlenko/tatsiana-fitness-coach-landing>
   (публичный, владелец — Дмитрий, логин `dmitry-rukhlenko`).
-- Живой сайт публикуется GitHub Pages прямо из ветки `main`:
-  <https://dmitry-rukhlenko.github.io/tatsiana-fitness-coach-landing/>
+- Живой сайт: <https://tatsi-in-motion.com/>. Его публикует Cloudflare Pages
+  из ветки `main`: через минуту-две после merge изменения видны на домене.
 - Ветка `main` защищена: прямой пуш запрещён, только pull request.
   Дмитрий проверяет и мержит.
 - Сайт клонируется через **GitHub Desktop** в папку по умолчанию:

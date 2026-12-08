@@ -182,10 +182,11 @@ gh pr merge НОМЕР --repo dmitry-rukhlenko/tatsiana-fitness-coach-landing --
 
 Содержимое `pages.dev` совпадает с `index.html` на `origin/main`, то есть
 продакшен отражает последний merge. Старая публикация GitHub Pages
-по-прежнему включена и отдаёт ту же страницу:
-<https://dmitry-rukhlenko.github.io/tatsiana-fitness-coach-landing/>. Это
-вторая копия сайта с другим адресом; её стоит либо выключить в Settings →
-Pages, либо оставить как превью и не давать Тане как адрес живого сайта.
+(`dmitry-rukhlenko.github.io/tatsiana-fitness-coach-landing/`) выключена
+7 декабря 2026 через API (`DELETE /repos/…/pages`): у сайта один адрес,
+политика конфиденциальности называет хостингом Cloudflare, а Google не видит
+копию. Если понадобится превью, включать Pages заново не нужно: у Cloudflare
+Pages есть preview-адреса для веток.
 
 Открытые пункты после переезда:
 
@@ -194,10 +195,10 @@ Pages, либо оставить как превью и не давать Тан
   собирает `main` при каждом push. Снаружи этого не видно: Cloudflare не
   оставляет check-runs или deployments на коммитах GitHub. Если деплой был
   загрузкой вручную, следующий merge Тани на домен не попадёт.
-- [ ] Решить судьбу копии на GitHub Pages (см. выше).
-- [ ] Поменять адрес живого сайта в `ONBOARDING.md`, `CLAUDE-SETUP.md` и в
-  копии `CLAUDE-SETUP.md` внутри `handoff-tanya/`, затем пересобрать PDF и
-  архив (пункт 1). Там пока указан адрес GitHub Pages.
+- [x] Копия на GitHub Pages выключена 7 декабря 2026 (см. выше).
+- [x] Адрес живого сайта в `ONBOARDING.md`, `CLAUDE-SETUP.md` и в копии
+  внутри `handoff-tanya/` заменён на `tatsi-in-motion.com`; PDF и архив
+  пересобраны 8 декабря 2026 (пункт 1).
 
 Если сразу после смены DNS сайт не открывается на одном устройстве, а на
 другом открывается, это кеш старых записей IONOS: на старом адресе нет TLS
