@@ -1777,6 +1777,16 @@ p {
     margin-top: 28px;
 }
 
+/* Process: the button lines up with the left edge of the step cards
+   (the cards start 62px in, after the step numbers). On narrower screens
+   the photo comes between steps and button, so it stays centred there. */
+@media (min-width: 981px) {
+    .process-section .section-cta {
+        justify-content: flex-start;
+        padding-left: 62px;
+    }
+}
+
 /* "Sound familiar?": before and after. On the left a sand card "Today" with
    the visitor's situations, a teal arrow, and on the right a light aqua card
    "With me by your side" whose benefits sit in single white boxes. */

@@ -31,6 +31,11 @@ white heading and light text (no small label above the heading); the calendar bo
 surface colors so neighbouring sections do not all look the same. Text uses
 the near-black of the logo letter, without a purple tint.
 
+The aqua ring of the logo image (`images/logo.png`, also the browser tab
+icon) was made a little darker (about `#93E1DD` instead of `#BCF7F3`) so it
+shows better on the light background (Tatsiana's wish). The aqua accent
+color in the CSS stays `#BCF7F3`.
+
 | Token | Value | Use |
 |---|---:|---|
 | `--color-bg` | `#FFFDF3` | Page background and soft icon circles |
@@ -221,9 +226,14 @@ the near-black of the logo letter, without a purple tint.
 - A centred "Kostenloses Kennenlerngespräch buchen" / "Book your free
   consultation" button (`.section-cta`, key `ctaBook`) follows each larger
   section. The menu button stays short ("Kennenlerngespräch").
+  In the process section it is left-aligned with the step cards on wide
+  screens (Tatsiana's wish), centred on tablets and phones.
 - Do not add session lengths or frequencies for the 1:1 training until
   Tatsiana confirms them.
-- Below the concept: "Alles in einer App: Du musst dir nichts mehr selbst zusammensuchen." / "Everything in one app: no more piecing it all together yourself." (moved here from under the concept heading)
+- In the process section (`#process`), after the four steps, the photo and
+  the booking button, closing the section without its own button (Tatsiana
+  moved it there from below the concept):
+  "Alles in einer App: Du musst dir nichts mehr selbst zusammensuchen." / "Everything in one app: no more piecing it all together yourself."
   (`.app-preview`). One phone lying tilted in 3D (`.phone-3d`, her wish,
   instead of three flat phones). Its screen switches every 4 seconds between
   three real screenshots of her app (training plan, nutrition, exercise;
