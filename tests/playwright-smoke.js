@@ -9,7 +9,7 @@ async function runSmokeTest() {
     /*
      * This is a small visual smoke test, not a full test suite.
      * It opens the static page, checks that key sections exist, and verifies
-     * that the language switch opens in English by default and that the switch changes visible copy to German.
+     * that the page opens in German by default and that the switch changes visible copy to English and back.
      */
     const browser = await chromium.launch({ headless: true });
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -62,24 +62,24 @@ async function runSmokeTest() {
         throw new Error(`Expected no tracking scripts, found ${counts.trackingScripts}.`);
     }
 
-    // English is the default language when nothing is saved yet.
-    await page.waitForFunction(() => document.documentElement.lang === 'en');
-
-    const englishHero = await page.locator('h1').textContent();
-    if (!englishHero.includes('Build a body')) {
-        throw new Error(`Page did not open in English: "${englishHero}".`);
-    }
-
-    await page.getByRole('button', { name: 'DE', exact: true }).click();
+    // German is the default language when nothing is saved yet.
     await page.waitForFunction(() => document.documentElement.lang === 'de');
 
     const germanHero = await page.locator('h1').textContent();
-    if (!germanHero.includes('Bau dir einen Körper')) {
-        throw new Error(`Language switch did not update the hero title: "${germanHero}".`);
+    if (!germanHero.includes('Ein starker und beweglicher Körper')) {
+        throw new Error(`Page did not open in German: "${germanHero}".`);
     }
 
     await page.getByRole('button', { name: 'EN', exact: true }).click();
     await page.waitForFunction(() => document.documentElement.lang === 'en');
+
+    const englishHero = await page.locator('h1').textContent();
+    if (!englishHero.includes('Build a body')) {
+        throw new Error(`Language switch did not update the hero title: "${englishHero}".`);
+    }
+
+    await page.getByRole('button', { name: 'DE', exact: true }).click();
+    await page.waitForFunction(() => document.documentElement.lang === 'de');
 
     /*
      * The legal notice is intentionally a separate page.

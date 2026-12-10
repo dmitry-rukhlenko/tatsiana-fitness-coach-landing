@@ -303,7 +303,9 @@ color in the CSS stays `#BCF7F3`.
 - The selected language is stored in `localStorage` as `preferredLanguage`, but
   only after the visitor clicks DE or EN. Never store it on page load: under
   Â§ 25 TDDDG, storage without consent is only allowed once the visitor actually
-  uses the language function. Without a stored choice, the page opens in English.
+  uses the language function. Without a stored choice, the page opens in German,
+  which matches the `lang="de"` attribute and the German meta description that
+  search engines index.
 - Legal pages should open in the language selected on the main page.
 
 ## QA Checklist
