@@ -263,6 +263,40 @@ textarea {
     color: var(--color-white);
 }
 
+/* A small round flag before EN and DE (Tatsiana's wish). Drawn in the CSS,
+   so nothing loads from another server: UK flag for English, German flag
+   for German. */
+.language-button {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+    padding: 1px 8px;
+}
+
+.language-button::before {
+    content: "";
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(20, 41, 42, 0.15);
+    background-position: center;
+    background-size: cover;
+}
+
+.language-button.is-active::before {
+    box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+}
+
+.language-button[data-lang-switch="de"]::before {
+    background-image: linear-gradient(#000000 0 33.4%, #DD0000 33.4% 66.7%, #FFCE00 66.7% 100%);
+}
+
+.language-button[data-lang-switch="en"]::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='t'%3E%3Cpath d='M30,15h30v15zv15h-30zh-30v-15zv-15h30z'/%3E%3C/clipPath%3E%3Cpath d='M0,0v30h60v-30z' fill='%23012169'/%3E%3Cpath d='M0,0L60,30M60,0L0,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0L60,30M60,0L0,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E");
+}
+
 /* Shared layout ----------------------------------------------------------- */
 
 .section-panel,
@@ -1445,11 +1479,10 @@ p {
     }
 
     .brand-name {
-        /* Two lines on phones, so the name does not touch the DE/EN buttons. */
-        max-width: 96px;
-        font-size: 1.35rem;
-        line-height: 1.05;
-        white-space: normal;
+        /* One line on phones too (Tatsiana's wish); a little smaller on very
+           narrow phones so it does not touch the DE/EN buttons. */
+        font-size: clamp(1.15rem, 5.6vw, 1.35rem);
+        line-height: 1.2;
     }
 
     h1 {
@@ -1463,6 +1496,12 @@ p {
 
     .language-button {
         min-width: 35px;
+        gap: 4px;
+        padding: 1px 6px;
+    }
+
+    .language-switcher {
+        gap: 2px;
     }
 
     .content-section {
