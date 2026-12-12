@@ -151,22 +151,25 @@ async function runSmokeTest() {
 
     await page.goto(pathToFileURL(path.join(projectRoot, 'impressum.html')).href);
 
+    // The German choice saved on the main page carries over to the legal pages.
+    await page.waitForFunction(() => document.documentElement.lang === 'de');
+
     const impressumTitle = await page.locator('h1').textContent();
-    if (impressumTitle.trim() !== 'Imprint') {
+    if (impressumTitle.trim() !== 'Impressum') {
         throw new Error(`Unexpected Impressum page title: "${impressumTitle}".`);
     }
 
     const ddgText = await page.locator('main').textContent();
-    if (!ddgText.includes('Section 5 DDG')) {
+    if (!ddgText.includes('§ 5 DDG')) {
         throw new Error('Impressum page does not mention § 5 DDG.');
     }
 
-    await page.getByRole('button', { name: 'DE', exact: true }).click();
-    await page.waitForFunction(() => document.documentElement.lang === 'de');
+    await page.getByRole('button', { name: 'EN', exact: true }).click();
+    await page.waitForFunction(() => document.documentElement.lang === 'en');
 
-    const germanImpressumTitle = await page.locator('h1').textContent();
-    if (germanImpressumTitle.trim() !== 'Impressum') {
-        throw new Error(`Language switch did not update the Impressum title: "${germanImpressumTitle}".`);
+    const englishImpressumTitle = await page.locator('h1').textContent();
+    if (englishImpressumTitle.trim() !== 'Imprint') {
+        throw new Error(`Language switch did not update the Impressum title: "${englishImpressumTitle}".`);
     }
 
     await page.goto(pathToFileURL(path.join(projectRoot, 'datenschutz.html')).href);
