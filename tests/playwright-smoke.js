@@ -9,7 +9,7 @@ async function runSmokeTest() {
     /*
      * This is a small visual smoke test, not a full test suite.
      * It opens the static page, checks that key sections exist, and verifies
-     * that the language switch opens in English by default and that the switch changes visible copy to German.
+     * that the page opens in German by default and that the switch changes visible copy to English and back.
      */
     const browser = await chromium.launch({ headless: true });
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -62,24 +62,24 @@ async function runSmokeTest() {
         throw new Error(`Expected no tracking scripts, found ${counts.trackingScripts}.`);
     }
 
-    // English is the default language when nothing is saved yet.
-    await page.waitForFunction(() => document.documentElement.lang === 'en');
-
-    const englishHero = await page.locator('h1').textContent();
-    if (!englishHero.includes('Build a body')) {
-        throw new Error(`Page did not open in English: "${englishHero}".`);
-    }
-
-    await page.getByRole('button', { name: 'DE', exact: true }).click();
+    // German is the default language when nothing is saved yet.
     await page.waitForFunction(() => document.documentElement.lang === 'de');
 
     const germanHero = await page.locator('h1').textContent();
-    if (!germanHero.includes('Bau dir einen Körper')) {
-        throw new Error(`Language switch did not update the hero title: "${germanHero}".`);
+    if (!germanHero.includes('Ein starker und beweglicher Körper')) {
+        throw new Error(`Page did not open in German: "${germanHero}".`);
     }
 
     await page.getByRole('button', { name: 'EN', exact: true }).click();
     await page.waitForFunction(() => document.documentElement.lang === 'en');
+
+    const englishHero = await page.locator('h1').textContent();
+    if (!englishHero.includes('Build a body')) {
+        throw new Error(`Language switch did not update the hero title: "${englishHero}".`);
+    }
+
+    await page.getByRole('button', { name: 'DE', exact: true }).click();
+    await page.waitForFunction(() => document.documentElement.lang === 'de');
 
     /*
      * The legal notice is intentionally a separate page.
@@ -151,22 +151,25 @@ async function runSmokeTest() {
 
     await page.goto(pathToFileURL(path.join(projectRoot, 'impressum.html')).href);
 
+    // The German choice saved on the main page carries over to the legal pages.
+    await page.waitForFunction(() => document.documentElement.lang === 'de');
+
     const impressumTitle = await page.locator('h1').textContent();
-    if (impressumTitle.trim() !== 'Imprint') {
+    if (impressumTitle.trim() !== 'Impressum') {
         throw new Error(`Unexpected Impressum page title: "${impressumTitle}".`);
     }
 
     const ddgText = await page.locator('main').textContent();
-    if (!ddgText.includes('Section 5 DDG')) {
+    if (!ddgText.includes('§ 5 DDG')) {
         throw new Error('Impressum page does not mention § 5 DDG.');
     }
 
-    await page.getByRole('button', { name: 'DE', exact: true }).click();
-    await page.waitForFunction(() => document.documentElement.lang === 'de');
+    await page.getByRole('button', { name: 'EN', exact: true }).click();
+    await page.waitForFunction(() => document.documentElement.lang === 'en');
 
-    const germanImpressumTitle = await page.locator('h1').textContent();
-    if (germanImpressumTitle.trim() !== 'Impressum') {
-        throw new Error(`Language switch did not update the Impressum title: "${germanImpressumTitle}".`);
+    const englishImpressumTitle = await page.locator('h1').textContent();
+    if (englishImpressumTitle.trim() !== 'Imprint') {
+        throw new Error(`Language switch did not update the Impressum title: "${englishImpressumTitle}".`);
     }
 
     await page.goto(pathToFileURL(path.join(projectRoot, 'datenschutz.html')).href);

@@ -9,7 +9,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     const supportedLanguages = ['en', 'de'];
-    const defaultLanguage = 'en';
+    const defaultLanguage = 'de';
 
     /*
         Centralized translation data keeps the HTML clean.
