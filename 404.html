@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <!--
+        The page for addresses that do not exist. Cloudflare Pages sends dist/404.html
+        (under /de/: dist/de/404.html) with status 404. build.js starts its file
+        addresses at the site root, because it can answer at any depth.
+    -->
+    <title data-i18n="pageTitleNotFound">Seite nicht gefunden | Tatsiana Rukhlenko</title>
+    <link rel="icon" href="images/logo.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main" data-i18n="skipLink">Zum Inhalt springen</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html" data-i18n-aria-label="legalHomeLabel" aria-label="Tatsi in motion – Zur Startseite von Tatsiana Rukhlenko">
+                <img class="brand-mark" src="images/logo.png" alt="" width="46" height="46">
+                <span class="brand-name" lang="en">Tatsi in motion</span>
+            </a>
+
+            <nav class="site-nav legal-page-nav" aria-label="Seitennavigation" data-i18n-aria-label="legalNavLabel">
+                <a href="index.html" data-i18n="navHome">Startseite</a>
+                <a class="nav-cta" href="index.html#booking" data-i18n="navCta">Kennenlerngespräch</a>
+            </nav>
+
+            <!-- On built pages DE and EN lead to the two home pages. -->
+            <div class="language-switcher" aria-label="Sprachauswahl" data-i18n-aria-label="languageLabel">
+                <a class="language-button is-active" href="#" data-lang-switch="en" hreflang="en" lang="en" aria-current="true">EN</a>
+                <a class="language-button" href="#" data-lang-switch="de" hreflang="de" lang="de">DE</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="legal-page-main" id="main">
+        <section class="legal-page-hero">
+            <p class="eyebrow">404</p>
+            <h1 data-i18n="notFoundTitle">Diese Seite gibt es nicht.</h1>
+            <p data-i18n="notFoundText">Der Link ist vielleicht veraltet, oder in der Adresse steckt ein Tippfehler. Auf der Startseite findest du alles zum Coaching.</p>
+        </section>
+
+        <div class="legal-page-actions">
+            <a class="button button-primary" href="index.html" data-i18n="legalBackHome">Zurück zur Startseite</a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div>
+            <strong>Tatsiana Rukhlenko</strong>
+            <p data-i18n="footerTagline">Mobility & Fitness Coaching für mehr Bewegungsfreiheit im Alltag.</p>
+        </div>
+        <nav aria-label="Navigation in der Fußzeile" data-i18n-aria-label="footerNavLabel">
+            <a href="impressum.html" data-i18n="footerImpressum">Impressum</a>
+            <a href="datenschutz.html" data-i18n="footerPrivacy">Datenschutz</a>
+        </nav>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

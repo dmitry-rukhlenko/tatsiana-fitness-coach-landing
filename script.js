@@ -22,8 +22,13 @@
 const translations = {
     de: {
         // Page titles and search descriptions (<title> and <meta> in <head>).
-        pageTitleHome: 'Tatsiana Rukhlenko | Mobility & Fitness Coaching',
-        pageDescriptionHome: 'Mobility- und Fitness-Coaching mit Tatsiana Rukhlenko: Ich helfe vielbeschäftigten Frauen, sich frei zu bewegen und sich in ihrem Körper stark und selbstbewusst zu fühlen.',
+        pageTitleHome: 'Fitness-Coaching für mehr Beweglichkeit | Tatsiana Rukhlenko',
+        pageDescriptionHome: 'Mobility- und Fitness-Coaching mit Tatsiana Rukhlenko: Ich helfe vielbeschäftigten Frauen, sich frei zu bewegen und sich stark und selbstbewusst zu fühlen.',
+        pageTitleNotFound: 'Seite nicht gefunden | Tatsiana Rukhlenko',
+        // Not visible on the page: the job title in the search-engine data (JSON-LD).
+        structuredDataJobTitle: 'Mobility- und Fitness-Coach',
+        notFoundTitle: 'Diese Seite gibt es nicht.',
+        notFoundText: 'Der Link ist vielleicht veraltet, oder in der Adresse steckt ein Tippfehler. Auf der Startseite findest du alles zum Coaching.',
         pageTitleImpressum: 'Impressum | Tatsiana Rukhlenko',
         pageDescriptionImpressum: 'Impressum und Anbieterkennzeichnung für die Website von Tatsiana Rukhlenko.',
         pageTitlePrivacy: 'Datenschutz | Tatsiana Rukhlenko',
@@ -128,7 +133,7 @@ const translations = {
         certGroup: 'Group-Fitness-Trainerin',
         certPilates: 'Pilates-Trainerin',
         certZumba: 'Zumba-Trainerin',
-        faqEyebrow: 'FAQ',
+        faqTitle: 'Häufige Fragen',
         faqOneQuestion: 'Brauche ich ein bestimmtes Fitnesslevel?',
         faqOneAnswer: 'Auf keinen Fall. Ich helfe dir gern dabei, bei null anzufangen.',
         faqTwoQuestion: 'Brauche ich eine Mitgliedschaft im Fitnessstudio?',
@@ -210,6 +215,10 @@ const translations = {
         // Page titles and search descriptions (<title> and <meta> in <head>).
         pageTitleHome: 'Tatsiana Rukhlenko | Mobility & Fitness Coaching',
         pageDescriptionHome: 'Mobility and fitness coaching with Tatsiana Rukhlenko: I help busy women move freely and feel strong and confident in their bodies.',
+        pageTitleNotFound: 'Page not found | Tatsiana Rukhlenko',
+        structuredDataJobTitle: 'Mobility and fitness coach',
+        notFoundTitle: 'This page does not exist.',
+        notFoundText: 'The link may be out of date, or the address has a typo. You will find everything about the coaching on the home page.',
         pageTitleImpressum: 'Imprint | Tatsiana Rukhlenko',
         pageDescriptionImpressum: 'Imprint and provider identification for the website of Tatsiana Rukhlenko.',
         pageTitlePrivacy: 'Privacy Policy | Tatsiana Rukhlenko',
@@ -314,7 +323,7 @@ const translations = {
         certGroup: 'Group fitness instructor',
         certPilates: 'Pilates instructor',
         certZumba: 'Zumba instructor',
-        faqEyebrow: 'FAQ',
+        faqTitle: 'Frequently asked questions',
         faqOneQuestion: 'Do I need a specific fitness level?',
         faqOneAnswer: 'Absolutely not. I’m happy to help you start from zero.',
         faqTwoQuestion: 'Do I need a gym membership?',
