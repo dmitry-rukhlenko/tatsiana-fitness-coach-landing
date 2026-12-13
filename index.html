@@ -51,10 +51,12 @@
                 On built pages these links open the same page in the other language
                 (build.js sets the addresses). In this template, script.js switches
                 the copy in place using data-i18n attributes. Nothing is stored.
+                The "#" addresses keep an unbuilt page from linking to de/ pages
+                that exist only after the build.
             -->
             <div class="language-switcher" aria-label="Sprachauswahl" data-i18n-aria-label="languageLabel">
-                <a class="language-button is-active" href="index.html" data-lang-switch="en" hreflang="en" lang="en" aria-current="true">EN</a>
-                <a class="language-button" href="de/index.html" data-lang-switch="de" hreflang="de" lang="de">DE</a>
+                <a class="language-button is-active" href="#" data-lang-switch="en" hreflang="en" lang="en" aria-current="true">EN</a>
+                <a class="language-button" href="#" data-lang-switch="de" hreflang="de" lang="de">DE</a>
             </div>
         </div>
     </header>
