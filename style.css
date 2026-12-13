@@ -247,15 +247,21 @@ textarea {
     padding: 4px;
 }
 
+/* EN/DE are links now; the flex box and padding keep the look of the former buttons. */
 .language-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-width: 40px;
     min-height: 34px;
+    padding: 1px 6px;
     border: 0;
     border-radius: 999px;
     background: transparent;
     color: var(--color-muted);
     cursor: pointer;
     font-weight: 760;
+    text-decoration: none;
 }
 
 .language-button.is-active {

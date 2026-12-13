@@ -8,12 +8,16 @@
         Keep the page dependency-free for the MVP:
         no analytics, no tracking pixels, no fonts from other servers, and no cookie banner.
     -->
-    <title>Tatsiana Rukhlenko | Mobility & Fitness Coaching</title>
-    <meta name="description" content="Mobility- und Fitness-Coaching mit Tatsiana Rukhlenko: Ich helfe vielbeschäftigten Frauen, sich frei zu bewegen und sich in ihrem Körper stark und selbstbewusst zu fühlen.">
+    <!--
+        Titles and descriptions come from the dictionary in script.js.
+        build.js writes them per language and sets canonical, og:url and hreflang.
+    -->
+    <title data-i18n="pageTitleHome">Tatsiana Rukhlenko | Mobility & Fitness Coaching</title>
+    <meta name="description" content="Mobility- und Fitness-Coaching mit Tatsiana Rukhlenko: Ich helfe vielbeschäftigten Frauen, sich frei zu bewegen und sich in ihrem Körper stark und selbstbewusst zu fühlen." data-i18n-content="pageDescriptionHome">
     <link rel="canonical" href="https://tatsi-in-motion.com/">
     <meta property="og:url" content="https://tatsi-in-motion.com/">
-    <meta property="og:title" content="Tatsiana Rukhlenko | Mobility & Fitness Coaching">
-    <meta property="og:description" content="Ein starker und beweglicher Körper für ein Leben voller Möglichkeiten.">
+    <meta property="og:title" content="Tatsiana Rukhlenko | Mobility & Fitness Coaching" data-i18n-content="pageTitleHome">
+    <meta property="og:description" content="Ein starker und beweglicher Körper für ein Leben voller Möglichkeiten." data-i18n-content="heroTitle">
     <meta property="og:image" content="https://tatsi-in-motion.com/images/tatsiana-hero.jpg">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#FFFDF3">
@@ -44,12 +48,13 @@
             </nav>
 
             <!--
-                The language buttons do not reload the page.
-                JavaScript swaps copy using data-i18n attributes and stores the choice locally.
+                On built pages these links open the same page in the other language
+                (build.js sets the addresses). In this template, script.js switches
+                the copy in place using data-i18n attributes. Nothing is stored.
             -->
             <div class="language-switcher" aria-label="Sprachauswahl" data-i18n-aria-label="languageLabel">
-                <button class="language-button is-active" type="button" data-lang-switch="en" aria-pressed="true">EN</button>
-                <button class="language-button" type="button" data-lang-switch="de" aria-pressed="false">DE</button>
+                <a class="language-button is-active" href="index.html" data-lang-switch="en" hreflang="en" lang="en" aria-current="true">EN</a>
+                <a class="language-button" href="de/index.html" data-lang-switch="de" hreflang="de" lang="de">DE</a>
             </div>
         </div>
     </header>

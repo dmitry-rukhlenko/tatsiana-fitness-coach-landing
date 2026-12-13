@@ -300,11 +300,24 @@ color in the CSS stays `#BCF7F3`.
 
 - German and English content must cover the same visible sections.
 - New visible text needs a `data-i18n` key and matching translations in `script.js`.
-- The selected language is stored in `localStorage` as `preferredLanguage`, but
-  only after the visitor clicks DE or EN. Never store it on page load: under
-  Â§ 25 TDDDG, storage without consent is only allowed once the visitor actually
-  uses the language function. Without a stored choice, the page opens in English.
-- Legal pages should open in the language selected on the main page.
+- English is the default language and lives at the site root; German has its
+  own pages under `/de/` (`/de/`, `/de/impressum`, `/de/datenschutz`). On the
+  published site the address alone decides the language. The choice is not
+  stored in the browser, and there is no automatic redirect by browser language.
+  `script.js` removes a `preferredLanguage` value left from older versions.
+- `build.js` (`npm run build`) writes the published pages into `dist/`: the
+  root `index.html`, `impressum.html` and `datenschutz.html` are templates, and
+  every text comes from the dictionary in `script.js`. The build also sets the
+  per-language `title`, description, `canonical`, `hreflang` and the DE/EN link
+  addresses. The template text is only a readable placeholder.
+- The same markup works in two modes. Built page (from `dist/`, marked with
+  `data-built` on `<html>`): DE and EN are ordinary links to the same page in
+  the other language. Template (a root HTML file opened directly, no build):
+  the page opens in English and DE/EN switch the text in place.
+- Links inside the German pages (menu, footer, back to home) lead to German
+  pages, and links inside the English pages to English ones.
+- Elements with `data-i18n` contain plain text only, no nested tags; the build
+  stops with an error otherwise, and also when a key is missing in one language.
 
 ## QA Checklist
 

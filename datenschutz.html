@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
-    <title>Datenschutz | Tatsiana Rukhlenko</title>
-    <meta name="description" content="Datenschutzerklärung für die Website von Tatsiana Rukhlenko.">
+    <title data-i18n="pageTitlePrivacy">Datenschutz | Tatsiana Rukhlenko</title>
+    <meta name="description" content="Datenschutzerklärung für die Website von Tatsiana Rukhlenko." data-i18n-content="pageDescriptionPrivacy">
     <link rel="canonical" href="https://tatsi-in-motion.com/datenschutz">
     <link rel="icon" href="images/logo.png" type="image/png">
     <link rel="stylesheet" href="style.css">
@@ -26,10 +26,10 @@
                 <a class="nav-cta" href="index.html#booking" data-i18n="navCta">Kennenlerngespräch</a>
             </nav>
 
-            <!-- The shared language switcher stores the choice for all static pages. -->
+            <!-- Same switcher as on the main page: links on built pages, in-place switch in this template. -->
             <div class="language-switcher" aria-label="Sprachauswahl" data-i18n-aria-label="languageLabel">
-                <button class="language-button is-active" type="button" data-lang-switch="en" aria-pressed="true">EN</button>
-                <button class="language-button" type="button" data-lang-switch="de" aria-pressed="false">DE</button>
+                <a class="language-button is-active" href="datenschutz.html" data-lang-switch="en" hreflang="en" lang="en" aria-current="true">EN</a>
+                <a class="language-button" href="de/datenschutz.html" data-lang-switch="de" hreflang="de" lang="de">DE</a>
             </div>
         </div>
     </header>
@@ -114,7 +114,7 @@
             <article class="legal-page-card">
                 <h2 data-i18n="privacyStorageHeading">Gespeicherte Einstellungen</h2>
                 <p data-i18n="privacyStorage">
-                    Im Speicher deines Browsers werden nur zwei Einstellungen abgelegt: deine Sprachauswahl, wenn du die Sprache wechselst, und deine Entscheidung zum Kalender. Diese Angaben bleiben auf deinem Gerät und werden nicht an mich gesendet.
+                    Im Speicher deines Browsers wird nur eine Einstellung abgelegt: deine Entscheidung zum Kalender. Diese Angabe bleibt auf deinem Gerät und wird nicht an mich gesendet.
                 </p>
             </article>
 
@@ -189,6 +189,6 @@
         </nav>
     </footer>
 
-    <script src="script.js?v=ae34f809ad41"></script>
+    <script src="script.js"></script>
 </body>
 </html>
