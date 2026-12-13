@@ -301,10 +301,23 @@ color in the CSS stays `#BCF7F3`.
 - German and English content must cover the same visible sections.
 - New visible text needs a `data-i18n` key and matching translations in `script.js`.
 - English is the default language and lives at the site root; German has its
-  own pages under `/de/` (`/de/`, `/de/impressum`, `/de/datenschutz`). On the
-  published site the address alone decides the language. The choice is not
-  stored in the browser, and there is no automatic redirect by browser language.
-  `script.js` removes a `preferredLanguage` value left from older versions.
+  own pages under `/de/` (`/de/`, `/de/impressum`, `/de/datenschutz`). Each
+  address serves its own language. There is no automatic redirect by browser
+  language.
+- The site remembers an explicit choice (owner's decision, 13 Dec 2026): a
+  click on DE or EN stores `preferredLanguage` (`en` or `de`) in
+  `localStorage`, and nothing else writes it. On a return visit, a tiny inline
+  script that `build.js` puts into `<head>` of every built page (right after
+  `<meta charset>`, before the stylesheet, so the wrong language never flashes)
+  opens the same page in the stored language with `location.replace`, keeping
+  the query and the `#anchor`. A page already in the stored language, or a
+  visitor with nothing stored (first visit, search engines), is never
+  redirected. Over http(s) the target is an absolute path (`/`, `/de/`,
+  `/de/impressum` and so on): Cloudflare Pages answers unknown paths such as
+  `/foo/bar` with the root `index.html`, and a relative target there would
+  redirect forever. Opened from disk, the script uses the switcher's relative
+  file link. Storage access is always in `try/catch`; blocked storage simply
+  means the choice is not remembered.
 - `build.js` (`npm run build`) writes the published pages into `dist/`: the
   root `index.html`, `impressum.html` and `datenschutz.html` are templates, and
   every text comes from the dictionary in `script.js`. The build also sets the
@@ -313,7 +326,8 @@ color in the CSS stays `#BCF7F3`.
 - The same markup works in two modes. Built page (from `dist/`, marked with
   `data-built` on `<html>`): DE and EN are ordinary links to the same page in
   the other language. Template (a root HTML file opened directly, no build):
-  the page opens in English and DE/EN switch the text in place.
+  the page opens in the stored language, or in English, and DE/EN switch the
+  text in place and store the choice.
 - Links inside the German pages (menu, footer, back to home) lead to German
   pages, and links inside the English pages to English ones.
 - Elements with `data-i18n` contain plain text only, no nested tags; the build

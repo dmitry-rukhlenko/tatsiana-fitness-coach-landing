@@ -312,6 +312,50 @@ check('10. sitemap.xml lists / and /de/ with mutual alternates', () => {
     assert.ok(`${siteOrigin}/datenschutz` in entries, '/datenschutz is kept');
 });
 
+check('12. every page opens the stored other language from an inline script before the stylesheet', () => {
+    builtPages.forEach(({ language, file, target }) => {
+        const html = fs.readFileSync(path.join(distDir, target), 'utf8');
+        const otherLanguage = language === 'en' ? 'de' : 'en';
+        const pagePath = expectedHead[file].path;
+        const absoluteTarget = otherLanguage === 'de' ? `/de${pagePath}` : pagePath;
+        const fileTarget = otherLanguage === 'de' ? `de/${file}` : `../${file}`;
+
+        const scripts = html.match(/<script>[\s\S]*?<\/script>/g) || [];
+        assert.equal(scripts.length, 1, `${target}: one inline script`);
+        const script = scripts[0];
+
+        const charsetIndex = html.search(/<meta charset="[^"]*">/);
+        const scriptIndex = html.indexOf(script);
+        const stylesheetIndex = html.search(/<link rel="stylesheet"/);
+        assert.ok(charsetIndex !== -1 && charsetIndex < scriptIndex, `${target}: script comes after <meta charset>`);
+        assert.ok(stylesheetIndex !== -1 && scriptIndex < stylesheetIndex, `${target}: script comes before the stylesheet`);
+
+        assert.ok(script.includes(`localStorage.getItem('preferredLanguage')!=='${otherLanguage}'`), `${target}: redirects only to the stored other language`);
+        assert.ok(script.includes(`/^https?:$/.test(location.protocol)?'${absoluteTarget}':'${fileTarget}'`), `${target}: absolute target ${absoluteTarget}, file target ${fileTarget}`);
+        assert.ok(script.includes('location.replace(t+location.search+location.hash)'), `${target}: keeps query and hash`);
+        assert.ok(/^<script>\(function\(\)\{try\{[\s\S]*\}catch\(e\)\{\}\}\)\(\);<\/script>$/.test(script), `${target}: wrapped in a function and try/catch`);
+
+        // A page in the stored language must not redirect: its own address is never a target.
+        const ownPath = language === 'de' ? `/de${pagePath}` : pagePath;
+        assert.equal(script.includes(`'${ownPath}'`), false, `${target}: never redirects to itself`);
+        assert.equal(script.includes(`'${language}'`), false, `${target}: never reacts to its own language`);
+    });
+});
+
+check('13. the privacy policy names both stored settings', () => {
+    assert.ok(translations.de.privacyStorage.includes('nur zwei Einstellungen') && translations.de.privacyStorage.includes('deine Sprachauswahl'), 'de privacyStorage');
+    assert.ok(translations.en.privacyStorage.includes('Only two settings') && translations.en.privacyStorage.includes('your language choice'), 'en privacyStorage');
+
+    ['en', 'de'].forEach((language) => {
+        const target = language === 'de' ? 'de/datenschutz.html' : 'datenschutz.html';
+        const paragraph = readPage(target).find((tag) => tag.attributes['data-i18n'] === 'privacyStorage');
+        assert.equal(paragraph.text, translations[language].privacyStorage, `${target}: privacyStorage text`);
+    });
+
+    const template = fs.readFileSync(path.join(projectRoot, 'datenschutz.html'), 'utf8');
+    assert.ok(template.includes(translations.de.privacyStorage), 'datenschutz.html placeholder matches the German text');
+});
+
 /*
  * Broken templates are tested on a temporary copy, never on the real files.
  * The build renders every page before it writes anything, so a copy without
@@ -355,6 +399,11 @@ check('11. the build stops on broken templates', () => {
         'tag inside a data-i18n element',
         ['index.html', 'data-i18n="heroEyebrow">Tatsiana Rukhlenko', 'data-i18n="heroEyebrow"><strong>Tatsiana</strong> Rukhlenko'],
         'contains a tag'
+    );
+    expectBuildFailure(
+        'no <meta charset> for the redirect script',
+        ['impressum.html', '<meta charset="UTF-8">', ''],
+        'no <meta charset'
     );
 });
 

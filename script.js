@@ -177,7 +177,7 @@ const translations = {
         privacyServerAnalytics: 'Ich nutze zusammengefasste Berichte von Cloudflare für eine Übersicht über Besuche, Seitenaufrufe und die Verteilung nach Ländern. Die Berichte beruhen auf den HTTP-Anfragen, die Cloudflare beim Ausliefern der Website verarbeitet. Die Auswertung benötigt kein Analyseskript im Browser und setzt keine Analyse-Cookies. Mein berechtigtes Interesse ist es, die Nutzung der Website in zusammengefasster Form zu verstehen und ihre Inhalte zu verbessern (Art. 6 Abs. 1 lit. f DSGVO).',
         privacyEmail: 'Wenn du mir eine E-Mail schreibst, verarbeite ich deine Angaben (zum Beispiel Name, E-Mail-Adresse und Inhalt der Nachricht), um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b DSGVO). Ich lösche diese Daten, sobald sie dafür nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen.',
         privacyCalendly: 'Für die Terminbuchung nutze ich Calendly (Calendly LLC, USA). Der Kalender wird erst geladen, wenn du auf „Kalender anzeigen“ klickst. Mit diesem Klick willigst du ein, dass Calendly Cookies setzt und Daten wie deine IP-Adresse und deine Buchungsangaben verarbeitet (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Dabei können Daten in die USA übermittelt werden; Calendly ist nach dem EU-US Data Privacy Framework zertifiziert. Du kannst deine Einwilligung jederzeit widerrufen, indem du auf „Kalender ausblenden und Auswahl vergessen“ klickst.',
-        privacyStorage: 'Im Speicher deines Browsers wird nur eine Einstellung abgelegt: deine Entscheidung zum Kalender. Diese Angabe bleibt auf deinem Gerät und wird nicht an mich gesendet.',
+        privacyStorage: 'Im Speicher deines Browsers werden nur zwei Einstellungen abgelegt: deine Sprachauswahl, wenn du die Sprache wechselst, und deine Entscheidung zum Kalender. Diese Angaben bleiben auf deinem Gerät und werden nicht an mich gesendet.',
         privacyRights: 'Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Eine Einwilligung kannst du jederzeit für die Zukunft widerrufen. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren.',
         footerTagline: 'Mobility & Fitness Coaching für mehr Bewegungsfreiheit im Alltag.',
         footerImpressum: 'Impressum',
@@ -363,7 +363,7 @@ const translations = {
         privacyServerAnalytics: 'I use Cloudflare’s aggregated reports to see visits, page views and how traffic is distributed across countries. The reports are based on the HTTP requests Cloudflare processes when serving the website. This reporting requires no analytics script in your browser and uses no analytics cookies. My legitimate interest is to understand overall website usage and improve its content (Art. 6(1)(f) GDPR).',
         privacyEmail: 'If you send me an email, I process your details (for example your name, email address, and the content of your message) to answer your request (Art. 6(1)(b) GDPR). I delete this data once it is no longer needed for that purpose and no legal retention obligations apply.',
         privacyCalendly: 'For booking appointments, I use Calendly (Calendly LLC, USA). The calendar only loads after you click “Show calendar”. With this click, you consent to Calendly setting cookies and processing data such as your IP address and your booking details (Art. 6(1)(a) GDPR, Section 25(1) TDDDG). Data may be transferred to the USA in the process; Calendly is certified under the EU-U.S. Data Privacy Framework. You can withdraw your consent at any time by clicking “Hide calendar and forget my choice”.',
-        privacyStorage: 'Only one setting is saved in your browser’s storage: your decision about the calendar. This information stays on your device and is not sent to me.',
+        privacyStorage: 'Only two settings are saved in your browser’s storage: your language choice, if you switch the language, and your decision about the calendar. This information stays on your device and is not sent to me.',
         privacyRights: 'You have the right to access, correction, deletion, restriction of processing, data portability, and objection. You can withdraw any consent at any time with effect for the future. You also have the right to lodge a complaint with a data protection supervisory authority.',
         footerTagline: 'Mobility & Fitness Coaching for more freedom of movement in everyday life.',
         footerImpressum: 'Imprint',
@@ -410,23 +410,42 @@ function initializePage() {
     const bookingSection = document.querySelector('#booking');
 
     /*
-        On a built page the address decides the language, so it is read from
-        <html lang>. The template always opens in English. The choice is not
-        stored anywhere.
+        The visitor's explicit language choice is kept in localStorage as
+        "preferredLanguage" ('en' or 'de'). It is written only when the visitor
+        clicks DE or EN. On a built page, a small script that build.js puts into
+        <head> reads it and opens the stored language version before the page
+        is shown. Storage may be blocked, so every access is wrapped in try/catch.
     */
-    let currentLanguage = defaultLanguage;
-    if (isBuiltPage && supportedLanguages.includes(document.documentElement.lang)) {
-        currentLanguage = document.documentElement.lang;
+    const languageStorageKey = 'preferredLanguage';
+
+    function readStoredLanguage() {
+        try {
+            const stored = localStorage.getItem(languageStorageKey);
+            return supportedLanguages.includes(stored) ? stored : null;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function storeLanguage(language) {
+        try {
+            localStorage.setItem(languageStorageKey, language);
+        } catch (error) {
+            // Storage is blocked: the choice simply is not remembered.
+        }
     }
 
     /*
-        Earlier versions saved the language choice as "preferredLanguage".
-        It is no longer used, so a value left from an old visit is removed.
+        On a built page the address decides the language, so it is read from
+        <html lang>. The template opens in the stored language, or in English.
     */
-    try {
-        localStorage.removeItem('preferredLanguage');
-    } catch (error) {
-        // Storage is blocked: there is nothing to clean up.
+    let currentLanguage = defaultLanguage;
+    if (isBuiltPage) {
+        if (supportedLanguages.includes(document.documentElement.lang)) {
+            currentLanguage = document.documentElement.lang;
+        }
+    } else {
+        currentLanguage = readStoredLanguage() || defaultLanguage;
     }
 
     function translatePage(language) {
@@ -545,25 +564,32 @@ function initializePage() {
     }
 
     /*
-        Built pages: DE/EN are ordinary links to the other language version.
-        Template: the links switch the language in place, without leaving the page.
+        Built pages: DE/EN are ordinary links to the other language version;
+        the click only stores the choice and the link opens as usual.
+        Template: the links store the choice and switch the language in place.
     */
-    if (!isBuiltPage) {
-        languageLinks.forEach((link) => {
-            link.addEventListener('click', (event) => {
+    languageLinks.forEach((link) => {
+        link.addEventListener('click', (event) => {
+            const language = link.dataset.langSwitch;
+            if (!supportedLanguages.includes(language)) {
+                return;
+            }
+            storeLanguage(language);
+            if (!isBuiltPage) {
                 event.preventDefault();
-                translatePage(link.dataset.langSwitch);
-            });
+                translatePage(language);
+            }
         });
-    }
+    });
 
     bookingLinks.forEach((link) => {
         link.addEventListener('click', scrollToBooking);
     });
 
-    // Built pages already contain the right text; the template is translated to English.
+    // Built pages already contain the right text; the template is translated
+    // to the stored language, or to English.
     if (!isBuiltPage) {
-        translatePage(defaultLanguage);
+        translatePage(currentLanguage);
     }
     initializeRevealAnimation();
     initializeMobileConversionBar();

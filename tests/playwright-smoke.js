@@ -1,3 +1,5 @@
+const fs = require('node:fs');
+const http = require('node:http');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
@@ -98,6 +100,8 @@ async function runSmokeTest() {
     expect(await heading(page) === 'Datenschutzerklärung', `Unexpected German privacy heading: "${await heading(page)}".`);
 
     // 5. Mobile booking bar on a phone-sized screen.
+    // The DE click above stored "de"; forget it so the English page stays put.
+    await page.evaluate(() => localStorage.removeItem('preferredLanguage'));
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(distUrl('index.html'));
 
@@ -125,15 +129,15 @@ async function runSmokeTest() {
     await page.locator('#booking').scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.body.classList.contains('booking-in-view'));
 
-    // 6. A language choice stored by an earlier version is removed on load.
+    // 6. Opened from disk, a stored language uses the relative file link.
     await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto(distUrl('index.html'));
     await page.evaluate(() => localStorage.setItem('preferredLanguage', 'de'));
-    await page.reload();
-    expect(await page.evaluate(() => localStorage.getItem('preferredLanguage')) === null, 'The old preferredLanguage value was not removed.');
-    expect(await page.evaluate(() => document.documentElement.lang) === 'en', 'The old preferredLanguage value changed the page language.');
+    await page.goto(distUrl('index.html'), { waitUntil: 'commit' });
+    await page.waitForURL(distUrl('de/index.html'));
+    expect(await page.evaluate(() => document.documentElement.lang) === 'de', 'file://: the stored German choice did not open de/index.html.');
 
-    // 8. Template mode: the root index.html switches language in place.
+    // 8. Template mode: the root index.html switches language in place and remembers it.
+    await page.evaluate(() => localStorage.removeItem('preferredLanguage'));
     const templatePage = templateUrl('index.html');
     await page.goto(templatePage);
     await page.waitForFunction(() => document.documentElement.lang === 'en');
@@ -143,16 +147,144 @@ async function runSmokeTest() {
     await page.waitForFunction(() => document.documentElement.lang === 'de');
     expect((await heading(page)).startsWith('Ein starker und beweglicher Körper'), `Template did not switch to German: "${await heading(page)}".`);
     expect(page.url() === templatePage, `Template switch changed the address to ${page.url()}.`);
+    expect(await storedLanguage(page) === 'de', 'Template: DE did not store the choice.');
+
+    // f. With "de" stored, the template opens in German; EN switches in place and stores "en".
+    await page.reload();
+    await page.waitForFunction(() => document.documentElement.lang === 'de');
+    expect((await heading(page)).startsWith('Ein starker und beweglicher Körper'), `Template ignored the stored German choice: "${await heading(page)}".`);
 
     await page.locator('[data-lang-switch="en"]').click();
     await page.waitForFunction(() => document.documentElement.lang === 'en');
     expect((await heading(page)).startsWith('Build a body'), 'Template did not switch back to English.');
+    expect(page.url() === templatePage, `Template switch changed the address to ${page.url()}.`);
+    expect(await storedLanguage(page) === 'en', 'Template: EN did not store the choice.');
+
+    // a.–e. The remembered language over HTTP, served like Cloudflare Pages.
+    const server = await startDistServer();
+    try {
+        await runHttpScenarios(browser, server.origin, watchConsole);
+    } finally {
+        await new Promise((resolve) => server.close(resolve));
+    }
 
     // 7. No console errors on any page opened above.
     expect(consoleErrors.length === 0, `Console errors:\n${consoleErrors.join('\n')}`);
 
     await browser.close();
     console.log('Playwright smoke test passed.');
+}
+
+async function storedLanguage(page) {
+    return page.evaluate(() => localStorage.getItem('preferredLanguage'));
+}
+
+/*
+ * A tiny static server for dist/ that answers like Cloudflare Pages:
+ * /x -> x.html, /dir/ -> dir/index.html, /x.html -> 308 to the clean address,
+ * and any unknown path -> the root index.html with status 200.
+ */
+const contentTypes = {
+    '.html': 'text/html; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+    '.js': 'text/javascript; charset=utf-8',
+    '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.webp': 'image/webp',
+    '.svg': 'image/svg+xml',
+    '.woff2': 'font/woff2',
+    '.woff': 'font/woff',
+    '.xml': 'application/xml',
+    '.txt': 'text/plain; charset=utf-8'
+};
+
+function isFile(filePath) {
+    return filePath.startsWith(distDir + path.sep) && fs.existsSync(filePath) && fs.statSync(filePath).isFile();
+}
+
+function startDistServer() {
+    const server = http.createServer((request, response) => {
+        const url = new URL(request.url, 'http://localhost');
+        let pathname;
+        try {
+            pathname = decodeURIComponent(url.pathname);
+        } catch (error) {
+            pathname = '/';
+        }
+
+        if (pathname.endsWith('.html') && isFile(path.join(distDir, pathname))) {
+            const clean = pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+            response.writeHead(308, { Location: clean + url.search });
+            response.end();
+            return;
+        }
+
+        const candidates = pathname.endsWith('/')
+            ? [path.join(distDir, pathname, 'index.html')]
+            : [path.join(distDir, pathname), path.join(distDir, `${pathname}.html`)];
+        const file = candidates.find(isFile) || path.join(distDir, 'index.html');
+
+        response.writeHead(200, { 'Content-Type': contentTypes[path.extname(file)] || 'application/octet-stream' });
+        fs.createReadStream(file).pipe(response);
+    });
+
+    return new Promise((resolve) => {
+        server.listen(0, '127.0.0.1', () => {
+            server.origin = `http://127.0.0.1:${server.address().port}`;
+            resolve(server);
+        });
+    });
+}
+
+// Opens a URL that may redirect at once, and waits until the expected address has loaded.
+async function openAndExpect(page, url, expectedUrl) {
+    await page.goto(url, { waitUntil: 'commit' });
+    await page.waitForURL(expectedUrl, { waitUntil: 'load' });
+    // Give a looping redirect a chance to show itself.
+    await page.waitForTimeout(300);
+    expect(page.url() === expectedUrl, `${url}: expected to end on ${expectedUrl}, ended on ${page.url()}.`);
+}
+
+async function runHttpScenarios(browser, origin, watchConsole) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    watchConsole(page);
+
+    try {
+        // a. A first-time visitor gets exactly the address they asked for, and nothing is stored.
+        await openAndExpect(page, `${origin}/`, `${origin}/`);
+        expect(await page.evaluate(() => document.documentElement.lang) === 'en', 'http: / should be English.');
+        await openAndExpect(page, `${origin}/de/`, `${origin}/de/`);
+        expect(await page.evaluate(() => document.documentElement.lang) === 'de', 'http: /de/ should be German.');
+        expect(await page.evaluate(() => localStorage.length) === 0, 'http: a first visit must not write to storage.');
+
+        // b. DE on / opens the German page and stores the choice.
+        await openAndExpect(page, `${origin}/`, `${origin}/`);
+        await Promise.all([page.waitForURL(`${origin}/de/`), page.locator('[data-lang-switch="de"]').click()]);
+        expect(await page.evaluate(() => document.documentElement.lang) === 'de', 'http: DE did not open the German page.');
+        expect(await storedLanguage(page) === 'de', 'http: DE did not store the choice.');
+
+        // c. Return visits open the German version of the same page, keeping query and hash.
+        await openAndExpect(page, `${origin}/`, `${origin}/de/`);
+        expect((await heading(page)).startsWith('Ein starker und beweglicher Körper'), 'http: / did not show the German page.');
+        await openAndExpect(page, `${origin}/impressum`, `${origin}/de/impressum`);
+        expect(await heading(page) === 'Impressum', 'http: /impressum did not open the German Impressum.');
+        await openAndExpect(page, `${origin}/?x=1#booking`, `${origin}/de/?x=1#booking`);
+
+        // d. An unknown deep path (served as the root index.html) ends on /de/, without a loop.
+        await openAndExpect(page, `${origin}/foo/bar`, `${origin}/de/`);
+        expect(await page.evaluate(() => document.documentElement.lang) === 'de', 'http: /foo/bar did not end on the German page.');
+
+        // e. EN on /de/ opens the English page and stores "en"; German addresses then open in English.
+        await Promise.all([page.waitForURL(`${origin}/`), page.locator('[data-lang-switch="en"]').click()]);
+        expect(await page.evaluate(() => document.documentElement.lang) === 'en', 'http: EN did not open the English page.');
+        expect(await storedLanguage(page) === 'en', 'http: EN did not store the choice.');
+        await openAndExpect(page, `${origin}/de/datenschutz`, `${origin}/datenschutz`);
+        expect(await heading(page) === 'Privacy Policy', `http: /de/datenschutz did not open the English privacy page: "${await heading(page)}".`);
+    } finally {
+        await context.close();
+    }
 }
 
 runSmokeTest().catch((error) => {

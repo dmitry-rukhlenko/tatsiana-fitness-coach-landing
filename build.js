@@ -101,6 +101,31 @@ function rewriteLink(value, language, hashes) {
     return language === 'de' ? `../${result}` : result;
 }
 
+/*
+    The tiny script that build.js puts into <head> of every page, right after
+    <meta charset>, before the stylesheet. If the visitor has chosen the other
+    language earlier (localStorage "preferredLanguage", written only by a click
+    on DE/EN), it opens the same page in that language before anything is shown.
+    No stored value, or the page's own language, means no redirect, so first-time
+    visitors and search engines always get the page they asked for.
+
+    Over http(s) the target is the absolute public path. A relative one would
+    loop: Cloudflare Pages answers an unknown path such as /foo/bar with the
+    root index.html, and "de/index.html" from there is /foo/de/index.html,
+    which again is the root index.html. Opened from disk (file://), the page
+    uses the same relative file link as its language switcher.
+*/
+function languageRedirectScript(page, language) {
+    const otherLanguage = language === 'en' ? 'de' : 'en';
+    const publicPath = otherLanguage === 'de' ? `/de${page.url}` : page.url;
+    const filePath = otherLanguage === 'de' ? `de/${page.file}` : `../${page.file}`;
+    return '<script>(function(){try{'
+        + `if(localStorage.getItem('preferredLanguage')!=='${otherLanguage}')return;`
+        + `var t=/^https?:$/.test(location.protocol)?'${publicPath}':'${filePath}';`
+        + 'location.replace(t+location.search+location.hash);'
+        + '}catch(e){}})();</script>';
+}
+
 function translationFor(dictionary, key, language, templateName) {
     if (!Object.prototype.hasOwnProperty.call(dictionary, key)) {
         throw new Error(`${templateName}: key "${key}" is missing in the "${language}" dictionary of script.js.`);
@@ -115,6 +140,7 @@ function renderPage(template, page, language, translations, hashes) {
     let output = '';
     let position = 0;
     let match;
+    let hasRedirectScript = false;
 
     while ((match = tagPattern.exec(template)) !== null) {
         output += template.slice(position, match.index);
@@ -178,6 +204,12 @@ function renderPage(template, page, language, translations, hashes) {
 
         output += `<${match[1]}${attributes}>`;
 
+        if (tag === 'meta' && getAttribute(attributes, 'charset') !== null) {
+            const indent = template.slice(template.lastIndexOf('\n', match.index) + 1, match.index);
+            output += `\n${indent}${languageRedirectScript(page, language)}`;
+            hasRedirectScript = true;
+        }
+
         if (tag === 'link' && getAttribute(attributes, 'rel') === 'canonical' && page.hreflang) {
             const indent = template.slice(template.lastIndexOf('\n', match.index) + 1, match.index);
             ['en', 'de'].forEach((hreflang) => {
@@ -198,6 +230,10 @@ function renderPage(template, page, language, translations, hashes) {
             position = contentEnd;
             tagPattern.lastIndex = contentEnd;
         }
+    }
+
+    if (!hasRedirectScript) {
+        throw new Error(`${page.file}: no <meta charset="..."> found in <head>; the language redirect script goes right after it.`);
     }
 
     return output + template.slice(position);
