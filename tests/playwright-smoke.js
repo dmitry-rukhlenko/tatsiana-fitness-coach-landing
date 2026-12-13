@@ -8,10 +8,6 @@ const { chromium } = require('playwright');
 const projectRoot = path.resolve(__dirname, '..');
 const distDir = path.join(projectRoot, 'dist');
 
-function distUrl(file) {
-    return pathToFileURL(path.join(distDir, file)).href;
-}
-
 function templateUrl(file) {
     return pathToFileURL(path.join(projectRoot, file)).href;
 }
@@ -29,19 +25,21 @@ async function heading(page) {
 async function runSmokeTest() {
     /*
      * This is a small visual smoke test, not a full test suite.
-     * It builds the site, opens the built pages from dist/ and the raw
-     * template from the project root, and checks the language versions,
-     * the switcher, the mobile booking bar and the browser console.
+     * It builds the site, serves dist/ the way Cloudflare Pages does, opens the
+     * raw template from the project root, and checks the language versions, the
+     * switcher, the 404 pages, narrow screens, the mobile booking bar and the
+     * browser console. It uses the installed Google Chrome.
      */
     const build = spawnSync(process.execPath, [path.join(projectRoot, 'build.js')], { encoding: 'utf8' });
     expect(build.status === 0, `build.js failed:\n${build.stderr}`);
 
-    const browser = await chromium.launch({ headless: true });
+    const browser = await chromium.launch({ channel: 'chrome', headless: true });
     const consoleErrors = [];
 
     function watchConsole(page) {
         page.on('console', (message) => {
-            if (message.type() === 'error') {
+            // Chrome reports the 404 status of the deliberately missing pages.
+            if (message.type() === 'error' && !message.location().url.includes('/missing')) {
                 consoleErrors.push(`${page.url()}: ${message.text()}`);
             }
         });
@@ -50,12 +48,15 @@ async function runSmokeTest() {
         });
     }
 
+    const server = await startDistServer();
+    const origin = server.origin;
+
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     watchConsole(page);
 
     // 1. The English home page is complete in the built HTML.
-    await page.goto(distUrl('index.html'));
-    expect(await page.evaluate(() => document.documentElement.lang) === 'en', 'dist/index.html should be lang="en".');
+    await page.goto(`${origin}/`);
+    expect(await page.evaluate(() => document.documentElement.lang) === 'en', '/ should be lang="en".');
     expect((await heading(page)).startsWith('Build a body'), `Unexpected English heading: "${await heading(page)}".`);
 
     const sections = ['#for-you', '#start', '#everyday', '#services', '#process', '#about', '#faq', '#booking'];
@@ -70,40 +71,45 @@ async function runSmokeTest() {
     expect(trackingScripts === 0, `Expected no tracking scripts, found ${trackingScripts}.`);
 
     // 2. DE opens the German page, EN leads back.
-    await Promise.all([page.waitForURL(distUrl('de/index.html')), page.locator('[data-lang-switch="de"]').click()]);
-    expect(await page.evaluate(() => document.documentElement.lang) === 'de', 'dist/de/index.html should be lang="de".');
+    await Promise.all([page.waitForURL(`${origin}/de/`), page.locator('[data-lang-switch="de"]').click()]);
+    expect(await page.evaluate(() => document.documentElement.lang) === 'de', '/de/ should be lang="de".');
     expect((await heading(page)).startsWith('Ein starker und beweglicher Körper'), `Unexpected German heading: "${await heading(page)}".`);
 
-    await Promise.all([page.waitForURL(distUrl('index.html')), page.locator('[data-lang-switch="en"]').click()]);
+    await Promise.all([page.waitForURL(`${origin}/`), page.locator('[data-lang-switch="en"]').click()]);
     expect((await heading(page)).startsWith('Build a body'), 'EN did not lead back to the English page.');
 
     // 3. Both languages are readable without JavaScript.
     const noScriptContext = await browser.newContext({ javaScriptEnabled: false });
     const noScriptPage = await noScriptContext.newPage();
-    await noScriptPage.goto(distUrl('de/index.html'));
+    await noScriptPage.goto(`${origin}/de/`);
     expect((await heading(noScriptPage)).startsWith('Ein starker und beweglicher Körper'), 'German page needs JavaScript for its heading.');
-    await noScriptPage.goto(distUrl('index.html'));
+    await noScriptPage.goto(`${origin}/`);
     expect((await heading(noScriptPage)).startsWith('Build a body'), 'English page needs JavaScript for its heading.');
     await noScriptContext.close();
 
     // 4. Legal pages switch language, and links stay inside the language.
-    await page.goto(distUrl('impressum.html'));
+    await page.goto(`${origin}/impressum`);
     expect(await heading(page) === 'Imprint', `Unexpected English Impressum heading: "${await heading(page)}".`);
 
-    await Promise.all([page.waitForURL(distUrl('de/impressum.html')), page.locator('[data-lang-switch="de"]').click()]);
+    await Promise.all([page.waitForURL(`${origin}/de/impressum`), page.locator('[data-lang-switch="de"]').click()]);
     expect(await heading(page) === 'Impressum', `Unexpected German Impressum heading: "${await heading(page)}".`);
 
-    await Promise.all([page.waitForURL(distUrl('de/index.html')), page.locator('.legal-page-actions a[href="index.html"]').click()]);
+    await Promise.all([page.waitForURL(`${origin}/de/`), page.locator('.legal-page-actions a[href="/de/"]').click()]);
     expect(await page.evaluate(() => document.documentElement.lang) === 'de', 'The German Impressum should link to the German home page.');
 
-    await page.goto(distUrl('de/datenschutz.html'));
+    await page.goto(`${origin}/de/datenschutz`);
     expect(await heading(page) === 'Datenschutzerklärung', `Unexpected German privacy heading: "${await heading(page)}".`);
 
     // 5. Mobile booking bar on a phone-sized screen.
     // The DE click above stored "de"; forget it so the English page stays put.
     await page.evaluate(() => localStorage.removeItem('preferredLanguage'));
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(distUrl('index.html'));
+    await page.goto(`${origin}/`);
+
+    // The browser takes a WebP copy of the hero photo, not the JPEG.
+    await page.waitForFunction(() => document.querySelector('.hero-media img').complete);
+    const heroSource = await page.locator('.hero-media img').evaluate((image) => image.currentSrc);
+    expect(/tatsiana-mobility\.[0-9a-f]{8}-\d+\.webp$/.test(heroSource), `Expected a WebP hero photo, found ${heroSource}.`);
 
     const mobileConversionBar = page.locator('.mobile-conversion-bar');
     const mobileBarState = await mobileConversionBar.evaluate((element) => {
@@ -129,15 +135,23 @@ async function runSmokeTest() {
     await page.locator('#booking').scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.body.classList.contains('booking-in-view'));
 
-    // 6. Opened from disk, a stored language uses the relative file link.
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.evaluate(() => localStorage.setItem('preferredLanguage', 'de'));
-    await page.goto(distUrl('index.html'), { waitUntil: 'commit' });
-    await page.waitForURL(distUrl('de/index.html'));
-    expect(await page.evaluate(() => document.documentElement.lang) === 'de', 'file://: the stored German choice did not open de/index.html.');
+    // 6. Narrow screens: nothing sticks out to the right, in both languages.
+    for (const width of [320, 390]) {
+        await page.setViewportSize({ width, height: 800 });
+        for (const address of ['/', '/de/', '/impressum', '/de/impressum', '/missing', '/de/missing']) {
+            await page.goto(`${origin}${address}`);
+            const outside = await page.evaluate(() => [...document.querySelectorAll('h1, h2, h3, p, .button, .language-switcher, picture > img')]
+                // The tilted phone and the enlarged portrait are clipped by their frames.
+                .filter((element) => !element.closest('.phone-3d, .about-portrait'))
+                .filter((element) => element.getBoundingClientRect().right > document.documentElement.clientWidth + 1)
+                .map((element) => `${element.tagName} ${element.className} ${element.textContent.trim().slice(0, 40)}`));
+            expect(outside.length === 0, `${address} at ${width}px sticks out: ${outside.join(' | ')}`);
+        }
+    }
+    await page.evaluate(() => localStorage.removeItem('preferredLanguage'));
 
     // 8. Template mode: the root index.html switches language in place and remembers it.
-    await page.evaluate(() => localStorage.removeItem('preferredLanguage'));
+    await page.setViewportSize({ width: 1280, height: 900 });
     const templatePage = templateUrl('index.html');
     await page.goto(templatePage);
     await page.waitForFunction(() => document.documentElement.lang === 'en');
@@ -160,10 +174,9 @@ async function runSmokeTest() {
     expect(page.url() === templatePage, `Template switch changed the address to ${page.url()}.`);
     expect(await storedLanguage(page) === 'en', 'Template: EN did not store the choice.');
 
-    // a.–e. The remembered language over HTTP, served like Cloudflare Pages.
-    const server = await startDistServer();
+    // a.–e. The remembered language, on a fresh visitor.
     try {
-        await runHttpScenarios(browser, server.origin, watchConsole);
+        await runHttpScenarios(browser, origin, watchConsole);
     } finally {
         await new Promise((resolve) => server.close(resolve));
     }
@@ -182,7 +195,7 @@ async function storedLanguage(page) {
 /*
  * A tiny static server for dist/ that answers like Cloudflare Pages:
  * /x -> x.html, /dir/ -> dir/index.html, /x.html -> 308 to the clean address,
- * and any unknown path -> the root index.html with status 200.
+ * and any unknown path -> the nearest 404.html with status 404.
  */
 const contentTypes = {
     '.html': 'text/html; charset=utf-8',
@@ -201,6 +214,19 @@ const contentTypes = {
 
 function isFile(filePath) {
     return filePath.startsWith(distDir + path.sep) && fs.existsSync(filePath) && fs.statSync(filePath).isFile();
+}
+
+// The 404.html of the deepest folder of the address that has one.
+function notFoundPage(pathname) {
+    let folder = path.join(distDir, pathname);
+    while (folder.startsWith(distDir)) {
+        const candidate = path.join(folder, '404.html');
+        if (isFile(candidate)) {
+            return candidate;
+        }
+        folder = path.dirname(folder);
+    }
+    return path.join(distDir, '404.html');
 }
 
 function startDistServer() {
@@ -223,9 +249,10 @@ function startDistServer() {
         const candidates = pathname.endsWith('/')
             ? [path.join(distDir, pathname, 'index.html')]
             : [path.join(distDir, pathname), path.join(distDir, `${pathname}.html`)];
-        const file = candidates.find(isFile) || path.join(distDir, 'index.html');
+        const found = candidates.find(isFile);
+        const file = found || notFoundPage(pathname);
 
-        response.writeHead(200, { 'Content-Type': contentTypes[path.extname(file)] || 'application/octet-stream' });
+        response.writeHead(found ? 200 : 404, { 'Content-Type': contentTypes[path.extname(file)] || 'application/octet-stream' });
         fs.createReadStream(file).pipe(response);
     });
 
@@ -272,9 +299,21 @@ async function runHttpScenarios(browser, origin, watchConsole) {
         expect(await heading(page) === 'Impressum', 'http: /impressum did not open the German Impressum.');
         await openAndExpect(page, `${origin}/?x=1#booking`, `${origin}/de/?x=1#booking`);
 
-        // d. An unknown deep path (served as the root index.html) ends on /de/, without a loop.
-        await openAndExpect(page, `${origin}/foo/bar`, `${origin}/de/`);
-        expect(await page.evaluate(() => document.documentElement.lang) === 'de', 'http: /foo/bar did not end on the German page.');
+        // d. Unknown addresses answer 404 in the language of their folder and do not redirect.
+        for (const [address, lang, title] of [
+            ['/missing/deep/path', 'en', 'This page does not exist.'],
+            ['/de/missing', 'de', 'Diese Seite gibt es nicht.']
+        ]) {
+            const response = await page.goto(`${origin}${address}`);
+            expect(response.status() === 404, `http: ${address} answered ${response.status()}.`);
+            expect(page.url() === `${origin}${address}`, `http: ${address} moved to ${page.url()}.`);
+            expect(await page.evaluate(() => document.documentElement.lang) === lang, `http: ${address} is not "${lang}".`);
+            expect(await heading(page) === title, `http: ${address} shows "${await heading(page)}".`);
+            // Its files load from the site root, at any depth.
+            const styled = await page.evaluate(() => getComputedStyle(document.body).fontFamily.includes('Philosopher'));
+            expect(styled, `http: ${address} is missing its styles.`);
+        }
+        await Promise.all([page.waitForURL(`${origin}/de/`), page.locator('.legal-page-actions a').click()]);
 
         // e. EN on /de/ opens the English page and stores "en"; German addresses then open in English.
         await Promise.all([page.waitForURL(`${origin}/`), page.locator('[data-lang-switch="en"]').click()]);

@@ -19,11 +19,17 @@ const siteOrigin = 'https://tatsi-in-motion.com';
 const languages = ['en', 'de'];
 
 // English lives at the root, German under de/. `url` is the clean public address.
+// Cloudflare Pages answers an unknown address with the nearest 404.html and
+// status 404. Without a top-level 404.html it would send the home page instead.
 const pages = [
-    { file: 'index.html', url: '/', hreflang: true },
+    { file: 'index.html', url: '/', home: true },
     { file: 'impressum.html', url: '/impressum' },
-    { file: 'datenschutz.html', url: '/datenschutz' }
+    { file: 'datenschutz.html', url: '/datenschutz' },
+    { file: '404.html', url: '/404', notFound: true }
 ];
+
+const homePage = pages.find((page) => page.home);
+const ogLocales = { en: 'en_US', de: 'de_DE' };
 
 // Copied as they are. Folders are copied whole.
 const staticFiles = ['style.css', 'script.js', 'robots.txt', 'sitemap.xml'];
@@ -67,63 +73,128 @@ function removeAttribute(attributes, name) {
     return attributes.replace(attributePattern(name), '');
 }
 
+function publicPath(page, language) {
+    return language === 'de' ? `/de${page.url}` : page.url;
+}
+
 function publicUrl(page, language) {
-    return siteOrigin + (language === 'de' ? `/de${page.url}` : page.url);
+    return siteOrigin + publicPath(page, language);
 }
 
 function fileHash(filePath) {
     return crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex').slice(0, 12);
 }
 
+// The part of a WebP copy's name that ties it to one version of its JPEG.
+function photoHash(filePath) {
+    return fileHash(filePath).slice(0, 8);
+}
+
 /*
-    Rewrites a local link for the page's language:
+    Finds the WebP copies that tools/make-webp.js wrote for the current JPEGs:
+    images/<name>.<hash>-<width>.webp. Copies of a replaced photo do not match.
+*/
+function findWebpCopies(rootDir) {
+    const imagesDir = path.join(rootDir, 'images');
+    const copies = {};
+    if (!fs.existsSync(imagesDir)) {
+        return copies;
+    }
+
+    const files = fs.readdirSync(imagesDir);
+    files.filter((file) => file.endsWith('.jpg')).forEach((file) => {
+        const name = file.slice(0, -'.jpg'.length);
+        const prefix = `${name}.${photoHash(path.join(imagesDir, file))}-`;
+        const found = files
+            .filter((copy) => copy.startsWith(prefix) && copy.endsWith('.webp'))
+            .map((copy) => ({ file: `images/${copy}`, width: Number(copy.slice(prefix.length, -'.webp'.length)) }))
+            .sort((a, b) => a.width - b.width);
+        if (found.length) {
+            copies[`images/${file}`] = found;
+        }
+    });
+
+    return copies;
+}
+
+/*
+    Rewrites a local link for the page it is on:
+    - links between pages become the clean public address of the same language
+      (impressum.html -> /impressum or /de/impressum), so nothing redirects;
     - style.css and script.js get ?v=<hash> so browsers fetch new versions;
     - in de/ pages, files outside de/ (style.css, script.js, images/...) get ../;
-    - links between pages, #anchors and absolute addresses stay as they are,
-      so page links lead to the page of the same language.
+    - a 404 page answers at any depth, so its files start at the site root;
+    - #anchors and absolute addresses stay as they are.
 */
-function rewriteLink(value, language, hashes) {
+function rewriteLink(value, page, language, hashes) {
     if (value === '' || value.startsWith('#') || value.startsWith('/') || /^[a-z][a-z0-9+.-]*:/i.test(value)) {
         return value;
     }
 
     const file = value.split(/[?#]/)[0];
 
-    if (pages.some((page) => page.file === file)) {
-        return value;
+    const linkedPage = pages.find((entry) => entry.file === file);
+    if (linkedPage) {
+        return publicPath(linkedPage, language) + value.slice(file.length);
     }
 
-    let result = value;
-    if (hashes[file]) {
-        result = `${file}?v=${hashes[file]}`;
+    const result = hashes[file] ? `${file}?v=${hashes[file]}` : value;
+    if (page.notFound) {
+        return `/${result}`;
     }
 
     return language === 'de' ? `../${result}` : result;
 }
 
 /*
-    The tiny script that build.js puts into <head> of every page, right after
-    <meta charset>, before the stylesheet. If the visitor has chosen the other
-    language earlier (localStorage "preferredLanguage", written only by a click
-    on DE/EN), it opens the same page in that language before anything is shown.
-    No stored value, or the page's own language, means no redirect, so first-time
-    visitors and search engines always get the page they asked for.
+    The tiny script that build.js puts into <head> of every page except 404,
+    right after <meta charset>, before the stylesheet. If the visitor has chosen
+    the other language earlier (localStorage "preferredLanguage", written only by
+    a click on DE/EN), it opens the same page in that language before anything is
+    shown. No stored value, or the page's own language, means no redirect, so
+    first-time visitors and search engines always get the page they asked for.
 
-    Over http(s) the target is the absolute public path. A relative one would
-    loop: Cloudflare Pages answers an unknown path such as /foo/bar with the
-    root index.html, and "de/index.html" from there is /foo/de/index.html,
-    which again is the root index.html. Opened from disk (file://), the page
-    uses the same relative file link as its language switcher.
+    The target is the clean public address, which only a web server can answer,
+    so a built page opened from disk (file://) stays where it is.
 */
 function languageRedirectScript(page, language) {
     const otherLanguage = language === 'en' ? 'de' : 'en';
-    const publicPath = otherLanguage === 'de' ? `/de${page.url}` : page.url;
-    const filePath = otherLanguage === 'de' ? `de/${page.file}` : `../${page.file}`;
     return '<script>(function(){try{'
-        + `if(localStorage.getItem('preferredLanguage')!=='${otherLanguage}')return;`
-        + `var t=/^https?:$/.test(location.protocol)?'${publicPath}':'${filePath}';`
-        + 'location.replace(t+location.search+location.hash);'
+        + `if(localStorage.getItem('preferredLanguage')!=='${otherLanguage}'||!/^https?:$/.test(location.protocol))return;`
+        + `location.replace('${publicPath(page, otherLanguage)}'+location.search+location.hash);`
         + '}catch(e){}})();</script>';
+}
+
+/*
+    Facts about the site and the trainer for search engines. Add only what the
+    page itself shows: no ratings, prices or address.
+*/
+function structuredData(page, language, dictionary) {
+    const url = publicUrl(page, language);
+    const data = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'WebSite',
+                '@id': `${url}#website`,
+                name: 'Tatsi in motion',
+                url,
+                inLanguage: language
+            },
+            {
+                '@type': 'Person',
+                '@id': `${siteOrigin}/#tatsiana`,
+                name: 'Tatsiana Rukhlenko',
+                jobTitle: translationFor(dictionary, 'structuredDataJobTitle', language, page.file),
+                image: `${siteOrigin}/images/tatsiana-hero.jpg`,
+                sameAs: ['https://www.instagram.com/tatsi_in_motion/'],
+                knowsLanguage: ['de', 'en']
+            }
+        ]
+    };
+
+    // "<" is escaped so no text can close the script element early.
+    return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 }
 
 function translationFor(dictionary, key, language, templateName) {
@@ -133,7 +204,7 @@ function translationFor(dictionary, key, language, templateName) {
     return dictionary[key];
 }
 
-function renderPage(template, page, language, translations, hashes) {
+function renderPage(template, page, language, translations, hashes, webpCopies) {
     const dictionary = translations[language];
     const otherLanguage = language === 'en' ? 'de' : 'en';
     const tagPattern = /<!--[\s\S]*?-->|<([a-zA-Z][a-zA-Z0-9-]*)((?:\s[^>]*)?)>/g;
@@ -154,6 +225,7 @@ function renderPage(template, page, language, translations, hashes) {
 
         const tag = match[1].toLowerCase();
         let attributes = match[2];
+        const templateSource = getAttribute(attributes, 'src');
 
         if (tag === 'html') {
             attributes = setAttribute(attributes, 'lang', language);
@@ -169,6 +241,14 @@ function renderPage(template, page, language, translations, hashes) {
             attributes = setAttribute(attributes, 'content', publicUrl(page, language));
         }
 
+        if (tag === 'meta' && getAttribute(attributes, 'property') === 'og:locale') {
+            attributes = setAttribute(attributes, 'content', ogLocales[language]);
+        }
+
+        if (tag === 'meta' && getAttribute(attributes, 'property') === 'og:locale:alternate') {
+            attributes = setAttribute(attributes, 'content', ogLocales[otherLanguage]);
+        }
+
         Object.entries(attributeKeys).forEach(([dataAttribute, target]) => {
             const key = getAttribute(attributes, dataAttribute);
             if (key !== null) {
@@ -180,10 +260,8 @@ function renderPage(template, page, language, translations, hashes) {
         const switchLanguage = getAttribute(attributes, 'data-lang-switch');
         if (switchLanguage !== null) {
             const isActive = switchLanguage === language;
-            let href = page.file;
-            if (!isActive) {
-                href = otherLanguage === 'de' ? `de/${page.file}` : `../${page.file}`;
-            }
+            // An unknown address has no other version: the 404 page offers the home pages.
+            const href = publicPath(page.notFound ? homePage : page, switchLanguage);
             const classes = (getAttribute(attributes, 'class') || '').split(/\s+/).filter((name) => name && name !== 'is-active');
             if (isActive) {
                 classes.push('is-active');
@@ -197,25 +275,38 @@ function renderPage(template, page, language, translations, hashes) {
             ['href', 'src'].forEach((name) => {
                 const value = getAttribute(attributes, name);
                 if (value !== null) {
-                    attributes = setAttribute(attributes, name, rewriteLink(value, language, hashes));
+                    attributes = setAttribute(attributes, name, rewriteLink(value, page, language, hashes));
                 }
             });
         }
 
-        output += `<${match[1]}${attributes}>`;
+        // <img data-webp-sizes="..."> also offers the WebP copies of its photo; the JPEG stays the fallback.
+        const sizes = getAttribute(attributes, 'data-webp-sizes');
+        const copies = sizes === null ? undefined : webpCopies[templateSource];
+        attributes = removeAttribute(attributes, 'data-webp-sizes');
 
-        if (tag === 'meta' && getAttribute(attributes, 'charset') !== null) {
+        if (copies) {
+            const srcset = copies
+                .map((copy) => `${rewriteLink(copy.file, page, language, hashes)} ${copy.width}w`)
+                .join(', ');
+            output += `<picture><source type="image/webp" srcset="${srcset}" sizes="${sizes}"><${match[1]}${attributes}></picture>`;
+        } else {
+            output += `<${match[1]}${attributes}>`;
+        }
+
+        if (tag === 'meta' && getAttribute(attributes, 'charset') !== null && !page.notFound) {
             const indent = template.slice(template.lastIndexOf('\n', match.index) + 1, match.index);
             output += `\n${indent}${languageRedirectScript(page, language)}`;
             hasRedirectScript = true;
         }
 
-        if (tag === 'link' && getAttribute(attributes, 'rel') === 'canonical' && page.hreflang) {
+        if (tag === 'link' && getAttribute(attributes, 'rel') === 'canonical' && page.home) {
             const indent = template.slice(template.lastIndexOf('\n', match.index) + 1, match.index);
             ['en', 'de'].forEach((hreflang) => {
                 output += `\n${indent}<link rel="alternate" hreflang="${hreflang}" href="${publicUrl(page, hreflang)}">`;
             });
             output += `\n${indent}<link rel="alternate" hreflang="x-default" href="${publicUrl(page, 'en')}">`;
+            output += `\n${indent}${structuredData(page, language, dictionary)}`;
         }
 
         const key = getAttribute(attributes, 'data-i18n');
@@ -232,7 +323,7 @@ function renderPage(template, page, language, translations, hashes) {
         }
     }
 
-    if (!hasRedirectScript) {
+    if (!hasRedirectScript && !page.notFound) {
         throw new Error(`${page.file}: no <meta charset="..."> found in <head>; the language redirect script goes right after it.`);
     }
 
@@ -260,13 +351,15 @@ function build(rootDir = __dirname) {
         'script.js': fileHash(scriptPath)
     };
 
+    const webpCopies = findWebpCopies(rootDir);
+
     // Render everything first: a broken template stops the build before dist/ is touched.
     const outputs = [];
     pages.forEach((page) => {
         const template = fs.readFileSync(path.join(rootDir, page.file), 'utf8');
         languages.forEach((language) => {
             const target = language === 'de' ? path.join('de', page.file) : page.file;
-            outputs.push({ target, html: renderPage(template, page, language, translations, hashes) });
+            outputs.push({ target, html: renderPage(template, page, language, translations, hashes, webpCopies) });
         });
     });
 
@@ -291,7 +384,7 @@ function build(rootDir = __dirname) {
     return { distDir, pages: outputs.map((output) => output.target) };
 }
 
-module.exports = { build };
+module.exports = { build, photoHash };
 
 if (require.main === module) {
     try {

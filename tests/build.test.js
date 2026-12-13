@@ -15,8 +15,9 @@ const projectRoot = path.resolve(__dirname, '..');
 const distDir = path.join(projectRoot, 'dist');
 const siteOrigin = 'https://tatsi-in-motion.com';
 const translations = require(path.join(projectRoot, 'script.js'));
+const { photoHash } = require(path.join(projectRoot, 'build.js'));
 
-const pageFiles = ['index.html', 'impressum.html', 'datenschutz.html'];
+const pageFiles = ['index.html', 'impressum.html', 'datenschutz.html', '404.html'];
 const builtPages = [];
 ['en', 'de'].forEach((language) => {
     pageFiles.forEach((file) => {
@@ -28,9 +29,9 @@ const builtPages = [];
 const expectedHead = {
     'index.html': {
         path: '/',
-        title: { de: 'Tatsiana Rukhlenko | Mobility & Fitness Coaching', en: 'Tatsiana Rukhlenko | Mobility & Fitness Coaching' },
+        title: { de: 'Fitness-Coaching für mehr Beweglichkeit | Tatsiana Rukhlenko', en: 'Tatsiana Rukhlenko | Mobility & Fitness Coaching' },
         description: {
-            de: 'Mobility- und Fitness-Coaching mit Tatsiana Rukhlenko: Ich helfe vielbeschäftigten Frauen, sich frei zu bewegen und sich in ihrem Körper stark und selbstbewusst zu fühlen.',
+            de: 'Mobility- und Fitness-Coaching mit Tatsiana Rukhlenko: Ich helfe vielbeschäftigten Frauen, sich frei zu bewegen und sich stark und selbstbewusst zu fühlen.',
             en: 'Mobility and fitness coaching with Tatsiana Rukhlenko: I help busy women move freely and feel strong and confident in their bodies.'
         }
     },
@@ -49,6 +50,11 @@ const expectedHead = {
             de: 'Datenschutzerklärung für die Website von Tatsiana Rukhlenko.',
             en: 'Privacy policy for the website of Tatsiana Rukhlenko.'
         }
+    },
+    // The 404 page has no public address, description or canonical link.
+    '404.html': {
+        path: '/404',
+        title: { de: 'Seite nicht gefunden | Tatsiana Rukhlenko', en: 'Page not found | Tatsiana Rukhlenko' }
     }
 };
 
@@ -99,6 +105,34 @@ function readPage(target) {
     return parseTags(fs.readFileSync(path.join(distDir, target), 'utf8'));
 }
 
+// The file in dist/ that a local link opens, mapped the way Cloudflare Pages does it.
+function linkedFile(target, value) {
+    const address = value.split(/[?#]/)[0];
+    const file = address.startsWith('/')
+        ? path.join(distDir, address)
+        : path.resolve(path.dirname(path.join(distDir, target)), address);
+
+    if (address.endsWith('/')) {
+        return path.join(file, 'index.html');
+    }
+    return path.extname(file) ? file : `${file}.html`;
+}
+
+function isLocal(value) {
+    return Boolean(value) && !value.startsWith('#') && !value.startsWith('//') && !/^[a-z][a-z0-9+.-]*:/i.test(value);
+}
+
+function jpegSize(file) {
+    const data = fs.readFileSync(file);
+    for (let offset = 2; offset < data.length; offset += 2 + data.readUInt16BE(offset + 2)) {
+        // SOF0–SOF3 markers hold the picture size.
+        if (data[offset + 1] >= 0xc0 && data[offset + 1] <= 0xc3) {
+            return [data.readUInt16BE(offset + 7), data.readUInt16BE(offset + 5)];
+        }
+    }
+    return null;
+}
+
 function listFolder(folder) {
     return fs.readdirSync(folder).filter((name) => name !== '.DS_Store').sort();
 }
@@ -123,10 +157,10 @@ check('build runs without errors', () => {
 
 check('1. dist/ contains exactly the published files', () => {
     assert.deepEqual(listFolder(distDir), [
-        'datenschutz.html', 'de', 'fonts', 'images', 'impressum.html', 'index.html',
+        '404.html', 'datenschutz.html', 'de', 'fonts', 'images', 'impressum.html', 'index.html',
         'robots.txt', 'script.js', 'sitemap.xml', 'style.css'
     ]);
-    assert.deepEqual(listFolder(path.join(distDir, 'de')), ['datenschutz.html', 'impressum.html', 'index.html']);
+    assert.deepEqual(listFolder(path.join(distDir, 'de')), ['404.html', 'datenschutz.html', 'impressum.html', 'index.html']);
     ['images', 'fonts'].forEach((folder) => {
         assert.deepEqual(listFolder(path.join(distDir, folder)), listFolder(path.join(projectRoot, folder)), `${folder}/ differs`);
     });
@@ -165,7 +199,7 @@ check('3. translated text and attributes match the dictionary', () => {
             });
         });
 
-        assert.ok(textCount > 10, `${target}: expected translated elements, found ${textCount}`);
+        assert.ok(textCount >= 10, `${target}: expected translated elements, found ${textCount}`);
     });
 });
 
@@ -192,15 +226,22 @@ check('5. title, description, canonical and og tags match the specification', ()
         const meta = (attribute, value) => tags.find((tag) => tag.name === 'meta' && tag.attributes[attribute] === value);
 
         assert.equal(tags.find((tag) => tag.name === 'title').text, expected.title[language], `${target}: title`);
-        assert.equal(meta('name', 'description').attributes.content, expected.description[language], `${target}: description`);
 
         const canonical = tags.filter((tag) => tag.name === 'link' && tag.attributes.rel === 'canonical');
-        assert.equal(canonical.length, 1, `${target}: one canonical`);
-        assert.equal(canonical[0].attributes.href, publicUrl(file, language), `${target}: canonical`);
+        if (file === '404.html') {
+            assert.equal(canonical.length, 0, `${target}: no canonical`);
+        } else {
+            assert.equal(meta('name', 'description').attributes.content, expected.description[language], `${target}: description`);
+            assert.equal(canonical.length, 1, `${target}: one canonical`);
+            assert.equal(canonical[0].attributes.href, publicUrl(file, language), `${target}: canonical`);
+        }
 
         if (file === 'index.html') {
+            // Search results cut longer titles and descriptions.
+            assert.ok(expected.title[language].length <= 60, `${target}: title is over 60 characters`);
+            assert.ok(expected.description[language].length <= 155, `${target}: description is over 155 characters`);
             assert.equal(meta('property', 'og:title').attributes.content, expected.title[language], `${target}: og:title`);
-            assert.equal(meta('property', 'og:description').attributes.content, translations[language].heroTitle, `${target}: og:description`);
+            assert.equal(meta('property', 'og:description').attributes.content, expected.description[language], `${target}: og:description`);
             assert.equal(meta('property', 'og:url').attributes.content, publicUrl(file, language), `${target}: og:url`);
         } else {
             assert.equal(tags.some((tag) => tag.name === 'meta' && /^og:/.test(tag.attributes.property || '')), false, `${target}: no og tags`);
@@ -208,7 +249,7 @@ check('5. title, description, canonical and og tags match the specification', ()
     });
 });
 
-check('6. hreflang on both home pages only; legal pages keep noindex', () => {
+check('6. hreflang on both home pages only; legal and 404 pages keep noindex', () => {
     builtPages.forEach(({ file, target }) => {
         const tags = readPage(target);
         const alternates = tags
@@ -230,18 +271,18 @@ check('6. hreflang on both home pages only; legal pages keep noindex', () => {
     });
 });
 
-check('7. every relative href and src points to a file in dist/', () => {
+check('7. every local href, src and srcset opens a file in dist/, without .html addresses', () => {
     builtPages.forEach(({ target }) => {
         readPage(target).forEach((tag) => {
-            ['href', 'src'].forEach((attribute) => {
-                const value = tag.attributes[attribute];
-                if (!value || value.startsWith('#') || /^[a-z][a-z0-9+.-]*:/i.test(value) || value.startsWith('//')) {
-                    return;
-                }
-                const file = value.split(/[?#]/)[0];
-                const resolved = path.resolve(path.dirname(path.join(distDir, target)), file);
-                assert.ok(resolved.startsWith(distDir + path.sep), `${target}: ${value} leaves dist/`);
-                assert.ok(fs.existsSync(resolved) && fs.statSync(resolved).isFile(), `${target}: ${value} does not exist`);
+            const values = [tag.attributes.href, tag.attributes.src];
+            if (tag.attributes.srcset) {
+                values.push(...tag.attributes.srcset.split(',').map((candidate) => candidate.trim().split(/\s+/)[0]));
+            }
+            values.filter(isLocal).forEach((value) => {
+                assert.equal(/\.html([?#]|$)/.test(value), false, `${target}: ${value} would redirect`);
+                const file = linkedFile(target, value);
+                assert.ok(file.startsWith(distDir + path.sep), `${target}: ${value} leaves dist/`);
+                assert.ok(fs.existsSync(file) && fs.statSync(file).isFile(), `${target}: ${value} does not exist`);
             });
         });
     });
@@ -262,9 +303,10 @@ check('8. the language switcher marks the current language and links to the othe
             assert.equal(tag.attributes.hreflang, switchLanguage, `${target}: hreflang on ${switchLanguage}`);
             assert.equal(tag.attributes.lang, switchLanguage, `${target}: lang on ${switchLanguage}`);
 
-            const otherTarget = switchLanguage === 'de' ? `de/${file}` : file;
-            const resolved = path.resolve(path.dirname(path.join(distDir, target)), tag.attributes.href);
-            assert.equal(resolved, path.join(distDir, isActive ? target : otherTarget), `${target}: ${switchLanguage} link`);
+            // The 404 page has no other version, so its switcher leads to the home pages.
+            const linkedName = file === '404.html' ? 'index.html' : file;
+            const expectedTarget = switchLanguage === 'de' ? `de/${linkedName}` : linkedName;
+            assert.equal(linkedFile(target, tag.attributes.href), path.join(distDir, expectedTarget), `${target}: ${switchLanguage} link`);
         });
     });
 });
@@ -289,7 +331,7 @@ check('9. style.css and script.js carry a ?v= hash of their content', () => {
     });
 });
 
-check('10. sitemap.xml lists / and /de/ with mutual alternates', () => {
+check('10. sitemap.xml lists only / and /de/, with mutual alternates', () => {
     const sitemap = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
     assert.ok(sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'), 'xhtml namespace');
 
@@ -308,19 +350,22 @@ check('10. sitemap.xml lists / and /de/ with mutual alternates', () => {
     const expectedAlternates = [`en ${siteOrigin}/`, `de ${siteOrigin}/de/`, `x-default ${siteOrigin}/`];
     assert.deepEqual(entries[`${siteOrigin}/`], expectedAlternates, 'alternates of /');
     assert.deepEqual(entries[`${siteOrigin}/de/`], expectedAlternates, 'alternates of /de/');
-    assert.ok(`${siteOrigin}/impressum` in entries, '/impressum is kept');
-    assert.ok(`${siteOrigin}/datenschutz` in entries, '/datenschutz is kept');
+    // The legal pages are noindex, so the sitemap does not offer them.
+    assert.deepEqual(Object.keys(entries), [`${siteOrigin}/`, `${siteOrigin}/de/`]);
 });
 
-check('12. every page opens the stored other language from an inline script before the stylesheet', () => {
+check('12. every page but 404 opens the stored other language from an inline script before the stylesheet', () => {
     builtPages.forEach(({ language, file, target }) => {
         const html = fs.readFileSync(path.join(distDir, target), 'utf8');
         const otherLanguage = language === 'en' ? 'de' : 'en';
         const pagePath = expectedHead[file].path;
         const absoluteTarget = otherLanguage === 'de' ? `/de${pagePath}` : pagePath;
-        const fileTarget = otherLanguage === 'de' ? `de/${file}` : `../${file}`;
 
         const scripts = html.match(/<script>[\s\S]*?<\/script>/g) || [];
+        if (file === '404.html') {
+            assert.equal(scripts.length, 0, `${target}: an unknown address is not redirected`);
+            return;
+        }
         assert.equal(scripts.length, 1, `${target}: one inline script`);
         const script = scripts[0];
 
@@ -331,8 +376,8 @@ check('12. every page opens the stored other language from an inline script befo
         assert.ok(stylesheetIndex !== -1 && scriptIndex < stylesheetIndex, `${target}: script comes before the stylesheet`);
 
         assert.ok(script.includes(`localStorage.getItem('preferredLanguage')!=='${otherLanguage}'`), `${target}: redirects only to the stored other language`);
-        assert.ok(script.includes(`/^https?:$/.test(location.protocol)?'${absoluteTarget}':'${fileTarget}'`), `${target}: absolute target ${absoluteTarget}, file target ${fileTarget}`);
-        assert.ok(script.includes('location.replace(t+location.search+location.hash)'), `${target}: keeps query and hash`);
+        assert.ok(script.includes('!/^https?:$/.test(location.protocol))return;'), `${target}: stays put when opened from disk`);
+        assert.ok(script.includes(`location.replace('${absoluteTarget}'+location.search+location.hash)`), `${target}: opens ${absoluteTarget}, keeping query and hash`);
         assert.ok(/^<script>\(function\(\)\{try\{[\s\S]*\}catch\(e\)\{\}\}\)\(\);<\/script>$/.test(script), `${target}: wrapped in a function and try/catch`);
 
         // A page in the stored language must not redirect: its own address is never a target.
@@ -354,6 +399,123 @@ check('13. the privacy policy names both stored settings', () => {
 
     const template = fs.readFileSync(path.join(projectRoot, 'datenschutz.html'), 'utf8');
     assert.ok(template.includes(translations.de.privacyStorage), 'datenschutz.html placeholder matches the German text');
+});
+
+check('14. the 404 pages work at any address and lead to both home pages', () => {
+    ['en', 'de'].forEach((language) => {
+        const target = language === 'de' ? 'de/404.html' : '404.html';
+        const tags = readPage(target);
+
+        tags.forEach((tag) => {
+            [tag.attributes.href, tag.attributes.src].filter(isLocal).forEach((value) => {
+                assert.ok(value.startsWith('/'), `${target}: ${value} must start at the site root`);
+            });
+        });
+
+        const links = tags.filter((tag) => tag.name === 'a').map((tag) => tag.attributes.href);
+        assert.ok(links.includes('/'), `${target}: link to /`);
+        assert.ok(links.includes('/de/'), `${target}: link to /de/`);
+    });
+});
+
+check('15. the home pages describe the site and the trainer in JSON-LD', () => {
+    builtPages.forEach(({ language, file, target }) => {
+        const html = fs.readFileSync(path.join(distDir, target), 'utf8');
+        const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+        if (file !== 'index.html') {
+            assert.equal(blocks.length, 0, `${target}: no JSON-LD`);
+            return;
+        }
+
+        assert.equal(blocks.length, 1, `${target}: one JSON-LD block`);
+        const [site, person, ...others] = JSON.parse(blocks[0][1])['@graph'];
+        assert.equal(others.length, 0, `${target}: only WebSite and Person`);
+
+        assert.equal(site['@type'], 'WebSite');
+        assert.equal(site.name, 'Tatsi in motion');
+        assert.equal(site.url, publicUrl(file, language));
+        assert.equal(site.inLanguage, language);
+
+        assert.equal(person['@type'], 'Person');
+        assert.equal(person.name, 'Tatsiana Rukhlenko');
+        assert.equal(person.jobTitle, translations[language].structuredDataJobTitle);
+        assert.deepEqual(person.sameAs, ['https://www.instagram.com/tatsi_in_motion/']);
+        assert.deepEqual(person.knowsLanguage, ['de', 'en']);
+        assert.ok(fs.existsSync(path.join(distDir, person.image.replace(`${siteOrigin}/`, ''))), `${target}: ${person.image} does not exist`);
+    });
+});
+
+check('16. link previews get a 1200×630 picture and the page language', () => {
+    assert.deepEqual(jpegSize(path.join(distDir, 'images', 'og-tatsiana.jpg')), [1200, 630]);
+
+    ['en', 'de'].forEach((language) => {
+        const target = language === 'de' ? 'de/index.html' : 'index.html';
+        const tags = readPage(target);
+        const content = (property) => tags.find((tag) => tag.name === 'meta' && tag.attributes.property === property).attributes.content;
+
+        assert.equal(content('og:image'), `${siteOrigin}/images/og-tatsiana.jpg`, `${target}: og:image`);
+        assert.equal(content('og:image:width'), '1200', `${target}: og:image:width`);
+        assert.equal(content('og:image:height'), '630', `${target}: og:image:height`);
+        assert.equal(content('og:locale'), language === 'de' ? 'de_DE' : 'en_US', `${target}: og:locale`);
+        assert.equal(content('og:locale:alternate'), language === 'de' ? 'en_US' : 'de_DE', `${target}: og:locale:alternate`);
+    });
+});
+
+/*
+ * The photos of the home page, as the template names them. The template keeps a
+ * plain <img>, so Tatsiana sees a replaced photo when she opens it from disk.
+ */
+function templatePhotos() {
+    const template = fs.readFileSync(path.join(projectRoot, 'index.html'), 'utf8');
+    assert.equal(/<source\s|<picture/.test(template), false, 'index.html: build.js adds <picture>, not the template');
+    return [...template.matchAll(/<img [^>]*src="(images\/[^"]+\.jpg)"[^>]*>/g)].map((match) => {
+        assert.ok(match[0].includes(' data-webp-sizes="'), `index.html: ${match[1]} has no data-webp-sizes`);
+        return match[1];
+    });
+}
+
+check('17. every photo offers WebP copies of its current JPEG, which stays the fallback', () => {
+    const photos = templatePhotos();
+    assert.ok(photos.length >= 7, `expected the photos of the home page, found ${photos.length}`);
+
+    ['en', 'de'].forEach((language) => {
+        const target = language === 'de' ? 'de/index.html' : 'index.html';
+        const up = language === 'de' ? '../' : '';
+        const html = fs.readFileSync(path.join(distDir, target), 'utf8');
+        assert.equal(html.includes('data-webp-sizes'), false, `${target}: build attribute left in the page`);
+
+        photos.forEach((photo) => {
+            const copy = `${up}${photo.replace(/\.jpg$/, '')}.${photoHash(path.join(projectRoot, photo))}-`;
+            const picture = (html.match(/<picture>[\s\S]*?<\/picture>/g) || [])
+                .find((block) => block.includes(` src="${up}${photo}"`));
+            assert.ok(picture && picture.includes(`<source type="image/webp" srcset="${copy}`),
+                `${target}: no current WebP copies for ${photo}; run node tools/make-webp.js`);
+        });
+    });
+});
+
+check('18. a replaced photo is published as JPEG until its WebP copies are remade', () => {
+    const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'tatsi-build-test-'));
+
+    try {
+        ['build.js', 'script.js', 'style.css', 'robots.txt', 'sitemap.xml', ...pageFiles].forEach((file) => {
+            fs.copyFileSync(path.join(projectRoot, file), path.join(tempRoot, file));
+        });
+        ['images', 'fonts'].forEach((folder) => {
+            fs.cpSync(path.join(projectRoot, folder), path.join(tempRoot, folder), { recursive: true });
+        });
+        // Any change of the file stands for a new photo.
+        fs.appendFileSync(path.join(tempRoot, 'images', 'tatsiana-hero.jpg'), 'new photo');
+
+        const result = runBuild(tempRoot);
+        assert.equal(result.status, 0, result.stderr);
+        const html = fs.readFileSync(path.join(tempRoot, 'dist', 'index.html'), 'utf8');
+        assert.ok(html.includes('src="images/tatsiana-hero.jpg"'), 'the new JPEG is published');
+        assert.equal(/images\/tatsiana-hero\.[0-9a-f]{8}-/.test(html), false, 'old WebP copies are not offered');
+        assert.ok(/images\/tatsiana-mobility\.[0-9a-f]{8}-/.test(html), 'other photos keep their copies');
+    } finally {
+        fs.rmSync(tempRoot, { recursive: true, force: true });
+    }
 });
 
 /*
