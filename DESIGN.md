@@ -62,7 +62,10 @@ color in the CSS stays `#BCF7F3`.
 - The files only contain Latin letters, including German ones. Another alphabet,
   such as Cyrillic, needs extra font files.
 - Headings use moderate sizes and a line height of about 1.2. On phones, the
-  name in the header uses two lines.
+  name in the header stays on one line (Tatsiana's wish), a little smaller on
+  very narrow phones.
+- The EN/DE buttons show a small round flag before the letters (UK flag,
+  German flag), drawn in the CSS, so nothing loads from another server.
 - Headings should be large, calm, and readable.
 - Avoid negative letter spacing.
 - Use sentence-style labels more often than tiny uppercase section eyebrows.
