@@ -291,7 +291,12 @@ color in the CSS stays `#BCF7F3`.
   short health note: "Mein Coaching ersetzt keine ärztliche Behandlung." /
   "My coaching does not replace medical treatment." (`footerHealthNote`).
 - The booking heading is "Bereit, deinen Weg zu starten?" / "Ready to start
-  your journey?" (no transformation wording).
+  your journey?" (no transformation wording). Below it, instead of a sentence,
+  three short facts with the hero's check marks (`.booking-facts`): "15
+  Minuten am Telefon", "Kostenlos und unverbindlich", "Auf Deutsch oder
+  Englisch". The Calendly note is shortened but keeps every point (USA, loads
+  only after the click, cookies and IP address, choice saved and can be
+  undone, privacy link); Dima checks the wording before publishing.
 - If a form is added again, every input needs a visible label and required
   fields use native HTML validation.
 

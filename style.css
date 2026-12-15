@@ -1041,6 +1041,20 @@ p {
     color: rgba(255, 255, 255, 0.86);
 }
 
+/* Three short facts about the free call, the same check marks as in the
+   hero, in white on the green block. */
+.booking-facts {
+    margin-top: 18px;
+}
+
+.booking-facts li {
+    color: var(--color-white);
+}
+
+.booking-facts li::before {
+    background-color: rgba(188, 247, 243, 0.9);
+}
+
 /* Before the click: a short note, the button, and a link to Calendly. */
 /* The button comes first (with the Calendly link beside it); the note about
    Calendly, cookies and the privacy policy follows in small muted text, still
