@@ -208,3 +208,27 @@ Pages есть preview-адреса для веток.
 ```bash
 sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
 ```
+
+### Сборка `build.js` и адрес `/de/`
+
+С 13 декабря 2026 готовые страницы собирает `build.js` в каталог `dist/`:
+английская версия в корне, немецкая под `/de/` (постановка:
+`docs/product-specs/language-urls.md`).
+
+Настройка в панели (Workers & Pages → проект → Settings → Build →
+Build configuration) с 13 декабря 2026:
+
+- команда сборки: `if [ -f build.js ]; then node build.js; else mkdir -p dist && cp -R index.html impressum.html datenschutz.html robots.txt sitemap.xml style.css script.js images fonts dist/; fi`;
+- каталог вывода: `dist`;
+- Build system version 3.
+
+Часть после `else` — прежняя команда, она копировала фиксированный список
+файлов. Благодаря условию откат на коммит без `build.js` собирается
+по-старому. Команду можно упростить до `node build.js`, но тогда такой откат
+перестанет собираться.
+
+Новый файл в корне, который должен попасть на сайт, добавляется в списки
+`staticFiles` или `staticFolders` в `build.js`. Иначе на его адресе будет
+страница «не найдено» (`404.html`, ответ 404).
+
+После выкладки осталось запросить в Search Console переобход `/` и `/de/`.

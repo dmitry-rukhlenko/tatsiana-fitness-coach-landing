@@ -4,8 +4,10 @@
   "description": "Static bilingual landing page for Tatsiana Rukhlenko fitness coaching.",
   "private": true,
   "scripts": {
-    "check": "node --check script.js",
-    "test": "npm run check && npm run test:visual",
+    "build": "node build.js",
+    "check": "node --check script.js && node --check build.js",
+    "test": "npm run check && npm run test:build && npm run test:visual",
+    "test:build": "node tests/build.test.js",
     "test:visual": "node tests/playwright-smoke.js"
   },
   "keywords": [],

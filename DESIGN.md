@@ -149,6 +149,21 @@ color in the CSS stays `#BCF7F3`.
 - Tried and replaced: an arch, a tilted printed photo and offset color
   blocks behind the photos.
 
+## Photos
+
+- Templates keep a plain `<img src="images/name.jpg">` with `width`, `height`
+  and `data-webp-sizes` (the `sizes` value: how wide the photo is drawn). The
+  build wraps it in `<picture>` with the WebP copies; the JPEG stays the
+  fallback. Never delete or overwrite a JPEG to make it smaller.
+- The copies are `images/name.<hash of the JPEG>-<width>.webp`. After adding or
+  replacing a photo, run `node tools/make-webp.js` (needs `cwebp`) and commit
+  the result. Until then the site shows the new JPEG, never the old copy;
+  `npm test` reports the missing copies.
+- `images/og-tatsiana.jpg` (1200×630, `og:image`) is a crop of
+  `tatsiana-hero.jpg` for link previews. Crop it again if that photo changes:
+  `magick images/tatsiana-hero.jpg -crop 1200x630+0+300 +repage -strip -interlace Plane -quality 82 images/og-tatsiana.jpg`
+  (the `+300` moves the crop down to keep the face).
+
 ## Components
 
 ### Buttons
@@ -247,7 +262,9 @@ color in the CSS stays `#BCF7F3`.
 
 ### FAQ
 
-- Only the small "FAQ" label, no heading (removed at Tatsiana's request).
+- Only a small label, no large heading (removed at Tatsiana's request). The
+  label is an `<h2>` styled as that small text (`.faq-section h2.eyebrow`):
+  "Häufige Fragen" / "Frequently asked questions" (key `faqTitle`).
 - All questions sit in one white panel, separated by thin lines. Each
   question has a round aqua "+" button directly on its left (Tatsiana's
   choice); the answer is indented to line up with the question text. An open
@@ -303,11 +320,44 @@ color in the CSS stays `#BCF7F3`.
 
 - German and English content must cover the same visible sections.
 - New visible text needs a `data-i18n` key and matching translations in `script.js`.
-- The selected language is stored in `localStorage` as `preferredLanguage`, but
-  only after the visitor clicks DE or EN. Never store it on page load: under
-  Â§ 25 TDDDG, storage without consent is only allowed once the visitor actually
-  uses the language function. Without a stored choice, the page opens in English.
-- Legal pages should open in the language selected on the main page.
+- English is the default language and lives at the site root; German has its
+  own pages under `/de/` (`/de/`, `/de/impressum`, `/de/datenschutz`). Each
+  address serves its own language. There is no automatic redirect by browser
+  language.
+- The site remembers an explicit choice (owner's decision, 13 Dec 2026): a
+  click on DE or EN stores `preferredLanguage` (`en` or `de`) in
+  `localStorage`, and nothing else writes it. On a return visit, a tiny inline
+  script that `build.js` puts into `<head>` of every built page (right after
+  `<meta charset>`, before the stylesheet, so the wrong language never flashes)
+  opens the same page in the stored language with `location.replace`, keeping
+  the query and the `#anchor`. A page already in the stored language, or a
+  visitor with nothing stored (first visit, search engines), is never
+  redirected. The target is the clean public path (`/`, `/de/`,
+  `/de/impressum` and so on), so a built page opened from disk is not
+  redirected. Storage access is always in `try/catch`; blocked storage simply
+  means the choice is not remembered.
+- `build.js` (`npm run build`) writes the published pages into `dist/`: the
+  root `index.html`, `impressum.html`, `datenschutz.html` and `404.html` are
+  templates, and every text comes from the dictionary in `script.js`. The build
+  also sets the per-language `title`, description, `canonical`, `hreflang`,
+  `og:locale` and the DE/EN link addresses, and adds JSON-LD (`WebSite` and
+  `Person`) to the two home pages. Put only facts that the page shows into the
+  JSON-LD. The template text is only a readable placeholder.
+- In the templates, link pages by file name (`impressum.html`). The build turns
+  these links into clean addresses (`/impressum`, `/de/impressum`), so nothing
+  redirects and the templates still work opened from disk.
+- `404.html` is what Cloudflare Pages sends, with status 404, for an unknown
+  address (under `/de/` the German one). It has `noindex`, no language
+  redirect, and the build starts its file addresses at the site root.
+- The same markup works in two modes. Built page (from `dist/`, marked with
+  `data-built` on `<html>`): DE and EN are ordinary links to the same page in
+  the other language. Template (a root HTML file opened directly, no build):
+  the page opens in the stored language, or in English, and DE/EN switch the
+  text in place and store the choice.
+- Links inside the German pages (menu, footer, back to home) lead to German
+  pages, and links inside the English pages to English ones.
+- Elements with `data-i18n` contain plain text only, no nested tags; the build
+  stops with an error otherwise, and also when a key is missing in one language.
 
 ## QA Checklist
 

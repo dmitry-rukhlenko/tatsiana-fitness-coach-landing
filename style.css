@@ -107,6 +107,12 @@ img {
     height: auto;
 }
 
+/* build.js wraps photos in <picture> to offer WebP. The wrapper takes no space,
+   so the photo keeps the size rules of its frame. */
+picture {
+    display: contents;
+}
+
 a {
     color: inherit;
 }
@@ -247,15 +253,21 @@ textarea {
     padding: 4px;
 }
 
+/* EN/DE are links now; the flex box and padding keep the look of the former buttons. */
 .language-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-width: 40px;
     min-height: 34px;
+    padding: 1px 6px;
     border: 0;
     border-radius: 999px;
     background: transparent;
     color: var(--color-muted);
     cursor: pointer;
     font-weight: 760;
+    text-decoration: none;
 }
 
 .language-button.is-active {
@@ -775,9 +787,15 @@ p {
     max-width: 920px;
 }
 
-/* Only the small "FAQ" label, no heading, so the questions follow closely. */
+/* Only a small label, no large heading, so the questions follow closely. */
 .faq-section .section-heading {
     margin-bottom: 18px;
+}
+
+/* The label is an <h2> for screen readers and search engines, styled as text. */
+.faq-section h2.eyebrow {
+    font-family: var(--font-main);
+    line-height: 1.55;
 }
 
 /* All questions in one white panel, separated by thin lines. */

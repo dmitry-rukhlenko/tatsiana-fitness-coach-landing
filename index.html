@@ -8,13 +8,23 @@
         Keep the page dependency-free for the MVP:
         no analytics, no tracking pixels, no fonts from other servers, and no cookie banner.
     -->
-    <title>Tatsiana Rukhlenko | Mobility & Fitness Coaching</title>
-    <meta name="description" content="Mobility- und Fitness-Coaching mit Tatsiana Rukhlenko: Ich helfe vielbeschäftigten Frauen, sich frei zu bewegen und sich in ihrem Körper stark und selbstbewusst zu fühlen.">
+    <!--
+        Titles and descriptions come from the dictionary in script.js.
+        build.js writes them per language and sets canonical, og:url, og:locale,
+        hreflang and the search-engine data (JSON-LD).
+    -->
+    <title data-i18n="pageTitleHome">Fitness-Coaching für mehr Beweglichkeit | Tatsiana Rukhlenko</title>
+    <meta name="description" content="Mobility- und Fitness-Coaching mit Tatsiana Rukhlenko: Ich helfe vielbeschäftigten Frauen, sich frei zu bewegen und sich stark und selbstbewusst zu fühlen." data-i18n-content="pageDescriptionHome">
     <link rel="canonical" href="https://tatsi-in-motion.com/">
     <meta property="og:url" content="https://tatsi-in-motion.com/">
-    <meta property="og:title" content="Tatsiana Rukhlenko | Mobility & Fitness Coaching">
-    <meta property="og:description" content="Ein starker und beweglicher Körper für ein Leben voller Möglichkeiten.">
-    <meta property="og:image" content="https://tatsi-in-motion.com/images/tatsiana-hero.jpg">
+    <meta property="og:title" content="Fitness-Coaching für mehr Beweglichkeit | Tatsiana Rukhlenko" data-i18n-content="pageTitleHome">
+    <meta property="og:description" content="Mobility- und Fitness-Coaching mit Tatsiana Rukhlenko: Ich helfe vielbeschäftigten Frauen, sich frei zu bewegen und sich stark und selbstbewusst zu fühlen." data-i18n-content="pageDescriptionHome">
+    <!-- A 1200×630 crop of images/tatsiana-hero.jpg, the shape link previews expect. -->
+    <meta property="og:image" content="https://tatsi-in-motion.com/images/og-tatsiana.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:locale:alternate" content="en_US">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#FFFDF3">
     <link rel="icon" href="images/logo.png" type="image/png">
@@ -44,12 +54,15 @@
             </nav>
 
             <!--
-                The language buttons do not reload the page.
-                JavaScript swaps copy using data-i18n attributes and stores the choice locally.
+                On built pages these links open the same page in the other language
+                (build.js sets the addresses). In this template, script.js switches
+                the copy in place using data-i18n attributes. Nothing is stored.
+                The "#" addresses keep an unbuilt page from linking to de/ pages
+                that exist only after the build.
             -->
             <div class="language-switcher" aria-label="Sprachauswahl" data-i18n-aria-label="languageLabel">
-                <button class="language-button is-active" type="button" data-lang-switch="en" aria-pressed="true">EN</button>
-                <button class="language-button" type="button" data-lang-switch="de" aria-pressed="false">DE</button>
+                <a class="language-button is-active" href="#" data-lang-switch="en" hreflang="en" lang="en" aria-current="true">EN</a>
+                <a class="language-button" href="#" data-lang-switch="de" hreflang="de" lang="de">DE</a>
             </div>
         </div>
     </header>
@@ -72,7 +85,7 @@
                 </div>
             </div>
             <div class="hero-media reveal" aria-label="Porträt von Tatsiana Rukhlenko" data-i18n-aria-label="heroPortraitLabel">
-                <img src="images/tatsiana-mobility.jpg" width="933" height="1400" fetchpriority="high" alt="Tatsiana Rukhlenko steht in Sportkleidung vor grünen Büschen und lächelt über die Schulter." data-i18n-alt="heroImageAlt">
+                <img src="images/tatsiana-mobility.jpg" width="933" height="1400" data-webp-sizes="(max-width: 640px) 280px, (max-width: 980px) 300px, 380px" fetchpriority="high" alt="Tatsiana Rukhlenko steht in Sportkleidung vor grünen Büschen und lächelt über die Schulter." data-i18n-alt="heroImageAlt">
             </div>
         </section>
 
@@ -121,7 +134,7 @@
         <!-- Every starting point is welcome (coach feedback, point 3), with the handstand photo. -->
         <section class="content-section start-section section-panel" id="start">
             <div class="start-media reveal">
-                <img src="images/tatsiana-about-handstand.jpg" width="933" height="1400" loading="lazy" alt="Tatsiana Rukhlenko macht draußen einen Handstand auf einer Steinmauer, ganz ohne Equipment." data-i18n-alt="handstandImageAlt">
+                <img src="images/tatsiana-about-handstand.jpg" width="933" height="1400" data-webp-sizes="(max-width: 760px) 240px, 320px" loading="lazy" alt="Tatsiana Rukhlenko macht draußen einen Handstand auf einer Steinmauer, ganz ohne Equipment." data-i18n-alt="handstandImageAlt">
             </div>
             <div class="start-copy reveal">
                 <h2 data-i18n="startTitle">Egal, wo du gerade stehst.</h2>
@@ -274,7 +287,7 @@
                 </div>
 
                 <div class="split-media process-media reveal">
-                    <img src="images/tatsiana-offer.jpg" width="2000" height="3000" loading="lazy" alt="Tatsiana Rukhlenko sitzt draußen auf einer Steinmauer und macht eine Mobility-Übung." data-i18n-alt="offerImageAlt">
+                    <img src="images/tatsiana-offer.jpg" width="2000" height="3000" data-webp-sizes="(max-width: 640px) 325px, (max-width: 980px) 358px, 403px" loading="lazy" alt="Tatsiana Rukhlenko sitzt draußen auf einer Steinmauer und macht eine Mobility-Übung." data-i18n-alt="offerImageAlt">
                 </div>
             </div>
 
@@ -290,9 +303,9 @@
                     <div class="phone-stage">
                         <div class="phone-3d">
                             <div class="phone-3d-screen">
-                                <img class="is-active" src="images/app-trainingsplan.jpg" width="923" height="2000" loading="lazy" data-i18n-alt="appPlanAlt" alt="Screenshot der App: Trainingsplan „Home“ mit Übungen, Sätzen und Wiederholungen.">
-                                <img src="images/app-ernaehrung.jpg" width="923" height="2000" loading="lazy" data-i18n-alt="appNutritionAlt" alt="Screenshot der App: Ernährungsübersicht mit Kalorien, Nährwerten und Rezept des Tages.">
-                                <img src="images/app-uebung.jpg" width="923" height="2000" loading="lazy" data-i18n-alt="appExerciseAlt" alt="Screenshot der App: Übung „Elevated Pike Pushups“ mit den trainierten Muskeln.">
+                                <img class="is-active" src="images/app-trainingsplan.jpg" width="923" height="2000" data-webp-sizes="244px" loading="lazy" data-i18n-alt="appPlanAlt" alt="Screenshot der App: Trainingsplan „Home“ mit Übungen, Sätzen und Wiederholungen.">
+                                <img src="images/app-ernaehrung.jpg" width="923" height="2000" data-webp-sizes="244px" loading="lazy" data-i18n-alt="appNutritionAlt" alt="Screenshot der App: Ernährungsübersicht mit Kalorien, Nährwerten und Rezept des Tages.">
+                                <img src="images/app-uebung.jpg" width="923" height="2000" data-webp-sizes="244px" loading="lazy" data-i18n-alt="appExerciseAlt" alt="Screenshot der App: Übung „Elevated Pike Pushups“ mit den trainierten Muskeln.">
                             </div>
                         </div>
                     </div>
@@ -325,14 +338,15 @@
             </div>
             <div class="about-media reveal">
                 <div class="about-portrait">
-                    <img src="images/tatsiana-hero.jpg" width="1200" height="1800" loading="lazy" alt="Porträt von Tatsiana Rukhlenko, die im Park lächelt." data-i18n-alt="aboutImageAlt">
+                    <img src="images/tatsiana-hero.jpg" width="1200" height="1800" data-webp-sizes="(max-width: 640px) 330px, (max-width: 980px) 450px, 540px" loading="lazy" alt="Porträt von Tatsiana Rukhlenko, die im Park lächelt." data-i18n-alt="aboutImageAlt">
                 </div>
             </div>
         </section>
 
         <section class="content-section faq-section" id="faq">
             <div class="section-heading reveal">
-                <p class="eyebrow" data-i18n="faqEyebrow">FAQ</p>
+                <!-- A heading that looks like the small label: Tatsiana wants no large one here. -->
+                <h2 class="eyebrow" data-i18n="faqTitle">Häufige Fragen</h2>
             </div>
 
             <div class="faq-list">

@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://tatsi-in-motion.com/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tatsi-in-motion.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tatsi-in-motion.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tatsi-in-motion.com/"/>
   </url>
   <url>
-    <loc>https://tatsi-in-motion.com/impressum</loc>
-    <lastmod>2026-12-07</lastmod>
-  </url>
-  <url>
-    <loc>https://tatsi-in-motion.com/datenschutz</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://tatsi-in-motion.com/de/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tatsi-in-motion.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tatsi-in-motion.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tatsi-in-motion.com/"/>
   </url>
 </urlset>
