@@ -287,7 +287,11 @@ color in the CSS stays `#BCF7F3`.
   middle (`id="contact"`, linked from the legal page), and Impressum and
   Datenschutz on the right. Small, muted text with a thin line on top. On
   phones the three parts stack. (Tatsiana moved email and Instagram from
-  the booking block into the footer.)
+  the booking block into the footer.) Under the tagline, on every page, a
+  short health note: "Mein Coaching ersetzt keine ärztliche Behandlung." /
+  "My coaching does not replace medical treatment." (`footerHealthNote`).
+- The booking heading is "Bereit, deinen Weg zu starten?" / "Ready to start
+  your journey?" (no transformation wording).
 - If a form is added again, every input needs a visible label and required
   fields use native HTML validation.
 
@@ -372,7 +376,10 @@ color in the CSS stays `#BCF7F3`.
   a direct link to open Calendly in a new tab is always offered.
 - That click is the visitor's consent. It is stored in `localStorage` as
   `calendlyConsent`, so on later visits the calendar loads directly (when the
-  visitor scrolls near it). The note above the button says the choice is saved.
+  visitor scrolls near it). The button and the Calendly link come first; the
+  note (Calendly, cookies, the saved choice, privacy link) sits right below
+  them in small muted text, still visible before the click (Dima's review,
+  Tatsiana's choice).
   "Hide calendar and forget my choice" below the calendar removes the stored
   consent and shows the button again; withdrawing must stay as easy as agreeing.
 - Any other third-party content must follow the same rules.
