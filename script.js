@@ -59,7 +59,7 @@ const translations = {
         heroFact1: 'Zu Hause und ohne Equipment möglich',
         heroFact2: 'Ganzheitlicher Ansatz',
         heroFact4: 'Langfristige Ergebnisse',
-        mobileCtaPrimary: 'Termin buchen',
+        mobileCtaPrimary: 'Gespräch anfragen',
         mobileCtaEmail: 'E-Mail',
         forYouTitle: 'Hast du es satt, dich von deinem Körper ausgebremst zu fühlen?',
         forYouLead: 'Mit mir an deiner Seite',
@@ -68,7 +68,7 @@ const translations = {
         benefit3: 'Deine Haltung verbessern',
         benefit4: 'Dich im Alltag stark und unabhängig fühlen',
         benefit5: 'Wieder Freude an Bewegung finden',
-        ctaBook: 'Kostenloses Kennenlerngespräch buchen',
+        ctaBook: 'Kennenlerngespräch anfragen',
         pain1: 'Du sitzt stundenlang am Schreibtisch, und langsam sieht man es an deiner Haltung.',
         pain2: 'Deine Freund:innen gehen bouldern, und du sagst ab, weil dein Körper nicht mithält.',
         pain3: 'Dein Körper fühlt sich älter an, als du wirklich bist.',
@@ -114,26 +114,28 @@ const translations = {
         appExerciseAlt: 'Screenshot der App: Übung „Elevated Pike Pushups“ mit den trainierten Muskeln.',
         servicesTitle: 'Mein Ansatz',
         processEyebrow: 'Ablauf',
-        processTitle: 'Vom ersten Kontakt bis zur langfristigen Zusammenarbeit.',
-        processOneTitle: 'Kennenlernen',
-        processOneText: 'Ein kurzes Telefonat (15 Min.): Du erzählst mir von deinen Zielen und Erwartungen, und wir entscheiden, ob eine Zusammenarbeit passen könnte.',
-        processTwoTitle: 'Dein persönlicher Ansatz',
-        processTwoText: 'In einem Videocall (30 Min.) stelle ich dir einen Ansatz vor, der auf deine Bedürfnisse zugeschnitten ist, und du entscheidest, ob er zu dir passt.',
-        processThreeTitle: '1:1-Onboarding',
-        processThreeText: 'In der Onboarding-Session gebe ich dir alle Werkzeuge an die Hand, die du für die bestmöglichen Ergebnisse brauchst: Trainingsprogramm, Ernährung, Gewohnheiten, Tracking und mehr.',
-        processFourTitle: 'Langfristige Zusammenarbeit',
-        processFourText: 'Ich bin für dich da: Ich motiviere dich, beantworte deine Fragen, korrigiere deine Technik und passe dein Trainingsprogramm laufend an.',
+        processTitle: 'Vom ersten Schritt bis zur Zusammenarbeit.',
+        processOneTitle: 'Ein kurzes Telefonat',
+        processOneBefore: 'Du füllst das ',
+        processOneLink: 'Kontaktformular',
+        processOneAfter: ' aus, und ich melde mich bei dir. In einem Telefonat (15 Min.) finden wir heraus, ob eine Zusammenarbeit infrage kommen würde.',
+        processTwoTitle: 'Wir sehen uns per Video',
+        processTwoText: 'In einem kostenlosen und unverbindlichen Videocall (30 Min.) erzählst du mir mehr über deine Ziele, und ich präsentiere dir das Angebot, das am besten zu dir passt.',
+        processThreeTitle: 'Dein Onboarding',
+        processThreeText: 'Gemeinsam richten wir alles ein: Training, Ernährung, Gewohnheiten und Tracking in der App.',
         aboutEyebrow: 'Über mich',
         aboutTitle: 'Vom Training gegen meinen Körper zum Training mit ihm.',
         aboutTextOne: 'Jahrelang habe ich meinen Körper hart gefordert, ohne wirklich zu verstehen, was er braucht und wie ich ihn durch Bewegung unterstützen kann. Ich habe gegen meinen Körper gearbeitet statt mit ihm, und mein Verhältnis zu Sport und Essen war ungesund. In dieser Zeit hatte ich Schmerzen im unteren Rücken und in den Knien, mein Gewicht schwankte ständig, und ich fühlte mich unsicher in meinem Körper.',
         aboutTextChange: 'Alles änderte sich mit meiner Ausbildung zur Fitnesstrainerin. Sie hat meinen Blick komplett verändert: Ich habe gelernt, Kraft, Mobility und Ernährung auf gesunde Weise zu verbinden. Heute bin ich beweglicher als mit 16 und habe mir einen Körper aufgebaut, auf den ich mich verlassen kann.',
         aboutTextTwo: 'Und genau dabei möchte ich dir helfen.',
         certTitle: 'Qualifikationen',
-        certPersonal: 'Personal Trainerin',
-        certGroup: 'Group-Fitness-Trainerin',
-        certPilates: 'Pilates-Trainerin',
-        certZumba: 'Zumba-Trainerin',
+        certYears: 'Seit 6 Jahren als Trainerin tätig.',
+        certPersonal: 'Personal Trainerin (KAF Akademie)',
+        certGroup: 'Group-Fitness-Trainerin (SAFS & BETA Akademie)',
+        certPilates: 'Pilates-Trainerin (Akademie für Sport und Gesundheit)',
         faqTitle: 'Häufige Fragen',
+        faqCallQuestion: 'Was passiert im kostenlosen Kennenlerngespräch?',
+        faqCallAnswer: 'Wir telefonieren 15 Minuten. Du erzählst mir von deinen Zielen und deinem Alltag, und wir schauen gemeinsam, ob eine Zusammenarbeit infrage kommen würde. Das Gespräch ist kostenlos und verpflichtet dich zu nichts.',
         faqOneQuestion: 'Brauche ich ein bestimmtes Fitnesslevel?',
         faqOneAnswer: 'Auf keinen Fall. Ich helfe dir gern dabei, bei null anzufangen.',
         faqTwoQuestion: 'Brauche ich eine Mitgliedschaft im Fitnessstudio?',
@@ -141,19 +143,35 @@ const translations = {
         faqThreeQuestion: 'Brauche ich Equipment?',
         faqThreeAnswer: 'Für den Start nicht. Je nach Level und Zielen kann später etwas Equipment sinnvoll sein, zum Beispiel Widerstandsbänder oder Kurzhanteln. Das bleibt aber sehr überschaubar.',
         faqCostQuestion: 'Was kostet das Coaching?',
-        faqCostAnswer: 'Ich biete verschiedene Pakete und Ansätze an, je nach deiner aktuellen Situation. Alles über den Ansatz und die Kosten erfährst du im 30-minütigen Videocall.',
+        faqCostAnswer: 'Ich biete verschiedene Pakete und Ansätze an, je nach deiner aktuellen Situation. Alles über den Ansatz und die Kosten erfährst du im kostenlosen 30-minütigen Videocall.',
         faqDurationQuestion: 'Wie lange arbeiten wir zusammen?',
         faqDurationAnswer: 'Echte Veränderung braucht Zeit. Ich empfehle mindestens sechs Monate, damit Bewegung ein fester Teil deines Alltags wird und du langfristig etwas davon hast.',
         faqFiveQuestion: 'In welcher Sprache findet das Coaching statt?',
         faqFiveAnswer: 'Auf Deutsch oder Englisch, ganz wie du möchtest.',
         contactEyebrow: 'Kontakt',
-        bookingTitle: 'Bereit für deine Veränderung?',
-        bookingLead: 'Buche dein kostenloses Kennenlerngespräch.',
-        bookingConsentText: 'Der Kalender wird von Calendly (USA) bereitgestellt und erst geladen, wenn du auf den Button klickst. Calendly kann dann Cookies setzen und Daten wie deine IP-Adresse verarbeiten. Deine Auswahl wird auf diesem Gerät gespeichert, damit der Kalender beim nächsten Besuch direkt erscheint. Du kannst ihn jederzeit wieder ausblenden.',
-        bookingHide: 'Kalender ausblenden und Auswahl vergessen',
+        bookingTitle: 'Bereit, deinen Weg zu starten?',
         bookingPrivacyLink: 'Mehr in der Datenschutzerklärung',
-        bookingButton: 'Kalender anzeigen',
-        bookingExternal: 'Calendly in neuem Tab öffnen',
+        formTopicsLegend: 'Welche Coaching-Themen interessieren dich am meisten?',
+        formTopicsHint: 'Wähle alles, was passt.',
+        formTopicNutrition: 'Ernährung',
+        formTopicMuscle: 'Muskelaufbau',
+        formTopicMobility: 'Beweglichkeit',
+        formTopicBack: 'Rückengesundheit',
+        formTopicOther: 'Sonstiges',
+        formOtherLabel: 'Was interessiert dich noch?',
+        formDetailsLegend: 'Wie erreiche ich dich?',
+        formNameLabel: 'Voller Name',
+        formEmailLabel: 'E-Mail',
+        formPhoneLabel: 'Telefon',
+        formMessageLabel: 'Nachricht (freiwillig)',
+        formSubmit: 'Kennenlerngespräch anfragen',
+        formPrivacy: 'Deine Angaben nutze ich nur, um mich bei dir zu melden.',
+        formErrorRequired: 'Bitte fülle Name, E-Mail und Telefon aus.',
+        formErrorSend: 'Das hat leider nicht geklappt. Schreib mir gern direkt an coaching@tatsi-in-motion.com.',
+        formSuccessTitle: 'Danke, deine Anfrage ist angekommen!',
+        formSuccessText: 'Ich melde mich bald bei dir.',
+        formMailTitle: 'Fast geschafft!',
+        formMailText: 'Dein E-Mail-Programm hat sich mit deiner Anfrage geöffnet. Bitte dort noch auf Senden klicken.',
         impressumTitle: 'Impressum',
         impressumProvider: 'Angaben gemäß § 5 DDG',
         legalContact: 'Kontakt',
@@ -185,6 +203,7 @@ const translations = {
         privacyStorage: 'Im Speicher deines Browsers werden nur zwei Einstellungen abgelegt: deine Sprachauswahl, wenn du die Sprache wechselst, und deine Entscheidung zum Kalender. Diese Angaben bleiben auf deinem Gerät und werden nicht an mich gesendet.',
         privacyRights: 'Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Eine Einwilligung kannst du jederzeit für die Zukunft widerrufen. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren.',
         footerTagline: 'Mobility & Fitness Coaching für mehr Bewegungsfreiheit im Alltag.',
+        footerHealthNote: 'Mein Coaching ersetzt keine ärztliche Behandlung.',
         footerImpressum: 'Impressum',
         footerPrivacy: 'Datenschutz',
         legalHomeLabel: 'Tatsi in motion – Zur Startseite von Tatsiana Rukhlenko',
@@ -249,7 +268,7 @@ const translations = {
         heroFact1: 'No gym or equipment needed',
         heroFact2: 'Holistic approach',
         heroFact4: 'Long-term results',
-        mobileCtaPrimary: 'Book a time',
+        mobileCtaPrimary: 'Request a call',
         mobileCtaEmail: 'Email',
         forYouTitle: 'Tired of feeling held back by your body?',
         forYouLead: 'With me by your side',
@@ -258,7 +277,7 @@ const translations = {
         benefit3: 'Improve your posture',
         benefit4: 'Feel strong and independent in everyday life',
         benefit5: 'Find joy in movement again',
-        ctaBook: 'Book your free consultation',
+        ctaBook: 'Request free consultation',
         pain1: 'You sit at your desk for hours, and it is starting to show in your posture.',
         pain2: 'Your friends go bouldering, and you cancel because your body can’t keep up.',
         pain3: 'Your body feels older than you really are.',
@@ -304,26 +323,28 @@ const translations = {
         appExerciseAlt: 'App screenshot: the “Elevated Pike Pushups” exercise with the muscles it trains.',
         servicesTitle: 'My approach',
         processEyebrow: 'Process',
-        processTitle: 'From our first contact to working together long term.',
-        processOneTitle: 'Get to know each other',
-        processOneText: 'A short phone call (15 min): you tell me about your goals and expectations, and we decide if working together could be the right fit.',
-        processTwoTitle: 'Your personal approach',
-        processTwoText: 'In a video call (30 min), I present an approach tailored to your needs, and you decide whether it suits you.',
-        processThreeTitle: '1:1 onboarding',
-        processThreeText: 'In the onboarding session, I give you all the tools you need for the best possible results: training programme, nutrition, habits, tracking and more.',
-        processFourTitle: 'Working together long term',
-        processFourText: 'I’m here for you: I motivate you, answer your questions, correct your technique and continuously adapt your training programme.',
+        processTitle: 'From the first step to working together.',
+        processOneTitle: 'A short call',
+        processOneBefore: 'You fill in the ',
+        processOneLink: 'contact form',
+        processOneAfter: ', and I get in touch with you. In a phone call (15 min) we find out whether working together could be an option.',
+        processTwoTitle: 'Let’s meet on video',
+        processTwoText: 'In a free, no-obligation video call (30 min) you tell me more about your goals, and I present the offer that suits you best.',
+        processThreeTitle: 'Your onboarding',
+        processThreeText: 'Together we set everything up: training, nutrition, habits and tracking in the app.',
         aboutEyebrow: 'About me',
         aboutTitle: 'From training against my body to training with it.',
         aboutTextOne: 'For years, I pushed my body hard without really understanding what it needed or how I could support it through movement. I was working against my body instead of with it, and I had an unhealthy relationship with exercise and food. During that time, I struggled with lower back and knee pain, my weight kept going up and down, and I felt insecure in my body.',
         aboutTextChange: 'Everything changed when I became a fitness instructor. It completely shifted my perspective: I learned to combine strength, mobility and nutrition in a healthy way. Today, I am more mobile than I was at 16, and I have built a body I can rely on.',
         aboutTextTwo: 'And that is exactly what I want to help you with.',
         certTitle: 'Qualifications',
-        certPersonal: 'Personal trainer',
-        certGroup: 'Group fitness instructor',
-        certPilates: 'Pilates instructor',
-        certZumba: 'Zumba instructor',
+        certYears: 'Working as a trainer for 6 years.',
+        certPersonal: 'Personal trainer (KAF Akademie)',
+        certGroup: 'Group fitness instructor (SAFS & BETA Akademie)',
+        certPilates: 'Pilates instructor (Akademie für Sport und Gesundheit)',
         faqTitle: 'Frequently asked questions',
+        faqCallQuestion: 'What happens in the free consultation?',
+        faqCallAnswer: 'We talk on the phone for 15 minutes. You tell me about your goals and your everyday life, and together we see whether working together could be an option. The call is free and there is no obligation.',
         faqOneQuestion: 'Do I need a specific fitness level?',
         faqOneAnswer: 'Absolutely not. I’m happy to help you start from zero.',
         faqTwoQuestion: 'Do I need a gym membership?',
@@ -331,19 +352,35 @@ const translations = {
         faqThreeQuestion: 'Do I need equipment?',
         faqThreeAnswer: 'Not to get started. Depending on your level and goals, a little equipment can be useful later, for example resistance bands or dumbbells. But it stays very manageable.',
         faqCostQuestion: 'What does the coaching cost?',
-        faqCostAnswer: 'I offer different packages and approaches depending on your current situation. You will find out everything about the approach and the costs in the 30-minute video call.',
+        faqCostAnswer: 'I offer different packages and approaches depending on your current situation. You will find out everything about the approach and the costs in the free 30-minute video call.',
         faqDurationQuestion: 'How long do we work together?',
         faqDurationAnswer: 'Real change takes time. I recommend at least six months, so that movement becomes a lasting part of your daily life and you benefit in the long run.',
         faqFiveQuestion: 'In which language is the coaching?',
         faqFiveAnswer: 'In German or English, whichever you prefer.',
         contactEyebrow: 'Contact',
-        bookingTitle: 'Ready for your transformation?',
-        bookingLead: 'Book your free consultation.',
-        bookingConsentText: 'The calendar is provided by Calendly (USA) and only loads after you click the button. Calendly may then set cookies and process data such as your IP address. Your choice is saved on this device, so the calendar appears directly on your next visit. You can hide it again at any time.',
-        bookingHide: 'Hide calendar and forget my choice',
+        bookingTitle: 'Ready to start your journey?',
         bookingPrivacyLink: 'More in the privacy policy',
-        bookingButton: 'Show calendar',
-        bookingExternal: 'Open Calendly in a new tab',
+        formTopicsLegend: 'Which coaching topics interest you most?',
+        formTopicsHint: 'Choose everything that fits.',
+        formTopicNutrition: 'Nutrition',
+        formTopicMuscle: 'Building muscle',
+        formTopicMobility: 'Mobility',
+        formTopicBack: 'Back health',
+        formTopicOther: 'Something else',
+        formOtherLabel: 'What else interests you?',
+        formDetailsLegend: 'How can I reach you?',
+        formNameLabel: 'Full name',
+        formEmailLabel: 'Email',
+        formPhoneLabel: 'Phone',
+        formMessageLabel: 'Message (optional)',
+        formSubmit: 'Request free consultation',
+        formPrivacy: 'I only use your details to get back to you.',
+        formErrorRequired: 'Please fill in your name, email and phone.',
+        formErrorSend: 'Sorry, that did not work. Feel free to email me directly at coaching@tatsi-in-motion.com.',
+        formSuccessTitle: 'Thank you, your request has arrived!',
+        formSuccessText: 'I will get back to you soon.',
+        formMailTitle: 'Almost done!',
+        formMailText: 'Your email app has opened with your request. Please press send there.',
         impressumTitle: 'Imprint',
         impressumProvider: 'Information according to Section 5 DDG',
         legalContact: 'Contact',
@@ -375,6 +412,7 @@ const translations = {
         privacyStorage: 'Only two settings are saved in your browser’s storage: your language choice, if you switch the language, and your decision about the calendar. This information stays on your device and is not sent to me.',
         privacyRights: 'You have the right to access, correction, deletion, restriction of processing, data portability, and objection. You can withdraw any consent at any time with effect for the future. You also have the right to lodge a complaint with a data protection supervisory authority.',
         footerTagline: 'Mobility & Fitness Coaching for more freedom of movement in everyday life.',
+        footerHealthNote: 'My coaching does not replace medical treatment.',
         footerImpressum: 'Imprint',
         footerPrivacy: 'Privacy',
         legalHomeLabel: 'Tatsi in motion – Go to Tatsiana Rukhlenko homepage',
@@ -742,105 +780,200 @@ function initializePage() {
     }
 
     /*
-        Calendly booking calendar (two-click solution with a remembered choice).
-        Nothing is loaded from Calendly until the visitor clicks "Show calendar".
-        That click is their consent, and it is remembered on their device, so
-        on later visits the calendar appears directly. "Hide calendar" withdraws
-        the consent just as easily (Art. 7 (3) GDPR) and shows the button again.
+        Phones: the header slides away while scrolling down and comes back as
+        soon as the visitor scrolls up a little. At the top it is always shown.
     */
-    const bookingEmbed = document.querySelector('#booking-embed');
-    const calendlyConsentKey = 'calendlyConsent';
-    const bookingPlaceholder = bookingEmbed ? bookingEmbed.innerHTML : '';
+    const phoneQuery = window.matchMedia('(max-width: 640px)');
+    const siteHeader = document.querySelector('.site-header');
+    let lastScrollY = window.scrollY;
 
-    function hasCalendlyConsent() {
-        try {
-            return localStorage.getItem(calendlyConsentKey) === 'yes';
-        } catch (error) {
-            return false;
+    function updateHeaderVisibility() {
+        const y = window.scrollY;
+        const delta = y - lastScrollY;
+
+        if (!phoneQuery.matches || !siteHeader || y < siteHeader.offsetHeight || siteHeader.contains(document.activeElement)) {
+            document.body.classList.remove('header-hidden');
+        } else if (delta > 6) {
+            document.body.classList.add('header-hidden');
+        } else if (delta < -6) {
+            document.body.classList.remove('header-hidden');
+        }
+
+        if (Math.abs(delta) > 6 || y < siteHeader.offsetHeight) {
+            lastScrollY = y;
         }
     }
 
-    function saveCalendlyConsent(isGiven) {
-        try {
-            if (isGiven) {
-                localStorage.setItem(calendlyConsentKey, 'yes');
-            } else {
-                localStorage.removeItem(calendlyConsentKey);
+    window.addEventListener('scroll', updateHeaderVisibility, { passive: true });
+    phoneQuery.addEventListener('change', updateHeaderVisibility);
+
+    /*
+        Contact form (instead of the Calendly calendar).
+        The topic chips are checkboxes; "Sonstiges" opens a small text field.
+        When data-endpoint is set, the answers are sent there as JSON (a form
+        service or a Cloudflare function). While it is empty, the visitor's
+        email app opens with the answers filled in.
+    */
+    const contactForm = document.querySelector('#contact-form');
+
+    if (contactForm) {
+        const otherCheckbox = contactForm.querySelector('#topic-other');
+        const otherField = contactForm.querySelector('#topic-other-field');
+        const errorBox = contactForm.querySelector('#form-error');
+        const submitButton = contactForm.querySelector('.form-submit');
+        const successBox = document.querySelector('#form-success');
+        const requiredFields = contactForm.querySelectorAll('[required]');
+
+        const text = (key) => translations[currentLanguage][key];
+
+        function isFieldValid(field) {
+            const value = field.value.trim();
+
+            if (field.type === 'email') {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
             }
-        } catch (error) {
-            // Storage is blocked: the calendar still works for this visit.
-        }
-    }
 
-    function loadCalendly() {
-        if (!bookingEmbed || bookingEmbed.classList.contains('is-loaded')) {
-            return;
+            if (field.type === 'tel') {
+                return value.replace(/\D/g, '').length >= 6;
+            }
+
+            return value.length >= 2;
         }
 
-        const widget = document.createElement('div');
-        widget.className = 'calendly-inline-widget';
-        widget.dataset.url = bookingEmbed.dataset.calendlyUrl;
-        widget.style.minWidth = '320px';
-        widget.style.height = '700px';
-
-        const hideButton = document.createElement('button');
-        hideButton.type = 'button';
-        hideButton.className = 'booking-hide';
-        hideButton.id = 'booking-hide';
-        hideButton.dataset.i18n = 'bookingHide';
-
-        bookingEmbed.replaceChildren(widget, hideButton);
-        bookingEmbed.classList.add('is-loaded');
-        translatePage(currentLanguage);
-
-        if (window.Calendly && typeof window.Calendly.initInlineWidget === 'function') {
-            // Calendly's script is already on the page (the calendar was shown before).
-            window.Calendly.initInlineWidget({
-                url: bookingEmbed.dataset.calendlyUrl,
-                parentElement: widget,
-            });
-        } else if (!document.querySelector('script[data-calendly-script]')) {
-            const calendlyScript = document.createElement('script');
-            calendlyScript.src = 'https://assets.calendly.com/assets/external/widget.js';
-            calendlyScript.async = true;
-            calendlyScript.dataset.calendlyScript = 'true';
-            document.body.append(calendlyScript);
+        function markField(field, showError) {
+            const wrapper = field.closest('.form-field');
+            const valid = isFieldValid(field);
+            wrapper.classList.toggle('is-valid', valid);
+            wrapper.classList.toggle('is-invalid', showError && !valid);
+            field.setAttribute('aria-invalid', showError && !valid ? 'true' : 'false');
+            return valid;
         }
-    }
 
-    function hideCalendly() {
-        saveCalendlyConsent(false);
-        bookingEmbed.classList.remove('is-loaded');
-        bookingEmbed.innerHTML = bookingPlaceholder;
-        translatePage(currentLanguage);
-    }
+        otherCheckbox.addEventListener('change', () => {
+            otherField.hidden = !otherCheckbox.checked;
 
-    if (bookingEmbed) {
-        bookingEmbed.addEventListener('click', (event) => {
-            if (event.target.closest('#booking-load')) {
-                saveCalendlyConsent(true);
-                loadCalendly();
-            } else if (event.target.closest('#booking-hide')) {
-                hideCalendly();
+            if (otherCheckbox.checked) {
+                otherField.querySelector('input').focus();
             }
         });
 
-        // Visitors who already agreed see the calendar directly. It loads as they
-        // approach the section, so the top of the page stays fast.
-        if (hasCalendlyConsent()) {
-            if ('IntersectionObserver' in window) {
-                const bookingObserver = new IntersectionObserver((entries) => {
-                    if (entries.some((entry) => entry.isIntersecting)) {
-                        bookingObserver.disconnect();
-                        loadCalendly();
-                    }
-                }, { rootMargin: '600px 0px' });
+        requiredFields.forEach((field) => {
+            field.addEventListener('input', () => {
+                markField(field, field.closest('.form-field').classList.contains('is-invalid'));
+            });
+            field.addEventListener('blur', () => {
+                if (field.value.trim() !== '') {
+                    markField(field, true);
+                }
+            });
+        });
 
-                bookingObserver.observe(bookingEmbed);
-            } else {
-                loadCalendly();
-            }
+        function collectAnswers() {
+            const data = new FormData(contactForm);
+            const topicNames = {
+                nutrition: text('formTopicNutrition'),
+                muscle: text('formTopicMuscle'),
+                mobility: text('formTopicMobility'),
+                back: text('formTopicBack'),
+                other: text('formTopicOther'),
+            };
+
+            return {
+                name: (data.get('name') || '').trim(),
+                email: (data.get('email') || '').trim(),
+                phone: (data.get('phone') || '').trim(),
+                topics: data.getAll('topics').map((topic) => topicNames[topic]),
+                other: (data.get('other') || '').trim(),
+                message: (data.get('message') || '').trim(),
+                language: currentLanguage,
+            };
         }
+
+        function showSuccess(titleKey, textKey) {
+            const title = successBox.querySelector('h3');
+            const paragraph = successBox.querySelector('p');
+            title.dataset.i18n = titleKey;
+            paragraph.dataset.i18n = textKey;
+            title.textContent = text(titleKey);
+            paragraph.textContent = text(textKey);
+            contactForm.hidden = true;
+            successBox.hidden = false;
+            successBox.focus();
+        }
+
+        function openEmailApp(answers) {
+            const lines = [
+                `${text('formNameLabel')}: ${answers.name}`,
+                `${text('formEmailLabel')}: ${answers.email}`,
+                `${text('formPhoneLabel')}: ${answers.phone}`,
+                `${text('formTopicsLegend')} ${answers.topics.join(', ') || '-'}`,
+            ];
+
+            if (answers.other) {
+                lines.push(`${text('formTopicOther')}: ${answers.other}`);
+            }
+
+            if (answers.message) {
+                lines.push('', answers.message);
+            }
+
+            const subject = `${text('formSubmit')}: ${answers.name}`;
+            window.location.href = `mailto:${contactForm.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+        }
+
+        contactForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            errorBox.hidden = true;
+
+            const invalidFields = [...requiredFields].filter((field) => !markField(field, true));
+
+            if (invalidFields.length > 0) {
+                errorBox.dataset.i18n = 'formErrorRequired';
+                errorBox.textContent = text('formErrorRequired');
+                errorBox.hidden = false;
+                invalidFields[0].focus();
+                return;
+            }
+
+            // Spam bots fill in the hidden field; people never see it.
+            if (contactForm.elements.website.value !== '') {
+                showSuccess('formSuccessTitle', 'formSuccessText');
+                return;
+            }
+
+            const answers = collectAnswers();
+            const endpoint = contactForm.dataset.endpoint;
+
+            if (!endpoint) {
+                openEmailApp(answers);
+                showSuccess('formMailTitle', 'formMailText');
+                return;
+            }
+
+            submitButton.disabled = true;
+            submitButton.classList.add('is-sending');
+
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    body: JSON.stringify(answers),
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Status ${response.status}`);
+                }
+
+                showSuccess('formSuccessTitle', 'formSuccessText');
+            } catch (error) {
+                errorBox.dataset.i18n = 'formErrorSend';
+                errorBox.textContent = text('formErrorSend');
+                errorBox.hidden = false;
+            } finally {
+                submitButton.disabled = false;
+                submitButton.classList.remove('is-sending');
+            }
+        });
     }
 }
 

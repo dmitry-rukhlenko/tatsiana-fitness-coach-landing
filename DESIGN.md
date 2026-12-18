@@ -86,9 +86,13 @@ color in the CSS stays `#BCF7F3`.
 - The menu is always visible, with no menu button. It has five items: My
   approach / Mein Ansatz (`#for-you`, so it starts at "Sound familiar?" and covers the first three sections and the concept), The process / Der Ablauf (`#process`),
   About me / Ãber mich (`#about`), FAQ (`#faq`), and the Free consultation /
-  Kostenlose Beratung button (`#booking`). From 981px up it sits in one row
+  Kennenlerngespräch button (`#booking`). From 981px up it sits in one row
   next to the logo. On smaller screens the header has two rows: logo and
-  language on top, the menu centred below (on phones in two short rows).
+  language on top, the menu centred below. On phones (up to 640px) the
+  header slides away while scrolling down and comes back on the way up, and
+  on the home page it has no booking button, because the bottom bar has one
+  (Dima's review, step 4, Tatsiana's choice). The four menu links then fit
+  in one row.
   `--header-height` is set to the full header height for each screen size, so
   menu links do not scroll a section under the header.
 - Only the menu has a teal background (`#1D6964`, the button color), so it
@@ -104,6 +108,9 @@ color in the CSS stays `#BCF7F3`.
 - Use real photos as trust anchors, especially in hero and about sections.
 - Photos support the text and must not dominate: photo columns stay narrower
   than the text column, and photo frames do not stretch to the text height.
+- On phones the main heading is a little smaller (about 26px), so the
+  German heading needs three lines instead of four (Dima's review, step 5).
+  No extra portrait in the first screen (Tatsiana's choice).
 - The hero photo keeps its original vertical 2:3 shape on every screen, so the
   head and feet are never cropped. Limit its width, not its height (sizes
   below).
@@ -125,12 +132,15 @@ color in the CSS stays `#BCF7F3`.
   text, three short facts (`.hero-facts`: at home and without equipment,
   holistic approach, long-term results) in a wrapping row (one column
   on narrow phones) with check marks, not pills, so they do not look
-  like buttons, and the "Free consultation" button. On
+  like buttons, and the "Kennenlerngespräch anfragen" button. On
   the right: the photo with the same thin teal line as the other photos
   (no shadow), but as an upright rectangle with equal corners. No background
   card, no blue and no decorative circle (her wish). The flowing lines were removed with this
   design. On phones: text first, then the photo.
 - The concept section has no photo; its round graphic is the visual.
+- No thick coloured stripes on the edge of boxes. Boxes have a thin light
+  line and softly rounded corners (the concept list: 14px) (Dima's review,
+  step 6).
 - The process photo (`.process-media`) also keeps its vertical 2:3 shape on every
   screen. Limit its width, not its height. Do not give photo frames a fixed
   height, because that crops heads, hands, and feet.
@@ -171,8 +181,8 @@ color in the CSS stays `#BCF7F3`.
 - Primary buttons use dark background and white text.
 - Secondary buttons use a light surface and a quiet border.
 - Buttons should have visible hover, focus, and active states.
-- Button text should describe the action, for example `Beratung anfragen` or `Termin buchen`.
-- On mobile, the primary booking action may stay reachable in a compact bottom bar until the visitor reaches the booking calendar.
+- Button text should describe the action, for example `Kennenlerngespräch anfragen`.
+- On mobile, the primary booking action may stay reachable in a compact bottom bar until the visitor reaches the booking form.
 
 ### Cards And Tiles
 
@@ -196,7 +206,8 @@ color in the CSS stays `#BCF7F3`.
   teal check marks in aqua circles. Up to 860px the cards stack and the
   arrow points down. Below, the closing sentence "Wenn du dich hier
   wiederfindest: Es liegt nicht an dir. Dir hat nur der richtige Weg
-  gefehlt." in the script font, then the booking button.
+  gefehlt." in the script font (no booking button here any more, Tatsiana's
+  choice).
 - Every starting point (`#start`): the handstand photo
   `tatsiana-about-handstand.jpg` on the left (top-right and bottom-left
   corners strongly rounded), the heading "Egal, wo du gerade stehst.", three
@@ -218,9 +229,14 @@ color in the CSS stays `#BCF7F3`.
 
 ### Process
 
-- The four process steps must read as a sequence, not as four separate cards.
-  Each step has a filled teal number circle, and one thin teal line connects
-  the circles like a timeline. No arrows: they were tried and rejected.
+- The three process steps must read as a sequence, not as four separate cards.
+  Overview style (Tatsiana's choice, from her Instagram slide "How we get
+  started"): no cards; each step has a filled teal circle with a white icon
+  (phone, video, app) instead of a number, a thin aqua line
+  connects the circles, the step title is in the script font, then one short
+  sentence. No lead line under the heading (Tatsiana's choice). All three steps sit together in one white box (no closing
+  script line, Tatsiana's choice). The fourth step "Jeden Montag" was removed (Tatsiana's choice); the texts use the full width of the column. Earlier: white cards with number circles. No arrows: they were
+  tried and rejected.
 - The steps always stand under each other (Tatsiana's choice), with the
   numbers on a vertical line to the left of the cards. The stone-wall photo
   (`tatsiana-offer.jpg`, class `process-media`) sits to the right of the
@@ -241,15 +257,17 @@ color in the CSS stays `#BCF7F3`.
 - The icons are simple line drawings (SVG, written directly in
   `index.html`), not emojis (Tatsiana's choice: more professional). Never
   load an icon library from another server.
-- A centred "Kostenloses Kennenlerngespräch buchen" / "Book your free
-  consultation" button (`.section-cta`, key `ctaBook`) follows each larger
-  section. The menu button stays short ("Kennenlerngespräch").
-  In the process section it is left-aligned with the step cards on wide
-  screens (Tatsiana's wish), centred on tablets and phones.
+- One name for every booking button (Dima's review, step 3): "Kennenlerngespräch
+  anfragen" / "Request free consultation" (`ctaBook`, also the form button). The menu button stays
+  short: "Kennenlerngespräch" / "Free consultation"; the mobile bar says "Gespräch
+  anfragen" / "Request a call". There are five big buttons (Tatsiana's
+  choice): in the hero, after "Egal, wo du gerade stehst", after the
+  everyday section, after the concept and after "Über mich". The pain and
+  process sections have none (the process links to the form in step 1).
 - Do not add session lengths or frequencies for the 1:1 training until
   Tatsiana confirms them.
-- In the process section (`#process`), after the four steps, the photo and
-  the booking button, closing the section without its own button (Tatsiana
+- In the process section (`#process`), after the three steps and the photo,
+  closing the section without its own button (Tatsiana
   moved it there from below the concept):
   "Alles in einer App: Du musst dir nichts mehr selbst zusammensuchen." / "Everything in one app: no more piecing it all together yourself."
   (`.app-preview`). One phone lying tilted in 3D (`.phone-3d`, her wish,
@@ -275,21 +293,33 @@ color in the CSS stays `#BCF7F3`.
 
 ### Booking And Contact
 
-- There is no contact form on the site. Visitors book the free consultation
-  through the Calendly calendar in `#booking` at the bottom of the page.
+- Visitors ask for the free call through the contact form in `#booking` at
+  the bottom of the page (Tatsiana replaced the Calendly calendar with it):
+  topic chips (Ernährung, Muskelaufbau, Beweglichkeit, Rückengesundheit,
+  Sonstiges with its own text field), then name, email and phone (required)
+  and an optional message. Tatsiana calls back.
 - Every consultation button (header, hero, services, mobile bar) links
   to `#booking`.
 - Booking block (dark teal background): the heading and short text across the full
-  width (her choice), below them the white box with the calendar note and
-  button, or the loaded calendar.
+  width (her choice), below them the white form card. After sending, the card
+  shows a thank-you message with a tick that draws itself.
 - The footer follows directly below in three parts: name and tagline on
   the left, "Kontakt" / "Contact" with the email and Instagram rows in the
   middle (`id="contact"`, linked from the legal page), and Impressum and
   Datenschutz on the right. Small, muted text with a thin line on top. On
   phones the three parts stack. (Tatsiana moved email and Instagram from
-  the booking block into the footer.)
-- If a form is added again, every input needs a visible label and required
-  fields use native HTML validation.
+  the booking block into the footer.) Under the tagline, on every page, a
+  short health note: "Mein Coaching ersetzt keine ärztliche Behandlung." /
+  "My coaching does not replace medical treatment." (`footerHealthNote`).
+- The booking heading is "Bereit, deinen Weg zu starten?" / "Ready to start
+  your journey?" (no transformation wording). Nothing else stands between the heading and
+  the form (the facts about the call were dropped, Tatsiana's choice). Under the send button a short privacy
+  note with the privacy link; Dima checks the wording before publishing.
+- The form is sent to the address in `data-endpoint` on `#contact-form`. While
+  it is empty, the visitor's email app opens with the answers filled in. A
+  hidden trap field (`website`) catches spam bots.
+- Every form input has a visible label (it floats up when typing); required
+  fields are checked by script.js with a clear error message.
 
 ### Legal
 
@@ -363,17 +393,11 @@ color in the CSS stays `#BCF7F3`.
 
 - Desktop and mobile layouts have no horizontal overflow.
 - DE/EN switching updates all visible text.
-- All consultation buttons scroll to the booking calendar.
-- On a first visit, nothing loads from Calendly until "Show calendar" is clicked.
+- All consultation buttons scroll to the contact form.
+- The form shows an error for missing name, email or phone, and a thank-you
+  message after sending.
 - No analytics, pixels, Google Fonts, or cookie banner are loaded.
-- The only third-party widget is the Calendly booking calendar in `#booking`.
-  On a first visit nothing from Calendly loads: no requests, no cookies. It
-  loads only after the visitor clicks "Show calendar" (two-click solution), and
-  a direct link to open Calendly in a new tab is always offered.
-- That click is the visitor's consent. It is stored in `localStorage` as
-  `calendlyConsent`, so on later visits the calendar loads directly (when the
-  visitor scrolls near it). The note above the button says the choice is saved.
-  "Hide calendar and forget my choice" below the calendar removes the stored
-  consent and shows the button again; withdrawing must stay as easy as agreeing.
+- There is no third-party widget on the page (the Calendly calendar was
+  replaced by the contact form, Tatsiana's choice).
 - Any other third-party content must follow the same rules.
 - Footer legal links work.
