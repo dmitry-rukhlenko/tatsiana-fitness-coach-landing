@@ -108,6 +108,9 @@ color in the CSS stays `#BCF7F3`.
 - Use real photos as trust anchors, especially in hero and about sections.
 - Photos support the text and must not dominate: photo columns stay narrower
   than the text column, and photo frames do not stretch to the text height.
+- On phones the main heading is a little smaller (about 26px), so the
+  German heading needs three lines instead of four (Dima's review, step 5).
+  No extra portrait in the first screen (Tatsiana's choice).
 - The hero photo keeps its original vertical 2:3 shape on every screen, so the
   head and feet are never cropped. Limit its width, not its height (sizes
   below).
