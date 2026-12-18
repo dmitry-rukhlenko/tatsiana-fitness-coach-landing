@@ -219,8 +219,14 @@ color in the CSS stays `#BCF7F3`.
 ### Process
 
 - The four process steps must read as a sequence, not as four separate cards.
-  Each step has a filled teal number circle, and one thin teal line connects
-  the circles like a timeline. No arrows: they were tried and rejected.
+  Overview style (Tatsiana's choice, from her Instagram slide "How we get
+  started"): no cards; each step has a filled teal circle with a white icon
+  (phone, video, app, calendar) instead of a number, a thin aqua line
+  connects the circles, the step title is in the script font, then one short
+  sentence. A lead line under the heading ("Der Start ist einfacher, als du
+  denkst.") and a short script line after the steps ("Ein kleiner Schritt
+  genügt."). Earlier: white cards with number circles. No arrows: they were
+  tried and rejected.
 - The steps always stand under each other (Tatsiana's choice), with the
   numbers on a vertical line to the left of the cards. The stone-wall photo
   (`tatsiana-offer.jpg`, class `process-media`) sits to the right of the

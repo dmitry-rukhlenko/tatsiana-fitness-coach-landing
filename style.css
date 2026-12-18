@@ -1735,6 +1735,100 @@ p {
     background: var(--color-teal);
 }
 
+/* Overview style (Tatsiana's choice, like her Instagram slide): no cards,
+   a filled teal circle with a white icon for each step, a thin line between
+   the circles, the step title in the script font, one short sentence, and a
+   short script line at the end. */
+.process-lead {
+    margin: 12px 0 0;
+    font-size: 1.12rem;
+}
+
+.process-grid {
+    gap: 30px;
+    padding-left: 80px;
+}
+
+.process-step,
+.process-step:hover,
+.process-step:focus-within,
+.process-step:active {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    transform: none;
+}
+
+.process-step .process-icon {
+    top: 0;
+    left: -80px;
+    width: 58px;
+    height: 58px;
+    box-shadow: none;
+}
+
+.process-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.process-step:not(:last-of-type)::after {
+    top: 68px;
+    bottom: -20px;
+    left: -52px;
+    background: var(--color-aqua);
+}
+
+.process-step:last-of-type::after {
+    content: none;
+}
+
+.process-step h3 {
+    margin: 0 0 4px;
+    color: var(--color-teal);
+    font-family: var(--font-script);
+    font-size: clamp(1.7rem, 3vw, 2.05rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.process-step p {
+    max-width: 520px;
+    font-size: 1.12rem;
+    color: var(--color-text);
+}
+
+.process-closing {
+    margin: 6px 0 0;
+    color: var(--color-teal);
+    font-family: var(--font-script);
+    font-size: clamp(1.6rem, 3.2vw, 2rem);
+    line-height: 1.2;
+}
+
+@media (max-width: 640px) {
+    .process-grid {
+        padding-left: 66px;
+    }
+
+    .process-step .process-icon {
+        left: -66px;
+        width: 50px;
+        height: 50px;
+    }
+
+    .process-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .process-step:not(:last-of-type)::after {
+        top: 58px;
+        left: -42px;
+    }
+}
+
 /* Tablets and phones: the steps use the full width and the photo goes below
    them, centred. Next to the photo the cards became too narrow. */
 @media (max-width: 980px) {
