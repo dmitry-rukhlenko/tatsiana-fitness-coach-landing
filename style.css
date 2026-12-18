@@ -1794,7 +1794,6 @@ p {
 }
 
 .process-step p {
-    max-width: 520px;
     font-size: 1.12rem;
     color: var(--color-text);
 }
