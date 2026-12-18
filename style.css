@@ -1739,11 +1739,6 @@ p {
    a filled teal circle with a white icon for each step, a thin line between
    the circles, the step title in the script font, one short sentence, and a
    short script line at the end. */
-.process-lead {
-    margin: 12px 0 0;
-    font-size: 1.12rem;
-}
-
 /* One white box behind all three steps (Tatsiana's choice). */
 .process-grid {
     gap: 30px;

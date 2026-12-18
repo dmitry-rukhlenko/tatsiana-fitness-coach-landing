@@ -223,8 +223,7 @@ color in the CSS stays `#BCF7F3`.
   started"): no cards; each step has a filled teal circle with a white icon
   (phone, video, app) instead of a number, a thin aqua line
   connects the circles, the step title is in the script font, then one short
-  sentence. A lead line under the heading ("Der Start ist einfacher, als du
-  denkst."). All three steps sit together in one white box (no closing
+  sentence. No lead line under the heading (Tatsiana's choice). All three steps sit together in one white box (no closing
   script line, Tatsiana's choice). The fourth step "Jeden Montag" was removed (Tatsiana's choice); the texts use the full width of the column. Earlier: white cards with number circles. No arrows: they were
   tried and rejected.
 - The steps always stand under each other (Tatsiana's choice), with the
