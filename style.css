@@ -3125,3 +3125,30 @@ p {
     background: var(--color-aqua);
     color: var(--color-teal);
 }
+
+/* Phones: the header slides away while scrolling down and comes back on the
+   way up (Dima's review, step 4). On the home page the bottom bar already has
+   the booking button, so the header does not repeat it. */
+@media (max-width: 640px) {
+    :root {
+        --header-height: 92px;
+    }
+
+    .site-header {
+        transition: transform 0.3s ease;
+    }
+
+    body.header-hidden .site-header {
+        transform: translateY(-100%);
+    }
+
+    body:has(.mobile-conversion-bar) .site-nav .nav-cta {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+    .site-header {
+        transition: none;
+    }
+}

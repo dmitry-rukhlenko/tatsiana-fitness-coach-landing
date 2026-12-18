@@ -88,7 +88,11 @@ color in the CSS stays `#BCF7F3`.
   About me / Ãber mich (`#about`), FAQ (`#faq`), and the Free consultation /
   Kennenlerngespräch button (`#booking`). From 981px up it sits in one row
   next to the logo. On smaller screens the header has two rows: logo and
-  language on top, the menu centred below (on phones in two short rows).
+  language on top, the menu centred below. On phones (up to 640px) the
+  header slides away while scrolling down and comes back on the way up, and
+  on the home page it has no booking button, because the bottom bar has one
+  (Dima's review, step 4, Tatsiana's choice). The four menu links then fit
+  in one row.
   `--header-height` is set to the full header height for each screen size, so
   menu links do not scroll a section under the header.
 - Only the menu has a teal background (`#1D6964`, the button color), so it

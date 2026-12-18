@@ -780,6 +780,34 @@ function initializePage() {
     }
 
     /*
+        Phones: the header slides away while scrolling down and comes back as
+        soon as the visitor scrolls up a little. At the top it is always shown.
+    */
+    const phoneQuery = window.matchMedia('(max-width: 640px)');
+    const siteHeader = document.querySelector('.site-header');
+    let lastScrollY = window.scrollY;
+
+    function updateHeaderVisibility() {
+        const y = window.scrollY;
+        const delta = y - lastScrollY;
+
+        if (!phoneQuery.matches || !siteHeader || y < siteHeader.offsetHeight || siteHeader.contains(document.activeElement)) {
+            document.body.classList.remove('header-hidden');
+        } else if (delta > 6) {
+            document.body.classList.add('header-hidden');
+        } else if (delta < -6) {
+            document.body.classList.remove('header-hidden');
+        }
+
+        if (Math.abs(delta) > 6 || y < siteHeader.offsetHeight) {
+            lastScrollY = y;
+        }
+    }
+
+    window.addEventListener('scroll', updateHeaderVisibility, { passive: true });
+    phoneQuery.addEventListener('change', updateHeaderVisibility);
+
+    /*
         Contact form (instead of the Calendly calendar).
         The topic chips are checkboxes; "Sonstiges" opens a small text field.
         When data-endpoint is set, the answers are sent there as JSON (a form
