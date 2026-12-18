@@ -299,10 +299,8 @@ color in the CSS stays `#BCF7F3`.
   short health note: "Mein Coaching ersetzt keine ärztliche Behandlung." /
   "My coaching does not replace medical treatment." (`footerHealthNote`).
 - The booking heading is "Bereit, deinen Weg zu starten?" / "Ready to start
-  your journey?" (no transformation wording). Below it, instead of a sentence,
-  two short facts without check marks (`.booking-facts`, Tatsiana's choice): "15
-  Minuten am Telefon", "Kostenlos und unverbindlich" (the language fact was
-  dropped, Tatsiana's choice). Under the send button a short privacy
+  your journey?" (no transformation wording). Nothing else stands between the heading and
+  the form (the facts about the call were dropped, Tatsiana's choice). Under the send button a short privacy
   note with the privacy link; Dima checks the wording before publishing.
 - The form is sent to the address in `data-endpoint` on `#contact-form`. While
   it is empty, the visitor's email app opens with the answers filled in. A

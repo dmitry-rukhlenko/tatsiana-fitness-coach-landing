@@ -1030,19 +1030,6 @@ p {
     color: var(--color-white);
 }
 
-.booking-facts {
-    margin-top: 18px;
-}
-
-.booking-facts li {
-    color: var(--color-white);
-}
-
-/* No check marks in the booking block (Tatsiana's choice). */
-.booking-facts li::before {
-    content: none;
-}
-
 /* The white card that holds the form (and the thank-you message). */
 .contact-card {
     border-radius: var(--radius-md);
