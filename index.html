@@ -371,9 +371,10 @@
         <!--
             Contact form instead of the Calendly calendar (Tatsiana's choice): the
             visitor leaves name, email, phone and her topics, Tatsiana calls back.
-            data-endpoint is the address the form is sent to (a form service or a
-            Cloudflare function). While it is empty, script.js opens the visitor's
-            email app with the filled-in message instead.
+            The answers go to Web3Forms (data-endpoint), which emails them to
+            coaching@tatsi-in-motion.com. data-access-key only says which inbox
+            receives them, so it may be public. Without data-endpoint, script.js
+            opens the visitor's email app with the filled-in message instead.
         -->
         <section class="booking-section section-panel reveal" id="booking" aria-labelledby="booking-title">
             <div class="booking-copy">
@@ -381,7 +382,7 @@
             </div>
 
             <div class="contact-card">
-                <form class="contact-form" id="contact-form" data-endpoint="" data-mailto="coaching@tatsi-in-motion.com" novalidate>
+                <form class="contact-form" id="contact-form" data-endpoint="https://api.web3forms.com/submit" data-access-key="da762a45-abb8-40c3-b514-b3ea43ee2402" data-mailto="coaching@tatsi-in-motion.com" novalidate>
                     <fieldset class="topic-fieldset">
                         <legend class="form-step-title"><span class="form-step-number" aria-hidden="true">1</span><span data-i18n="formTopicsLegend">Welche Coaching-Themen interessieren dich am meisten?</span></legend>
                         <p class="form-hint" data-i18n="formTopicsHint">Wähle alles, was passt.</p>
@@ -470,7 +471,7 @@
                             <svg class="form-submit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                         </button>
                         <p class="form-privacy">
-                            <span data-i18n="formPrivacy">Deine Angaben nutze ich nur, um mich bei dir zu melden.</span>
+                            <span data-i18n="formPrivacy">Deine Angaben werden über den Dienst Web3Forms an mich gesendet, und ich nutze sie nur, um mich bei dir zu melden.</span>
                             <a href="datenschutz.html" data-i18n="bookingPrivacyLink">Mehr in der Datenschutzerklärung</a>
                         </p>
                     </div>

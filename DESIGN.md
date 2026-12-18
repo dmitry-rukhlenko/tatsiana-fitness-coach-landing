@@ -316,7 +316,10 @@ color in the CSS stays `#BCF7F3`.
   the form (the facts about the call were dropped, Tatsiana's choice). Under the send button a short privacy
   note with the privacy link; Dima checks the wording before publishing.
 - The form is sent to the address in `data-endpoint` on `#contact-form`. While
-  it is empty, the visitor's email app opens with the answers filled in. A
+  it is empty, the visitor's email app opens with the answers filled in. Since
+  18 December 2026 it goes to Web3Forms (`data-access-key`), which emails the
+  answers to coaching@tatsi-in-motion.com with a German subject; the
+  Datenschutz page names Web3Forms (Tatsiana's choice). A
   hidden trap field (`website`) catches spam bots.
 - Every form input has a visible label (it floats up when typing); required
   fields are checked by script.js with a clear error message.
