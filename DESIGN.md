@@ -172,7 +172,7 @@ color in the CSS stays `#BCF7F3`.
 - Secondary buttons use a light surface and a quiet border.
 - Buttons should have visible hover, focus, and active states.
 - Button text should describe the action, for example `Beratung anfragen` or `Termin buchen`.
-- On mobile, the primary booking action may stay reachable in a compact bottom bar until the visitor reaches the booking calendar.
+- On mobile, the primary booking action may stay reachable in a compact bottom bar until the visitor reaches the booking form.
 
 ### Cards And Tiles
 
@@ -280,13 +280,16 @@ color in the CSS stays `#BCF7F3`.
 
 ### Booking And Contact
 
-- There is no contact form on the site. Visitors book the free consultation
-  through the Calendly calendar in `#booking` at the bottom of the page.
+- Visitors ask for the free call through the contact form in `#booking` at
+  the bottom of the page (Tatsiana replaced the Calendly calendar with it):
+  topic chips (Ernährung, Muskelaufbau, Beweglichkeit, Rückengesundheit,
+  Sonstiges with its own text field), then name, email and phone (required)
+  and an optional message. Tatsiana calls back.
 - Every consultation button (header, hero, services, mobile bar) links
   to `#booking`.
 - Booking block (dark teal background): the heading and short text across the full
-  width (her choice), below them the white box with the calendar note and
-  button, or the loaded calendar.
+  width (her choice), below them the white form card. After sending, the card
+  shows a thank-you message with a tick that draws itself.
 - The footer follows directly below in three parts: name and tagline on
   the left, "Kontakt" / "Contact" with the email and Instagram rows in the
   middle (`id="contact"`, linked from the legal page), and Impressum and
@@ -299,11 +302,13 @@ color in the CSS stays `#BCF7F3`.
   your journey?" (no transformation wording). Below it, instead of a sentence,
   two short facts with the hero's check marks (`.booking-facts`): "15
   Minuten am Telefon", "Kostenlos und unverbindlich" (the language fact was
-  dropped, Tatsiana's choice). The Calendly note is shortened but keeps every point (USA, loads
-  only after the click, cookies and IP address, choice saved and can be
-  undone, privacy link); Dima checks the wording before publishing.
-- If a form is added again, every input needs a visible label and required
-  fields use native HTML validation.
+  dropped, Tatsiana's choice). Under the send button a short privacy
+  note with the privacy link; Dima checks the wording before publishing.
+- The form is sent to the address in `data-endpoint` on `#contact-form`. While
+  it is empty, the visitor's email app opens with the answers filled in. A
+  hidden trap field (`website`) catches spam bots.
+- Every form input has a visible label (it floats up when typing); required
+  fields are checked by script.js with a clear error message.
 
 ### Legal
 
@@ -377,20 +382,11 @@ color in the CSS stays `#BCF7F3`.
 
 - Desktop and mobile layouts have no horizontal overflow.
 - DE/EN switching updates all visible text.
-- All consultation buttons scroll to the booking calendar.
-- On a first visit, nothing loads from Calendly until "Show calendar" is clicked.
+- All consultation buttons scroll to the contact form.
+- The form shows an error for missing name, email or phone, and a thank-you
+  message after sending.
 - No analytics, pixels, Google Fonts, or cookie banner are loaded.
-- The only third-party widget is the Calendly booking calendar in `#booking`.
-  On a first visit nothing from Calendly loads: no requests, no cookies. It
-  loads only after the visitor clicks "Show calendar" (two-click solution), and
-  a direct link to open Calendly in a new tab is always offered.
-- That click is the visitor's consent. It is stored in `localStorage` as
-  `calendlyConsent`, so on later visits the calendar loads directly (when the
-  visitor scrolls near it). The button and the Calendly link come first; the
-  note (Calendly, cookies, the saved choice, privacy link) sits right below
-  them in small muted text, still visible before the click (Dima's review,
-  Tatsiana's choice).
-  "Hide calendar and forget my choice" below the calendar removes the stored
-  consent and shows the button again; withdrawing must stay as easy as agreeing.
+- There is no third-party widget on the page (the Calendly calendar was
+  replaced by the contact form, Tatsiana's choice).
 - Any other third-party content must follow the same rules.
 - Footer legal links work.

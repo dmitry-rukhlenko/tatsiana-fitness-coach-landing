@@ -150,11 +150,28 @@ const translations = {
         bookingTitle: 'Bereit, deinen Weg zu starten?',
         bookingFactOne: '15 Minuten am Telefon',
         bookingFactTwo: 'Kostenlos und unverbindlich',
-        bookingConsentText: 'Der Kalender kommt von Calendly (USA) und lädt erst nach deinem Klick. Calendly kann dann Cookies setzen und deine IP-Adresse verarbeiten. Deine Wahl wird auf diesem Gerät gespeichert, du kannst den Kalender jederzeit wieder ausblenden.',
-        bookingHide: 'Kalender ausblenden und Auswahl vergessen',
         bookingPrivacyLink: 'Mehr in der Datenschutzerklärung',
-        bookingButton: 'Kalender anzeigen',
-        bookingExternal: 'Calendly in neuem Tab öffnen',
+        formTopicsLegend: 'Welche Coaching-Themen interessieren dich am meisten?',
+        formTopicsHint: 'Wähle alles, was passt.',
+        formTopicNutrition: 'Ernährung',
+        formTopicMuscle: 'Muskelaufbau',
+        formTopicMobility: 'Beweglichkeit',
+        formTopicBack: 'Rückengesundheit',
+        formTopicOther: 'Sonstiges',
+        formOtherLabel: 'Was interessiert dich noch?',
+        formDetailsLegend: 'Wie erreiche ich dich?',
+        formNameLabel: 'Voller Name',
+        formEmailLabel: 'E-Mail',
+        formPhoneLabel: 'Telefon',
+        formMessageLabel: 'Nachricht (freiwillig)',
+        formSubmit: 'Kennenlerngespräch anfragen',
+        formPrivacy: 'Deine Angaben nutze ich nur, um mich bei dir zu melden.',
+        formErrorRequired: 'Bitte fülle Name, E-Mail und Telefon aus.',
+        formErrorSend: 'Das hat leider nicht geklappt. Schreib mir gern direkt an coaching@tatsi-in-motion.com.',
+        formSuccessTitle: 'Danke, deine Anfrage ist angekommen!',
+        formSuccessText: 'Ich melde mich bald bei dir.',
+        formMailTitle: 'Fast geschafft!',
+        formMailText: 'Dein E-Mail-Programm hat sich mit deiner Anfrage geöffnet. Bitte dort noch auf Senden klicken.',
         impressumTitle: 'Impressum',
         impressumProvider: 'Angaben gemäß § 5 DDG',
         legalContact: 'Kontakt',
@@ -342,11 +359,28 @@ const translations = {
         bookingTitle: 'Ready to start your journey?',
         bookingFactOne: '15 minutes by phone',
         bookingFactTwo: 'Free, no obligation',
-        bookingConsentText: 'The calendar comes from Calendly (USA) and only loads after you click. Calendly may then set cookies and process your IP address. Your choice is saved on this device, and you can hide the calendar again at any time.',
-        bookingHide: 'Hide calendar and forget my choice',
         bookingPrivacyLink: 'More in the privacy policy',
-        bookingButton: 'Show calendar',
-        bookingExternal: 'Open Calendly in a new tab',
+        formTopicsLegend: 'Which coaching topics interest you most?',
+        formTopicsHint: 'Choose everything that fits.',
+        formTopicNutrition: 'Nutrition',
+        formTopicMuscle: 'Building muscle',
+        formTopicMobility: 'Mobility',
+        formTopicBack: 'Back health',
+        formTopicOther: 'Something else',
+        formOtherLabel: 'What else interests you?',
+        formDetailsLegend: 'How can I reach you?',
+        formNameLabel: 'Full name',
+        formEmailLabel: 'Email',
+        formPhoneLabel: 'Phone',
+        formMessageLabel: 'Message (optional)',
+        formSubmit: 'Request your intro call',
+        formPrivacy: 'I only use your details to get back to you.',
+        formErrorRequired: 'Please fill in your name, email and phone.',
+        formErrorSend: 'Sorry, that did not work. Feel free to email me directly at coaching@tatsi-in-motion.com.',
+        formSuccessTitle: 'Thank you, your request has arrived!',
+        formSuccessText: 'I will get back to you soon.',
+        formMailTitle: 'Almost done!',
+        formMailText: 'Your email app has opened with your request. Please press send there.',
         impressumTitle: 'Imprint',
         impressumProvider: 'Information according to Section 5 DDG',
         legalContact: 'Contact',
@@ -746,105 +780,172 @@ function initializePage() {
     }
 
     /*
-        Calendly booking calendar (two-click solution with a remembered choice).
-        Nothing is loaded from Calendly until the visitor clicks "Show calendar".
-        That click is their consent, and it is remembered on their device, so
-        on later visits the calendar appears directly. "Hide calendar" withdraws
-        the consent just as easily (Art. 7 (3) GDPR) and shows the button again.
+        Contact form (instead of the Calendly calendar).
+        The topic chips are checkboxes; "Sonstiges" opens a small text field.
+        When data-endpoint is set, the answers are sent there as JSON (a form
+        service or a Cloudflare function). While it is empty, the visitor's
+        email app opens with the answers filled in.
     */
-    const bookingEmbed = document.querySelector('#booking-embed');
-    const calendlyConsentKey = 'calendlyConsent';
-    const bookingPlaceholder = bookingEmbed ? bookingEmbed.innerHTML : '';
+    const contactForm = document.querySelector('#contact-form');
 
-    function hasCalendlyConsent() {
-        try {
-            return localStorage.getItem(calendlyConsentKey) === 'yes';
-        } catch (error) {
-            return false;
-        }
-    }
+    if (contactForm) {
+        const otherCheckbox = contactForm.querySelector('#topic-other');
+        const otherField = contactForm.querySelector('#topic-other-field');
+        const errorBox = contactForm.querySelector('#form-error');
+        const submitButton = contactForm.querySelector('.form-submit');
+        const successBox = document.querySelector('#form-success');
+        const requiredFields = contactForm.querySelectorAll('[required]');
 
-    function saveCalendlyConsent(isGiven) {
-        try {
-            if (isGiven) {
-                localStorage.setItem(calendlyConsentKey, 'yes');
-            } else {
-                localStorage.removeItem(calendlyConsentKey);
+        const text = (key) => translations[currentLanguage][key];
+
+        function isFieldValid(field) {
+            const value = field.value.trim();
+
+            if (field.type === 'email') {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
             }
-        } catch (error) {
-            // Storage is blocked: the calendar still works for this visit.
-        }
-    }
 
-    function loadCalendly() {
-        if (!bookingEmbed || bookingEmbed.classList.contains('is-loaded')) {
-            return;
+            if (field.type === 'tel') {
+                return value.replace(/\D/g, '').length >= 6;
+            }
+
+            return value.length >= 2;
         }
 
-        const widget = document.createElement('div');
-        widget.className = 'calendly-inline-widget';
-        widget.dataset.url = bookingEmbed.dataset.calendlyUrl;
-        widget.style.minWidth = '320px';
-        widget.style.height = '700px';
-
-        const hideButton = document.createElement('button');
-        hideButton.type = 'button';
-        hideButton.className = 'booking-hide';
-        hideButton.id = 'booking-hide';
-        hideButton.dataset.i18n = 'bookingHide';
-
-        bookingEmbed.replaceChildren(widget, hideButton);
-        bookingEmbed.classList.add('is-loaded');
-        translatePage(currentLanguage);
-
-        if (window.Calendly && typeof window.Calendly.initInlineWidget === 'function') {
-            // Calendly's script is already on the page (the calendar was shown before).
-            window.Calendly.initInlineWidget({
-                url: bookingEmbed.dataset.calendlyUrl,
-                parentElement: widget,
-            });
-        } else if (!document.querySelector('script[data-calendly-script]')) {
-            const calendlyScript = document.createElement('script');
-            calendlyScript.src = 'https://assets.calendly.com/assets/external/widget.js';
-            calendlyScript.async = true;
-            calendlyScript.dataset.calendlyScript = 'true';
-            document.body.append(calendlyScript);
+        function markField(field, showError) {
+            const wrapper = field.closest('.form-field');
+            const valid = isFieldValid(field);
+            wrapper.classList.toggle('is-valid', valid);
+            wrapper.classList.toggle('is-invalid', showError && !valid);
+            field.setAttribute('aria-invalid', showError && !valid ? 'true' : 'false');
+            return valid;
         }
-    }
 
-    function hideCalendly() {
-        saveCalendlyConsent(false);
-        bookingEmbed.classList.remove('is-loaded');
-        bookingEmbed.innerHTML = bookingPlaceholder;
-        translatePage(currentLanguage);
-    }
+        otherCheckbox.addEventListener('change', () => {
+            otherField.hidden = !otherCheckbox.checked;
 
-    if (bookingEmbed) {
-        bookingEmbed.addEventListener('click', (event) => {
-            if (event.target.closest('#booking-load')) {
-                saveCalendlyConsent(true);
-                loadCalendly();
-            } else if (event.target.closest('#booking-hide')) {
-                hideCalendly();
+            if (otherCheckbox.checked) {
+                otherField.querySelector('input').focus();
             }
         });
 
-        // Visitors who already agreed see the calendar directly. It loads as they
-        // approach the section, so the top of the page stays fast.
-        if (hasCalendlyConsent()) {
-            if ('IntersectionObserver' in window) {
-                const bookingObserver = new IntersectionObserver((entries) => {
-                    if (entries.some((entry) => entry.isIntersecting)) {
-                        bookingObserver.disconnect();
-                        loadCalendly();
-                    }
-                }, { rootMargin: '600px 0px' });
+        requiredFields.forEach((field) => {
+            field.addEventListener('input', () => {
+                markField(field, field.closest('.form-field').classList.contains('is-invalid'));
+            });
+            field.addEventListener('blur', () => {
+                if (field.value.trim() !== '') {
+                    markField(field, true);
+                }
+            });
+        });
 
-                bookingObserver.observe(bookingEmbed);
-            } else {
-                loadCalendly();
-            }
+        function collectAnswers() {
+            const data = new FormData(contactForm);
+            const topicNames = {
+                nutrition: text('formTopicNutrition'),
+                muscle: text('formTopicMuscle'),
+                mobility: text('formTopicMobility'),
+                back: text('formTopicBack'),
+                other: text('formTopicOther'),
+            };
+
+            return {
+                name: (data.get('name') || '').trim(),
+                email: (data.get('email') || '').trim(),
+                phone: (data.get('phone') || '').trim(),
+                topics: data.getAll('topics').map((topic) => topicNames[topic]),
+                other: (data.get('other') || '').trim(),
+                message: (data.get('message') || '').trim(),
+                language: currentLanguage,
+            };
         }
+
+        function showSuccess(titleKey, textKey) {
+            const title = successBox.querySelector('h3');
+            const paragraph = successBox.querySelector('p');
+            title.dataset.i18n = titleKey;
+            paragraph.dataset.i18n = textKey;
+            title.textContent = text(titleKey);
+            paragraph.textContent = text(textKey);
+            contactForm.hidden = true;
+            successBox.hidden = false;
+            successBox.focus();
+        }
+
+        function openEmailApp(answers) {
+            const lines = [
+                `${text('formNameLabel')}: ${answers.name}`,
+                `${text('formEmailLabel')}: ${answers.email}`,
+                `${text('formPhoneLabel')}: ${answers.phone}`,
+                `${text('formTopicsLegend')} ${answers.topics.join(', ') || '-'}`,
+            ];
+
+            if (answers.other) {
+                lines.push(`${text('formTopicOther')}: ${answers.other}`);
+            }
+
+            if (answers.message) {
+                lines.push('', answers.message);
+            }
+
+            const subject = `${text('formSubmit')}: ${answers.name}`;
+            window.location.href = `mailto:${contactForm.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+        }
+
+        contactForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            errorBox.hidden = true;
+
+            const invalidFields = [...requiredFields].filter((field) => !markField(field, true));
+
+            if (invalidFields.length > 0) {
+                errorBox.dataset.i18n = 'formErrorRequired';
+                errorBox.textContent = text('formErrorRequired');
+                errorBox.hidden = false;
+                invalidFields[0].focus();
+                return;
+            }
+
+            // Spam bots fill in the hidden field; people never see it.
+            if (contactForm.elements.website.value !== '') {
+                showSuccess('formSuccessTitle', 'formSuccessText');
+                return;
+            }
+
+            const answers = collectAnswers();
+            const endpoint = contactForm.dataset.endpoint;
+
+            if (!endpoint) {
+                openEmailApp(answers);
+                showSuccess('formMailTitle', 'formMailText');
+                return;
+            }
+
+            submitButton.disabled = true;
+            submitButton.classList.add('is-sending');
+
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    body: JSON.stringify(answers),
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Status ${response.status}`);
+                }
+
+                showSuccess('formSuccessTitle', 'formSuccessText');
+            } catch (error) {
+                errorBox.dataset.i18n = 'formErrorSend';
+                errorBox.textContent = text('formErrorSend');
+                errorBox.hidden = false;
+            } finally {
+                submitButton.disabled = false;
+                submitButton.classList.remove('is-sending');
+            }
+        });
     }
 }
 

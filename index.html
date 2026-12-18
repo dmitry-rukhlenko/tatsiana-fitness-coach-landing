@@ -377,9 +377,11 @@
         </section>
 
         <!--
-            Calendly is a third-party service (USA) that sets cookies and receives visitor data.
-            To stay without a cookie banner, it only loads after the visitor clicks the button
-            (two-click solution). script.js adds the Calendly widget at that moment.
+            Contact form instead of the Calendly calendar (Tatsiana's choice): the
+            visitor leaves name, email, phone and her topics, Tatsiana calls back.
+            data-endpoint is the address the form is sent to (a form service or a
+            Cloudflare function). While it is empty, script.js opens the visitor's
+            email app with the filled-in message instead.
         -->
         <section class="booking-section section-panel reveal" id="booking" aria-labelledby="booking-title">
             <div class="booking-copy">
@@ -390,14 +392,106 @@
                 </ul>
             </div>
 
-            <div class="booking-embed" id="booking-embed" data-calendly-url="https://calendly.com/coaching-tatsi-in-motion/30min">
-                <div class="booking-consent">
-                    <button class="button button-primary" type="button" id="booking-load" data-i18n="bookingButton">Kalender anzeigen</button>
-                    <a class="booking-external" href="https://calendly.com/coaching-tatsi-in-motion/30min" target="_blank" rel="noopener noreferrer" data-i18n="bookingExternal">Calendly in neuem Tab öffnen</a>
-                    <p class="booking-consent-text">
-                        <span data-i18n="bookingConsentText">Der Kalender kommt von Calendly (USA) und lädt erst nach deinem Klick. Calendly kann dann Cookies setzen und deine IP-Adresse verarbeiten. Deine Wahl wird auf diesem Gerät gespeichert, du kannst den Kalender jederzeit wieder ausblenden.</span>
-                        <a href="datenschutz.html" data-i18n="bookingPrivacyLink">Mehr in der Datenschutzerklärung</a>
-                    </p>
+            <div class="contact-card">
+                <form class="contact-form" id="contact-form" data-endpoint="" data-mailto="coaching@tatsi-in-motion.com" novalidate>
+                    <fieldset class="topic-fieldset">
+                        <legend class="form-step-title"><span class="form-step-number" aria-hidden="true">1</span><span data-i18n="formTopicsLegend">Welche Coaching-Themen interessieren dich am meisten?</span></legend>
+                        <p class="form-hint" data-i18n="formTopicsHint">Wähle alles, was passt.</p>
+                        <div class="topic-grid">
+                            <label class="topic-chip">
+                                <input type="checkbox" name="topics" value="nutrition">
+                                <span class="topic-chip-inner">
+                                    <svg class="topic-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7c-1.5-1.6-5.5-2-6.8 1.5C4 11.8 6.2 19 9 19.5c1.3.2 2-.6 3-.6s1.7.8 3 .6c2.8-.5 5-7.7 3.8-11C17.5 5 13.5 5.4 12 7Z"/><path d="M12 7c0-2 1-3.5 3-4"/></svg>
+                                    <span data-i18n="formTopicNutrition">Ernährung</span>
+                                    <svg class="topic-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4 8-9"/></svg>
+                                </span>
+                            </label>
+                            <label class="topic-chip">
+                                <input type="checkbox" name="topics" value="muscle">
+                                <span class="topic-chip-inner">
+                                    <svg class="topic-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10v4M6 7.5v9M18 7.5v9M21 10v4M6 12h12"/></svg>
+                                    <span data-i18n="formTopicMuscle">Muskelaufbau</span>
+                                    <svg class="topic-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4 8-9"/></svg>
+                                </span>
+                            </label>
+                            <label class="topic-chip">
+                                <input type="checkbox" name="topics" value="mobility">
+                                <span class="topic-chip-inner">
+                                    <svg class="topic-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="14" cy="4.5" r="2"/><path d="M5 11c3-1 5.5-2.5 8-4.5l1.5 5.5L20 15M13 6.5 10.5 13 6 20"/></svg>
+                                    <span data-i18n="formTopicMobility">Beweglichkeit</span>
+                                    <svg class="topic-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4 8-9"/></svg>
+                                </span>
+                            </label>
+                            <label class="topic-chip">
+                                <input type="checkbox" name="topics" value="back">
+                                <span class="topic-chip-inner">
+                                    <svg class="topic-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="2.5" width="6" height="3.5" rx="1.5"/><rect x="8.5" y="8" width="7" height="3.5" rx="1.5"/><rect x="8.5" y="13.5" width="7" height="3.5" rx="1.5"/><rect x="9" y="19" width="6" height="3" rx="1.5"/></svg>
+                                    <span data-i18n="formTopicBack">Rückengesundheit</span>
+                                    <svg class="topic-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4 8-9"/></svg>
+                                </span>
+                            </label>
+                            <label class="topic-chip">
+                                <input type="checkbox" name="topics" value="other" id="topic-other">
+                                <span class="topic-chip-inner">
+                                    <svg class="topic-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+                                    <span data-i18n="formTopicOther">Sonstiges</span>
+                                    <svg class="topic-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4 8-9"/></svg>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="form-field topic-other-field" id="topic-other-field" hidden>
+                            <input type="text" id="form-other" name="other" placeholder=" " autocomplete="off">
+                            <label for="form-other" data-i18n="formOtherLabel">Was interessiert dich noch?</label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="details-fieldset">
+                        <legend class="form-step-title"><span class="form-step-number" aria-hidden="true">2</span><span data-i18n="formDetailsLegend">Wie erreiche ich dich?</span></legend>
+                        <div class="form-grid">
+                            <div class="form-field form-field-wide">
+                                <input type="text" id="form-name" name="name" placeholder=" " autocomplete="name" required>
+                                <label for="form-name" data-i18n="formNameLabel">Voller Name</label>
+                                <svg class="field-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4 8-9"/></svg>
+                            </div>
+                            <div class="form-field">
+                                <input type="email" id="form-email" name="email" placeholder=" " autocomplete="email" required>
+                                <label for="form-email" data-i18n="formEmailLabel">E-Mail</label>
+                                <svg class="field-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4 8-9"/></svg>
+                            </div>
+                            <div class="form-field">
+                                <input type="tel" id="form-phone" name="phone" placeholder=" " autocomplete="tel" required>
+                                <label for="form-phone" data-i18n="formPhoneLabel">Telefon</label>
+                                <svg class="field-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4 8-9"/></svg>
+                            </div>
+                            <div class="form-field form-field-wide">
+                                <textarea id="form-message" name="message" rows="4" placeholder=" "></textarea>
+                                <label for="form-message" data-i18n="formMessageLabel">Nachricht (freiwillig)</label>
+                            </div>
+                        </div>
+                        <!-- Hidden trap field: people never see it, spam bots fill it in. -->
+                        <div class="form-trap" aria-hidden="true">
+                            <input type="text" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+                    </fieldset>
+
+                    <p class="form-error" id="form-error" role="alert" hidden></p>
+
+                    <div class="form-actions">
+                        <button class="button button-primary form-submit" type="submit">
+                            <span data-i18n="formSubmit">Kennenlerngespräch anfragen</span>
+                            <svg class="form-submit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </button>
+                        <p class="form-privacy">
+                            <span data-i18n="formPrivacy">Deine Angaben nutze ich nur, um mich bei dir zu melden.</span>
+                            <a href="datenschutz.html" data-i18n="bookingPrivacyLink">Mehr in der Datenschutzerklärung</a>
+                        </p>
+                    </div>
+                </form>
+
+                <div class="form-success" id="form-success" tabindex="-1" hidden>
+                    <svg class="form-success-icon" viewBox="0 0 52 52" aria-hidden="true" focusable="false"><circle cx="26" cy="26" r="24"/><path d="m15 27 7.5 7.5L38 18"/></svg>
+                    <h3 id="form-success-title" data-i18n="formSuccessTitle">Danke, deine Anfrage ist angekommen!</h3>
+                    <p id="form-success-text" data-i18n="formSuccessText">Ich melde mich bald bei dir.</p>
                 </div>
             </div>
         </section>

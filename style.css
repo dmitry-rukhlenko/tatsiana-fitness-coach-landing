@@ -1006,22 +1006,19 @@ p {
 }
 
 .language-button:focus-visible,
-.button:focus-visible,
-.booking-hide:focus-visible {
+.button:focus-visible {
     outline: 3px solid rgba(29, 105, 100, 0.6);
     outline-offset: 3px;
 }
 
-/* Calendly booking -------------------------------------------------------- */
+/* Booking: contact form ---------------------------------------------------- */
 
-/* One green block: the heading and short text across the full width
-   (Tatsiana's choice), the calendar box below. */
+/* One green block: the heading and the two facts across the full width
+   (Tatsiana's choice), the white form card below. */
 .booking-section {
     display: grid;
     gap: 28px;
     margin-top: 24px;
-    /* Dark green block (Tatsiana's choice) with light text; the calendar
-       box itself stays white. */
     background: var(--color-teal);
     color: rgba(255, 255, 255, 0.86);
     padding: 56px;
@@ -1029,20 +1026,10 @@ p {
 
 .booking-copy h2 {
     max-width: none;
+    margin-bottom: 10px;
     color: var(--color-white);
 }
 
-.booking-copy h2 {
-    margin-bottom: 10px;
-}
-
-.booking-copy > p:not(.eyebrow) {
-    margin-bottom: 0;
-    color: rgba(255, 255, 255, 0.86);
-}
-
-/* Three short facts about the free call, the same check marks as in the
-   hero, in white on the green block. */
 .booking-facts {
     margin-top: 18px;
 }
@@ -1055,70 +1042,385 @@ p {
     background-color: rgba(188, 247, 243, 0.9);
 }
 
-/* Before the click: a short note, the button, and a link to Calendly. */
-/* The button comes first (with the Calendly link beside it); the note about
-   Calendly, cookies and the privacy policy follows in small muted text, still
-   visible before the click. */
-.booking-consent {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px 24px;
-    max-width: 640px;
+/* The white card that holds the form (and the thank-you message). */
+.contact-card {
     border-radius: var(--radius-md);
     background: var(--color-white);
     color: var(--color-text);
-    padding: 28px;
+    box-shadow: var(--shadow-soft);
+    padding: 36px;
 }
 
-.booking-consent-text {
-    flex-basis: 100%;
+.contact-form {
+    display: grid;
+    gap: 30px;
+}
+
+.contact-form[hidden] {
+    display: none;
+}
+
+.contact-form fieldset {
+    min-width: 0;
     margin: 0;
-    border-top: 1px solid var(--color-line);
-    padding-top: 14px;
+    border: 0;
+    padding: 0;
+}
+
+/* "1 Welche Themen …" / "2 Wie erreiche ich dich?" */
+.form-step-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+    padding: 0;
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.form-step-number {
+    display: inline-grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--color-aqua);
+    color: var(--color-teal);
+    font-family: var(--font-main);
+    font-size: 1rem;
+}
+
+.form-hint {
+    margin: 0 0 16px 44px;
+    color: var(--color-muted);
+    font-size: 0.95rem;
+}
+
+/* Topic chips: big friendly buttons that tick when chosen. */
+.topic-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.topic-chip {
+    position: relative;
+    cursor: pointer;
+}
+
+.topic-chip input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.topic-chip-inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 2px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-weight: 700;
+    padding: 11px 18px 11px 14px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.topic-icon,
+.topic-check,
+.field-ok,
+.form-submit-icon {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+}
+
+.topic-icon {
+    width: 22px;
+    height: 22px;
+    color: var(--color-teal);
+    transition: color 0.2s ease;
+}
+
+.topic-check {
+    width: 0;
+    height: 18px;
+    opacity: 0;
+    stroke-width: 2.6;
+    transition: width 0.2s ease, opacity 0.2s ease;
+}
+
+.topic-chip:hover .topic-chip-inner {
+    border-color: var(--color-teal);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+}
+
+.topic-chip input:focus-visible + .topic-chip-inner {
+    outline: 3px solid rgba(29, 105, 100, 0.6);
+    outline-offset: 3px;
+}
+
+.topic-chip input:checked + .topic-chip-inner {
+    border-color: var(--color-teal);
+    background: var(--color-teal);
+    color: var(--color-white);
+    animation: chip-pop 0.3s ease;
+}
+
+.topic-chip input:checked + .topic-chip-inner .topic-icon {
+    color: var(--color-aqua);
+}
+
+.topic-chip input:checked + .topic-chip-inner .topic-check {
+    width: 18px;
+    opacity: 1;
+}
+
+@keyframes chip-pop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.07); }
+    100% { transform: scale(1); }
+}
+
+.topic-other-field {
+    margin-top: 16px;
+    animation: field-in 0.3s ease;
+}
+
+@keyframes field-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Text fields with a label that floats up when you type. */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.form-field {
+    position: relative;
+}
+
+.form-field-wide {
+    grid-column: 1 / -1;
+}
+
+.form-field input,
+.form-field textarea {
+    display: block;
+    width: 100%;
+    border: 2px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 1rem;
+    padding: 24px 44px 8px 16px;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-field textarea {
+    min-height: 120px;
+    resize: vertical;
+    padding-right: 16px;
+}
+
+.form-field label {
+    position: absolute;
+    top: 17px;
+    left: 18px;
+    color: var(--color-muted);
+    pointer-events: none;
+    transform-origin: left top;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+    border-color: var(--color-teal);
+    background: var(--color-white);
+    box-shadow: 0 0 0 4px rgba(188, 247, 243, 0.7);
+    outline: none;
+}
+
+.form-field input:focus + label,
+.form-field input:not(:placeholder-shown) + label,
+.form-field textarea:focus + label,
+.form-field textarea:not(:placeholder-shown) + label {
+    color: var(--color-teal);
+    transform: translateY(-10px) scale(0.78);
+}
+
+/* A small green tick once a field is filled in correctly. */
+.field-ok {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    width: 20px;
+    height: 20px;
+    color: var(--color-teal);
+    opacity: 0;
+    stroke-width: 2.6;
+    transform: translateY(-50%) scale(0.5);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.form-field.is-valid .field-ok {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+}
+
+.form-field.is-invalid input {
+    border-color: #B5483D;
+}
+
+.form-field.is-invalid label {
+    color: #B5483D;
+}
+
+/* Hidden trap field for spam bots. */
+.form-trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.form-error {
+    margin: 0;
+    border-radius: var(--radius-sm);
+    background: #FBEDEA;
+    color: #8E3328;
+    font-weight: 700;
+    padding: 12px 16px;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+}
+
+.form-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+.form-submit-icon {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2.4;
+    transition: transform 0.2s ease;
+}
+
+.form-submit:hover .form-submit-icon,
+.form-submit:focus-visible .form-submit-icon {
+    transform: translateX(4px);
+}
+
+.form-submit.is-sending {
+    cursor: progress;
+    opacity: 0.75;
+}
+
+.form-privacy {
+    flex: 1 1 260px;
+    margin: 0;
     color: var(--color-muted);
     font-size: 0.85rem;
     line-height: 1.55;
 }
 
-.booking-consent-text a,
-.booking-external {
+.form-privacy a {
     color: var(--color-teal);
     font-weight: 700;
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
 }
 
-.booking-external {
-    font-size: 0.95rem;
+/* Thank-you message with a tick that draws itself. */
+.form-success {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 28px 12px;
+    text-align: center;
+    outline: none;
 }
 
-/* After the click: the calendar uses the full width of the section. */
-.booking-embed.is-loaded {
-    overflow: hidden;
-    border-radius: var(--radius-md);
-    background: var(--color-white);
-    color: var(--color-text);
+.form-success[hidden] {
+    display: none;
 }
 
-/* Small link-style button below the calendar to withdraw the consent. */
-.booking-hide {
-    display: block;
-    margin: 0 auto;
-    border: 0;
-    background: transparent;
-    color: var(--color-muted);
-    cursor: pointer;
-    font: inherit;
-    font-size: 0.9rem;
-    padding: 12px 16px 16px;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+.form-success-icon {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 10px;
+    fill: none;
+    stroke: var(--color-teal);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 3;
 }
 
-.booking-hide:hover,
-.booking-hide:focus-visible {
+.form-success-icon circle {
+    fill: var(--color-aqua);
+    stroke: none;
+    animation: chip-pop 0.4s ease;
+}
+
+.form-success-icon path {
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+    animation: tick-draw 0.5s 0.2s ease forwards;
+}
+
+@keyframes tick-draw {
+    to { stroke-dashoffset: 0; }
+}
+
+.form-success h3 {
+    margin: 0;
     color: var(--color-teal);
+    font-family: var(--font-script);
+    font-size: clamp(1.8rem, 3vw, 2.2rem);
+}
+
+.form-success p {
+    margin: 0;
+    max-width: 440px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .topic-chip-inner,
+    .topic-other-field,
+    .form-success-icon circle,
+    .form-success-icon path {
+        animation: none;
+        transition: none;
+    }
+
+    .form-success-icon path {
+        stroke-dashoffset: 0;
+    }
 }
 
 @media (max-width: 640px) {
@@ -1126,11 +1428,32 @@ p {
         padding: 24px;
     }
 
-    .booking-consent {
-        padding: 20px;
+    .contact-card {
+        padding: 22px 18px;
     }
 
-    .booking-consent .button {
+    .form-step-title {
+        font-size: 1.1rem;
+    }
+
+    .form-hint {
+        margin-left: 0;
+    }
+
+    .topic-grid {
+        gap: 10px;
+    }
+
+    .topic-chip-inner {
+        padding: 9px 14px 9px 12px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-submit {
+        justify-content: center;
         width: 100%;
     }
 }
