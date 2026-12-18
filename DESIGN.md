@@ -85,8 +85,8 @@ color in the CSS stays `#BCF7F3`.
   Nothing is marked on the hero.
 - The menu is always visible, with no menu button. It has five items: My
   approach / Mein Ansatz (`#for-you`, so it starts at "Sound familiar?" and covers the first three sections and the concept), The process / Der Ablauf (`#process`),
-  About me / Ãber mich (`#about`), FAQ (`#faq`), and the Free consultation /
-  Kostenlose Beratung button (`#booking`). From 981px up it sits in one row
+  About me / Ãber mich (`#about`), FAQ (`#faq`), and the Intro call /
+  Kennenlerngespräch button (`#booking`). From 981px up it sits in one row
   next to the logo. On smaller screens the header has two rows: logo and
   language on top, the menu centred below (on phones in two short rows).
   `--header-height` is set to the full header height for each screen size, so
@@ -125,7 +125,7 @@ color in the CSS stays `#BCF7F3`.
   text, three short facts (`.hero-facts`: at home and without equipment,
   holistic approach, long-term results) in a wrapping row (one column
   on narrow phones) with check marks, not pills, so they do not look
-  like buttons, and the "Free consultation" button. On
+  like buttons, and the "Kennenlerngespräch anfragen" button. On
   the right: the photo with the same thin teal line as the other photos
   (no shadow), but as an upright rectangle with equal corners. No background
   card, no blue and no decorative circle (her wish). The flowing lines were removed with this
@@ -171,7 +171,7 @@ color in the CSS stays `#BCF7F3`.
 - Primary buttons use dark background and white text.
 - Secondary buttons use a light surface and a quiet border.
 - Buttons should have visible hover, focus, and active states.
-- Button text should describe the action, for example `Beratung anfragen` or `Termin buchen`.
+- Button text should describe the action, for example `Kennenlerngespräch anfragen`.
 - On mobile, the primary booking action may stay reachable in a compact bottom bar until the visitor reaches the booking form.
 
 ### Cards And Tiles
@@ -196,7 +196,8 @@ color in the CSS stays `#BCF7F3`.
   teal check marks in aqua circles. Up to 860px the cards stack and the
   arrow points down. Below, the closing sentence "Wenn du dich hier
   wiederfindest: Es liegt nicht an dir. Dir hat nur der richtige Weg
-  gefehlt." in the script font, then the booking button.
+  gefehlt." in the script font (no booking button here any more, Tatsiana's
+  choice).
 - Every starting point (`#start`): the handstand photo
   `tatsiana-about-handstand.jpg` on the left (top-right and bottom-left
   corners strongly rounded), the heading "Egal, wo du gerade stehst.", three
@@ -246,15 +247,17 @@ color in the CSS stays `#BCF7F3`.
 - The icons are simple line drawings (SVG, written directly in
   `index.html`), not emojis (Tatsiana's choice: more professional). Never
   load an icon library from another server.
-- A centred "Kostenloses Kennenlerngespräch buchen" / "Book your free
-  consultation" button (`.section-cta`, key `ctaBook`) follows each larger
-  section. The menu button stays short ("Kennenlerngespräch").
-  In the process section it is left-aligned with the step cards on wide
-  screens (Tatsiana's wish), centred on tablets and phones.
+- One name for every booking button (Dima's review, step 3): "Kennenlerngespräch
+  anfragen" / "Request your intro call" (`ctaBook`). The menu button stays
+  short: "Kennenlerngespräch" / "Intro call"; the mobile bar says "Gespräch
+  anfragen" / "Request a call". There are five big buttons (Tatsiana's
+  choice): in the hero, after "Egal, wo du gerade stehst", after the
+  everyday section, after the concept and after "Über mich". The pain and
+  process sections have none (the process links to the form in step 1).
 - Do not add session lengths or frequencies for the 1:1 training until
   Tatsiana confirms them.
-- In the process section (`#process`), after the four steps, the photo and
-  the booking button, closing the section without its own button (Tatsiana
+- In the process section (`#process`), after the three steps and the photo,
+  closing the section without its own button (Tatsiana
   moved it there from below the concept):
   "Alles in einer App: Du musst dir nichts mehr selbst zusammensuchen." / "Everything in one app: no more piecing it all together yourself."
   (`.app-preview`). One phone lying tilted in 3D (`.phone-3d`, her wish,
