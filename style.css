@@ -564,7 +564,7 @@ p {
     transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, background-color 220ms ease;
 }
 
-.process-step span {
+.process-step .process-icon {
     display: inline-grid;
     place-items: center;
     width: 42px;
@@ -600,7 +600,7 @@ p {
     transform: translateY(-4px) scale(1.012);
 }
 
-.process-step span {
+.process-step .process-icon {
     position: absolute;
     z-index: 1;
     top: -66px;
@@ -1689,11 +1689,11 @@ p {
     }
 
     /* Round icons and step numbers grow and tilt when their card is hovered. */
-    .process-step:hover span {
+    .process-step:hover .process-icon {
         transform: scale(1.18) rotate(-8deg);
     }
 
-    .process-step:hover span {
+    .process-step:hover .process-icon {
         background: var(--color-aqua);
         color: var(--color-text);
     }
@@ -1726,7 +1726,7 @@ p {
 }
 
 .brand-mark,
-.process-step span,
+.process-step .process-icon,
 .check-list li::before {
     transition: transform 260ms ease, background-color 260ms ease, color 260ms ease;
 }
@@ -2042,7 +2042,7 @@ p {
     padding-left: 62px;
 }
 
-.process-step span {
+.process-step .process-icon {
     top: 22px;
     left: -62px;
 }
@@ -2149,6 +2149,19 @@ p {
     .process-step p {
         font-size: 1.05rem;
     }
+}
+
+/* "Kontaktformular" in step 1 jumps to the form at the bottom. */
+.process-link {
+    color: var(--color-teal);
+    font-weight: 700;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+.process-link:hover,
+.process-link:focus-visible {
+    text-decoration-color: var(--color-aqua);
 }
 
 /* Tablets and phones: the steps use the full width and the photo goes below
