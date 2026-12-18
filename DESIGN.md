@@ -85,7 +85,7 @@ color in the CSS stays `#BCF7F3`.
   Nothing is marked on the hero.
 - The menu is always visible, with no menu button. It has five items: My
   approach / Mein Ansatz (`#for-you`, so it starts at "Sound familiar?" and covers the first three sections and the concept), The process / Der Ablauf (`#process`),
-  About me / Ãber mich (`#about`), FAQ (`#faq`), and the Intro call /
+  About me / Ãber mich (`#about`), FAQ (`#faq`), and the Free consultation /
   Kennenlerngespräch button (`#booking`). From 981px up it sits in one row
   next to the logo. On smaller screens the header has two rows: logo and
   language on top, the menu centred below (on phones in two short rows).
@@ -248,8 +248,8 @@ color in the CSS stays `#BCF7F3`.
   `index.html`), not emojis (Tatsiana's choice: more professional). Never
   load an icon library from another server.
 - One name for every booking button (Dima's review, step 3): "Kennenlerngespräch
-  anfragen" / "Request your intro call" (`ctaBook`). The menu button stays
-  short: "Kennenlerngespräch" / "Intro call"; the mobile bar says "Gespräch
+  anfragen" / "Request free consultation" (`ctaBook`, also the form button). The menu button stays
+  short: "Kennenlerngespräch" / "Free consultation"; the mobile bar says "Gespräch
   anfragen" / "Request a call". There are five big buttons (Tatsiana's
   choice): in the hero, after "Egal, wo du gerade stehst", after the
   everyday section, after the concept and after "Über mich". The pain and
