@@ -165,7 +165,7 @@ const translations = {
         formPhoneLabel: 'Telefon',
         formMessageLabel: 'Nachricht (freiwillig)',
         formSubmit: 'Kennenlerngespräch anfragen',
-        formPrivacy: 'Deine Angaben nutze ich nur, um mich bei dir zu melden.',
+        formPrivacy: 'Deine Angaben werden über den Dienst Web3Forms an mich gesendet, und ich nutze sie nur, um mich bei dir zu melden.',
         formErrorRequired: 'Bitte fülle Name, E-Mail und Telefon aus.',
         formErrorSend: 'Das hat leider nicht geklappt. Schreib mir gern direkt an coaching@tatsi-in-motion.com.',
         formSuccessTitle: 'Danke, deine Anfrage ist angekommen!',
@@ -181,7 +181,7 @@ const translations = {
         privacyControllerHeading: 'Verantwortliche',
         privacyOverviewHeading: 'Überblick',
         privacyEmailHeading: 'Kontakt per E-Mail',
-        privacyCalendlyHeading: 'Terminbuchung mit Calendly',
+        privacyFormHeading: 'Kontaktformular (Web3Forms)',
         privacyStorageHeading: 'Gespeicherte Einstellungen',
         privacyRightsHeading: 'Deine Rechte',
         privacyHostingHeading: 'Hosting und Server-Log-Dateien',
@@ -199,7 +199,7 @@ const translations = {
         privacyServerAnalyticsHeading: 'Serverseitige Besuchsstatistik',
         privacyServerAnalytics: 'Ich nutze zusammengefasste Berichte von Cloudflare für eine Übersicht über Besuche, Seitenaufrufe und die Verteilung nach Ländern. Die Berichte beruhen auf den HTTP-Anfragen, die Cloudflare beim Ausliefern der Website verarbeitet. Die Auswertung benötigt kein Analyseskript im Browser und setzt keine Analyse-Cookies. Mein berechtigtes Interesse ist es, die Nutzung der Website in zusammengefasster Form zu verstehen und ihre Inhalte zu verbessern (Art. 6 Abs. 1 lit. f DSGVO).',
         privacyEmail: 'Wenn du mir eine E-Mail schreibst, verarbeite ich deine Angaben (zum Beispiel Name, E-Mail-Adresse und Inhalt der Nachricht), um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b DSGVO). Ich lösche diese Daten, sobald sie dafür nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen.',
-        privacyCalendly: 'Für die Terminbuchung nutze ich Calendly (Calendly LLC, USA). Der Kalender wird erst geladen, wenn du auf „Kalender anzeigen“ klickst. Mit diesem Klick willigst du ein, dass Calendly Cookies setzt und Daten wie deine IP-Adresse und deine Buchungsangaben verarbeitet (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Dabei können Daten in die USA übermittelt werden; Calendly ist nach dem EU-US Data Privacy Framework zertifiziert. Du kannst deine Einwilligung jederzeit widerrufen, indem du auf „Kalender ausblenden und Auswahl vergessen“ klickst.',
+        privacyForm: 'Wenn du das Kontaktformular ausfüllst, verarbeite ich deine Angaben (Name, E-Mail-Adresse, Telefonnummer, gewählte Themen und deine Nachricht), um mich bei dir zu melden und deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b DSGVO). Für den Versand nutze ich den Dienst Web3Forms (Web3Creative, Indien). Web3Forms leitet deine Angaben als E-Mail an mich weiter und handelt dabei als Auftragsverarbeiter in meinem Auftrag. Web3Forms nutzt dafür Server von Amazon Web Services, Cloudflare und Hetzner; zum Schutz vor Spam können deine IP-Adresse und E-Mail-Adresse an die Dienste CleanTalk und Akismet übermittelt werden. Dabei können Daten in Länder außerhalb der EU übermittelt werden, zum Beispiel nach Indien oder in die USA; Web3Forms stützt solche Übermittlungen nach eigenen Angaben auf die EU-Standardvertragsklauseln. Web3Forms speichert Formulardaten höchstens drei Jahre. Mehr dazu: web3forms.com/privacy. Ich selbst lösche deine Angaben, sobald sie nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen.',
         privacyStorage: 'Im Speicher deines Browsers werden nur zwei Einstellungen abgelegt: deine Sprachauswahl, wenn du die Sprache wechselst, und deine Entscheidung zum Kalender. Diese Angaben bleiben auf deinem Gerät und werden nicht an mich gesendet.',
         privacyRights: 'Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Eine Einwilligung kannst du jederzeit für die Zukunft widerrufen. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren.',
         footerTagline: 'Mobility & Fitness Coaching für mehr Bewegungsfreiheit im Alltag.',
@@ -374,7 +374,7 @@ const translations = {
         formPhoneLabel: 'Phone',
         formMessageLabel: 'Message (optional)',
         formSubmit: 'Request free consultation',
-        formPrivacy: 'I only use your details to get back to you.',
+        formPrivacy: 'Your details are sent to me through the service Web3Forms, and I only use them to get back to you.',
         formErrorRequired: 'Please fill in your name, email and phone.',
         formErrorSend: 'Sorry, that did not work. Feel free to email me directly at coaching@tatsi-in-motion.com.',
         formSuccessTitle: 'Thank you, your request has arrived!',
@@ -390,7 +390,7 @@ const translations = {
         privacyControllerHeading: 'Controller',
         privacyOverviewHeading: 'Overview',
         privacyEmailHeading: 'Contact by email',
-        privacyCalendlyHeading: 'Booking with Calendly',
+        privacyFormHeading: 'Contact form (Web3Forms)',
         privacyStorageHeading: 'Saved settings',
         privacyRightsHeading: 'Your rights',
         privacyHostingHeading: 'Hosting and server log files',
@@ -408,7 +408,7 @@ const translations = {
         privacyServerAnalyticsHeading: 'Server-side visitor statistics',
         privacyServerAnalytics: 'I use Cloudflare’s aggregated reports to see visits, page views and how traffic is distributed across countries. The reports are based on the HTTP requests Cloudflare processes when serving the website. This reporting requires no analytics script in your browser and uses no analytics cookies. My legitimate interest is to understand overall website usage and improve its content (Art. 6(1)(f) GDPR).',
         privacyEmail: 'If you send me an email, I process your details (for example your name, email address, and the content of your message) to answer your request (Art. 6(1)(b) GDPR). I delete this data once it is no longer needed for that purpose and no legal retention obligations apply.',
-        privacyCalendly: 'For booking appointments, I use Calendly (Calendly LLC, USA). The calendar only loads after you click “Show calendar”. With this click, you consent to Calendly setting cookies and processing data such as your IP address and your booking details (Art. 6(1)(a) GDPR, Section 25(1) TDDDG). Data may be transferred to the USA in the process; Calendly is certified under the EU-U.S. Data Privacy Framework. You can withdraw your consent at any time by clicking “Hide calendar and forget my choice”.',
+        privacyForm: 'When you fill in the contact form, I process your details (name, email address, phone number, chosen topics and your message) to get back to you and answer your request (Art. 6(1)(b) GDPR). To send the form, I use the service Web3Forms (Web3Creative, India). Web3Forms forwards your details to me by email and acts as a processor on my behalf. For this, Web3Forms uses servers from Amazon Web Services, Cloudflare and Hetzner; to protect against spam, your IP address and email address may be passed to the services CleanTalk and Akismet. Data may be transferred to countries outside the EU in the process, for example to India or the USA; according to Web3Forms, such transfers are based on the EU Standard Contractual Clauses. Web3Forms stores form data for a maximum of three years. More: web3forms.com/privacy. I delete your details myself as soon as they are no longer needed and no legal retention obligations apply.',
         privacyStorage: 'Only two settings are saved in your browser’s storage: your language choice, if you switch the language, and your decision about the calendar. This information stays on your device and is not sent to me.',
         privacyRights: 'You have the right to access, correction, deletion, restriction of processing, data portability, and objection. You can withdraw any consent at any time with effect for the future. You also have the right to lodge a complaint with a data protection supervisory authority.',
         footerTagline: 'Mobility & Fitness Coaching for more freedom of movement in everyday life.',
@@ -808,11 +808,11 @@ function initializePage() {
     phoneQuery.addEventListener('change', updateHeaderVisibility);
 
     /*
-        Contact form (instead of the Calendly calendar).
+        Contact form (sent through Web3Forms).
         The topic chips are checkboxes; "Sonstiges" opens a small text field.
-        When data-endpoint is set, the answers are sent there as JSON (a form
-        service or a Cloudflare function). While it is empty, the visitor's
-        email app opens with the answers filled in.
+        When data-endpoint is set, the answers are sent to Web3Forms, which
+        emails them to Tatsiana (subject and field names in German). While it
+        is empty, the visitor's email app opens with the answers filled in.
     */
     const contactForm = document.querySelector('#contact-form');
 
@@ -957,10 +957,23 @@ function initializePage() {
                 const response = await fetch(endpoint, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-                    body: JSON.stringify(answers),
+                    body: JSON.stringify({
+                        access_key: contactForm.dataset.accessKey,
+                        subject: `Neue Anfrage über tatsi-in-motion.com: ${answers.name}`,
+                        from_name: 'Tatsi in Motion Website',
+                        replyto: answers.email,
+                        Name: answers.name,
+                        'E-Mail': answers.email,
+                        Telefon: answers.phone,
+                        Themen: answers.topics.join(', ') || '–',
+                        Sonstiges: answers.other || '–',
+                        Nachricht: answers.message || '–',
+                        Sprache: answers.language === 'de' ? 'Deutsch' : 'Englisch',
+                    }),
                 });
+                const result = await response.json().catch(() => ({}));
 
-                if (!response.ok) {
+                if (!response.ok || result.success === false) {
                     throw new Error(`Status ${response.status}`);
                 }
 
