@@ -224,8 +224,8 @@ color in the CSS stays `#BCF7F3`.
   (phone, video, app) instead of a number, a thin aqua line
   connects the circles, the step title is in the script font, then one short
   sentence. A lead line under the heading ("Der Start ist einfacher, als du
-  denkst.") and a short script line after the steps ("Ein kleiner Schritt
-  genügt."). The fourth step "Jeden Montag" was removed (Tatsiana's choice); the texts use the full width of the column. Earlier: white cards with number circles. No arrows: they were
+  denkst."). All three steps sit together in one white box (no closing
+  script line, Tatsiana's choice). The fourth step "Jeden Montag" was removed (Tatsiana's choice); the texts use the full width of the column. Earlier: white cards with number circles. No arrows: they were
   tried and rejected.
 - The steps always stand under each other (Tatsiana's choice), with the
   numbers on a vertical line to the left of the cards. The stone-wall photo

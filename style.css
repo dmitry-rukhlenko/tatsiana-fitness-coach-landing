@@ -1744,9 +1744,14 @@ p {
     font-size: 1.12rem;
 }
 
+/* One white box behind all three steps (Tatsiana's choice). */
 .process-grid {
     gap: 30px;
-    padding-left: 80px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+    box-shadow: var(--shadow-card);
+    padding: 36px 36px 36px 116px;
 }
 
 .process-step,
@@ -1798,33 +1803,33 @@ p {
     color: var(--color-text);
 }
 
-.process-closing {
-    margin: 6px 0 0;
-    color: var(--color-teal);
-    font-family: var(--font-script);
-    font-size: clamp(1.6rem, 3.2vw, 2rem);
-    line-height: 1.2;
-}
-
 @media (max-width: 640px) {
     .process-grid {
-        padding-left: 66px;
+        padding: 24px 18px 24px 70px;
     }
 
     .process-step .process-icon {
-        left: -66px;
-        width: 50px;
-        height: 50px;
+        left: -56px;
+        width: 42px;
+        height: 42px;
     }
 
     .process-icon svg {
-        width: 22px;
-        height: 22px;
+        width: 19px;
+        height: 19px;
     }
 
     .process-step:not(:last-of-type)::after {
-        top: 58px;
-        left: -42px;
+        top: 50px;
+        left: -36px;
+    }
+
+    .process-step h3 {
+        font-size: 1.5rem;
+    }
+
+    .process-step p {
+        font-size: 1.05rem;
     }
 }
 
