@@ -138,6 +138,9 @@ color in the CSS stays `#BCF7F3`.
   card, no blue and no decorative circle (her wish). The flowing lines were removed with this
   design. On phones: text first, then the photo.
 - The concept section has no photo; its round graphic is the visual.
+- No thick coloured stripes on the edge of boxes. Boxes have a thin light
+  line and softly rounded corners (the concept list: 14px) (Dima's review,
+  step 6).
 - The process photo (`.process-media`) also keeps its vertical 2:3 shape on every
   screen. Limit its width, not its height. Do not give photo frames a fixed
   height, because that crops heads, hands, and feet.
