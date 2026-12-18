@@ -300,7 +300,7 @@ color in the CSS stays `#BCF7F3`.
   "My coaching does not replace medical treatment." (`footerHealthNote`).
 - The booking heading is "Bereit, deinen Weg zu starten?" / "Ready to start
   your journey?" (no transformation wording). Below it, instead of a sentence,
-  two short facts with the hero's check marks (`.booking-facts`): "15
+  two short facts without check marks (`.booking-facts`, Tatsiana's choice): "15
   Minuten am Telefon", "Kostenlos und unverbindlich" (the language fact was
   dropped, Tatsiana's choice). Under the send button a short privacy
   note with the privacy link; Dima checks the wording before publishing.

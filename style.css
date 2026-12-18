@@ -1038,8 +1038,9 @@ p {
     color: var(--color-white);
 }
 
+/* No check marks in the booking block (Tatsiana's choice). */
 .booking-facts li::before {
-    background-color: rgba(188, 247, 243, 0.9);
+    content: none;
 }
 
 /* The white card that holds the form (and the thank-you message). */
