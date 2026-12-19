@@ -118,8 +118,9 @@ color in the CSS stays `#BCF7F3`.
   the meadow photo), without a quote. It always sits on the side, never above
   the text
   (Tatsiana's choice): to the right of the text from 761px up, and on smaller
-  screens to the right of the label and heading, with the paragraphs below
-  at full width.
+  screens smaller (96px, phones 84px) to the right of the small label only,
+  with the heading and the paragraphs below at full width (Dima's review,
+  step 10: next to the photo the heading broke into six short lines).
 - The "My approach" section (`#services`) shows the whole concept: only the heading
   "Ich verfolge einen ganzheitlichen Ansatz." / "I follow a holistic
   approach." (Tatsiana's wording; no small label above it any more) and a round graphic (see Components).

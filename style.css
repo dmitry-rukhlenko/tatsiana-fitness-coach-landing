@@ -1987,16 +1987,19 @@ p {
     }
 }
 
-/* Phones and small tablets: the portrait sits on the right, next to the label
-   and the heading. The paragraphs below use the full width. "display:
+/* Phones and small tablets: a small portrait sits on the right, next to the
+   label "About me"; the heading and the paragraphs below use the full width
+   (Dima's review, step 10: next to the photo the heading broke into six
+   short lines). "display:
    contents" lets the text parts take part in the section grid directly. */
 @media (max-width: 760px) {
     .about-section {
         grid-template-columns: minmax(0, 1fr) auto;
         grid-template-areas:
             "eyebrow photo"
-            "title photo"
+            "title title"
             "text text";
+        align-items: center;
         column-gap: 20px;
         row-gap: 0;
     }
@@ -2007,11 +2010,12 @@ p {
 
     .about-copy > .eyebrow {
         grid-area: eyebrow;
-        align-self: end;
+        margin: 0;
     }
 
     .about-copy > h2 {
         grid-area: title;
+        margin-top: 18px;
     }
 
     .about-copy > :not(.eyebrow):not(h2) {
@@ -2021,6 +2025,7 @@ p {
     .about-media {
         grid-area: photo;
         align-self: center;
+        justify-self: end;
     }
 }
 
@@ -2237,6 +2242,13 @@ p {
     }
 }
 
+/* Phones and small tablets: the portrait sits next to the small label only. */
+@media (max-width: 760px) {
+    .about-media {
+        width: 96px;
+    }
+}
+
 /* Phones: slightly smaller corners and frame distance. */
 @media (max-width: 640px) {
     .process-media {
@@ -2252,8 +2264,8 @@ p {
     }
 
     .about-media {
-        width: 110px;
-        margin: 8px 8px 0;
+        width: 84px;
+        margin: 6px 6px 0;
     }
 
     .about-portrait {
