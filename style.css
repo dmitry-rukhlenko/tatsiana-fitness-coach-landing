@@ -1030,6 +1030,14 @@ p {
     color: var(--color-white);
 }
 
+/* Small line under the booking heading (Tatsiana's wish). */
+.booking-subtitle {
+    margin: 0 0 6px;
+    color: var(--color-aqua);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
 /* The white card that holds the form (and the thank-you message). */
 .contact-card {
     border-radius: var(--radius-md);

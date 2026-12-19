@@ -314,7 +314,7 @@ color in the CSS stays `#BCF7F3`.
   short health note: "Mein Coaching ersetzt keine ärztliche Behandlung." /
   "My coaching does not replace medical treatment." (`footerHealthNote`).
 - The booking heading is "Passt mein Ansatz zu dir?" / "Does my approach
-  feel right for you?" (Tatsiana's wording, December 2026) (no transformation wording). Nothing else stands between the heading and
+  feel right for you?" (Tatsiana's wording, December 2026), with the small aqua line "Lass uns in Kontakt kommen." / "Let's get in touch." below it (no transformation wording). Nothing else stands between the heading and
   the form (the facts about the call were dropped, Tatsiana's choice). Under the send button a short privacy
   note with the privacy link; Dima checks the wording before publishing.
 - The form is sent to the address in `data-endpoint` on `#contact-form`. While
