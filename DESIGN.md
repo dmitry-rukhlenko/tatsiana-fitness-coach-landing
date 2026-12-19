@@ -220,7 +220,10 @@ color in the CSS stays `#BCF7F3`.
   without gym or equipment; fits into a busy day; small steps week by week),
   then a closing block without a box: on the left the note as a big Lora
   heading with an aqua marker on "das ist der Unterschied", on the right
-  Tatsiana's personal note in the script font (no signature) and the button,
+  Tatsiana's personal note in the regular font (teal, a bit larger), with
+  only its last sentence "Das schaffst du auch." / "You can do it too." in the
+  script font (Dima's review, step 9: long script text is hard to read; keep
+  the script font for short phrases), no signature, and the button,
   next to an aqua line. Up to 860px the cards stack, with the icon on the
   left, and the closing block stacks and is centred.
 - About me (`#about`): the closing line "Und genau dabei möchte ich dir

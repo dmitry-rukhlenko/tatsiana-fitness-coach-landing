@@ -2608,12 +2608,21 @@ p {
     padding-left: 32px;
 }
 
+/* Personal note in the regular font, so the long sentence reads easily; only
+   the last short sentence is handwritten (Dima's review, step 9). */
 .everyday-personal p {
     margin: 0 0 24px;
     color: var(--color-teal);
+    font-size: clamp(1.2rem, 1.8vw, 1.35rem);
+    line-height: 1.55;
+}
+
+.everyday-personal-end {
+    display: block;
+    margin-top: 10px;
     font-family: var(--font-script);
-    font-size: clamp(1.45rem, 2.4vw, 1.75rem);
-    line-height: 1.35;
+    font-size: clamp(1.6rem, 2.6vw, 1.9rem);
+    line-height: 1.2;
 }
 
 @media (max-width: 860px) {
