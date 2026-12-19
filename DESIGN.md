@@ -120,9 +120,9 @@ color in the CSS stays `#BCF7F3`.
   (Tatsiana's choice): to the right of the text from 761px up, and on smaller
   screens to the right of the label and heading, with the paragraphs below
   at full width.
-- The "My approach" section (`#services`) shows the whole concept: the small
-  teal label "Mein Ansatz" / "My approach", the heading "Ein ganzheitliches
-  Konzept." and a round graphic (see Components).
+- The "My approach" section (`#services`) shows the whole concept: only the heading
+  "Ich verfolge einen ganzheitlichen Ansatz." / "I follow a holistic
+  approach." (Tatsiana's wording; no small label above it any more) and a round graphic (see Components).
 - The About heading is the before-and-after story "Vom Training gegen meinen
   Körper zum Training mit ihm." / "From training against my body to training
   with it.", followed by the story in three sentences and one bold closing
