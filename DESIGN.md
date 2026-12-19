@@ -249,7 +249,7 @@ color in the CSS stays `#BCF7F3`.
 
 - The former six "What's included" cards on a path were replaced (coach
   feedback: one holistic concept, short texts). Five building blocks:
-  Training, Mobility, Ernährung / Nutrition, Gewohnheiten / Habits,
+  Training, Mobility, Ernährung / Nutrition, Mindset (was Gewohnheiten / Habits),
   Begleitung / Support.
 - On the left a round graphic (`.concept-wheel`, hidden from screen readers
   because the list repeats it): a teal centre circle "Du / im Mittelpunkt" and
