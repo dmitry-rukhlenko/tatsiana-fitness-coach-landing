@@ -271,7 +271,7 @@ color in the CSS stays `#BCF7F3`.
 - In the process section (`#process`), after the three steps and the photo,
   closing the section without its own button (Tatsiana
   moved it there from below the concept):
-  "Alles in einer App: Du musst dir nichts mehr selbst zusammensuchen." / "Everything in one app: no more piecing it all together yourself."
+  "Alles, was wir gemeinsam machen, findest du in einer App." / "Everything we do together lives in one app.", and on its own line below "Du musst dir nichts mehr selbst zusammensuchen." / "No more piecing it all together yourself."
   (`.app-preview`). One phone lying tilted in 3D (`.phone-3d`, her wish,
   instead of three flat phones). Its screen switches every 4 seconds between
   three real screenshots of her app (training plan, nutrition, exercise;

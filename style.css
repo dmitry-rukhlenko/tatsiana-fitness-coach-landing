@@ -2922,12 +2922,18 @@ p {
 }
 
 .app-preview-title {
-    max-width: 30ch;
+    max-width: 34ch;
     margin-right: auto;
     margin-left: auto;
     text-wrap: balance;
     margin-bottom: 32px;
     font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+}
+
+/* Second line of the app heading on its own line (Tatsiana's wish). */
+.app-preview-subtitle {
+    display: block;
+    margin-top: 6px;
 }
 
 /* One phone lying tilted on the page (3D), next to the list of features.
