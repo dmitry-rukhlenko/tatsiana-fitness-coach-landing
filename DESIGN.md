@@ -120,9 +120,9 @@ color in the CSS stays `#BCF7F3`.
   (Tatsiana's choice): to the right of the text from 761px up, and on smaller
   screens to the right of the label and heading, with the paragraphs below
   at full width.
-- The "My approach" section (`#services`) shows the whole concept: the small
-  teal label "Mein Ansatz" / "My approach", the heading "Ein ganzheitliches
-  Konzept." and a round graphic (see Components).
+- The "My approach" section (`#services`) shows the whole concept: only the heading
+  "Ich verfolge einen ganzheitlichen Ansatz." / "I follow a holistic
+  approach." (Tatsiana's wording; no small label above it any more) and a round graphic (see Components).
 - The About heading is the before-and-after story "Vom Training gegen meinen
   Körper zum Training mit ihm." / "From training against my body to training
   with it.", followed by the story in three sentences and one bold closing
@@ -197,10 +197,12 @@ color in the CSS stays `#BCF7F3`.
   come directly after the hero.
 - "Sound familiar?" (`#for-you`, no small label): heading "Hast du es satt,
   dich von deinem Körper ausgebremst zu fühlen?". Below, a before-and-after
-  layout (Tatsiana chose it in December 2026): on the left a warm sand card
-  (her choice "option D"; a dark card with crosses looked too negative) with
-  the white pill label "Kennst du das?", six situations in her words as soft
-  white boxes without symbols (no closing line); a teal circle with a white arrow in the middle,
+  layout (Tatsiana chose it in December 2026): on the left a solid teal card
+  (her choice; beige, grey, pink and lavender were rejected, only brand
+  colours) with the aqua pill label "Kennst du das?", four situations in her
+  words as white message bubbles (each only as wide as its sentence, small
+  corner bottom left, all on the left side, no symbols) (Dima's review,
+  step 7: the information-flood and gym sentences were dropped); a teal circle with a white arrow in the middle,
   and on the right a light aqua card with a teal border, the teal pill label
   "Mit mir an deiner Seite" and the five benefits as single white boxes with
   teal check marks in aqua circles. Up to 860px the cards stack and the
@@ -247,7 +249,8 @@ color in the CSS stays `#BCF7F3`.
 
 - The former six "What's included" cards on a path were replaced (coach
   feedback: one holistic concept, short texts). Five building blocks:
-  Training, Mobility, Ernährung / Nutrition, Gewohnheiten / Habits,
+  Training, Mobility, Ernährung / Nutrition, Mindset (was Gewohnheiten / Habits; icon: a head
+  with a small spark, Tatsiana's choice),
   Begleitung / Support.
 - On the left a round graphic (`.concept-wheel`, hidden from screen readers
   because the list repeats it): a teal centre circle "Du / im Mittelpunkt" and
@@ -269,7 +272,7 @@ color in the CSS stays `#BCF7F3`.
 - In the process section (`#process`), after the three steps and the photo,
   closing the section without its own button (Tatsiana
   moved it there from below the concept):
-  "Alles in einer App: Du musst dir nichts mehr selbst zusammensuchen." / "Everything in one app: no more piecing it all together yourself."
+  "Alles, was wir gemeinsam machen, findest du in einer App." / "Everything we do together lives in one app.", and on its own line below "Du musst dir nichts mehr selbst zusammensuchen." / "No more piecing it all together yourself."
   (`.app-preview`). One phone lying tilted in 3D (`.phone-3d`, her wish,
   instead of three flat phones). Its screen switches every 4 seconds between
   three real screenshots of her app (training plan, nutrition, exercise;
@@ -311,8 +314,8 @@ color in the CSS stays `#BCF7F3`.
   the booking block into the footer.) Under the tagline, on every page, a
   short health note: "Mein Coaching ersetzt keine ärztliche Behandlung." /
   "My coaching does not replace medical treatment." (`footerHealthNote`).
-- The booking heading is "Bereit, deinen Weg zu starten?" / "Ready to start
-  your journey?" (no transformation wording). Nothing else stands between the heading and
+- The booking heading is "Passt mein Ansatz zu dir?" / "Does my approach
+  feel right for you?" (Tatsiana's wording, December 2026), with the small aqua line "Lass uns in Kontakt kommen." / "Let's get in touch." below it (no transformation wording). Nothing else stands between the heading and
   the form (the facts about the call were dropped, Tatsiana's choice). Under the send button a short privacy
   note with the privacy link; Dima checks the wording before publishing.
 - The form is sent to the address in `data-endpoint` on `#contact-form`. While

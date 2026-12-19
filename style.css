@@ -1030,6 +1030,14 @@ p {
     color: var(--color-white);
 }
 
+/* Small line under the booking heading (Tatsiana's wish). */
+.booking-subtitle {
+    margin: 0 0 6px;
+    color: var(--color-aqua);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
 /* The white card that holds the form (and the thank-you message). */
 .contact-card {
     border-radius: var(--radius-md);
@@ -2320,15 +2328,16 @@ p {
     padding: clamp(26px, 3.5vw, 40px);
 }
 
-/* Left card (Tatsiana's choice, option D): warm sand instead of white. */
+/* Left card (Tatsiana's choice, December 2026): solid teal, only brand
+   colours; the right card stays light with a teal border. */
 .pain-card-today {
     border: 0;
-    background: linear-gradient(160deg, #FBF3E4 0%, #F3EBDB 100%);
+    background: var(--color-teal);
     box-shadow: none;
 }
 
 .pain-card-today .pain-label {
-    background: var(--color-white);
+    background: var(--color-aqua);
     color: var(--color-teal);
 }
 
@@ -2387,18 +2396,21 @@ p {
     list-style: none;
 }
 
-/* Situations: soft white boxes on the sand card, no symbols. */
+/* Situations: white message bubbles on the teal card, each only as wide
+   as its sentence, with a small corner bottom left (Dima's review, step 7). */
 .pain-list {
     gap: 12px;
 }
 
 .pain-list li {
-    padding: 13px 18px;
-    border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.75);
+    width: fit-content;
+    max-width: 92%;
+    padding: 14px 18px;
+    border-radius: var(--radius-md) var(--radius-md) var(--radius-md) 4px;
+    background: var(--color-white);
     color: var(--color-text);
     font-weight: 700;
-    line-height: 1.45;
+    line-height: 1.4;
 }
 
 /* What changes: single white boxes with a teal check mark in an aqua circle. */
@@ -2918,12 +2930,18 @@ p {
 }
 
 .app-preview-title {
-    max-width: 30ch;
+    max-width: 34ch;
     margin-right: auto;
     margin-left: auto;
     text-wrap: balance;
     margin-bottom: 32px;
     font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+}
+
+/* Second line of the app heading on its own line (Tatsiana's wish). */
+.app-preview-subtitle {
+    display: block;
+    margin-top: 6px;
 }
 
 /* One phone lying tilted on the page (3D), next to the list of features.
