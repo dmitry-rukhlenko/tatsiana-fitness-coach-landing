@@ -780,11 +780,14 @@ function initializePage() {
     }
 
     /*
-        Phones: the header slides away while scrolling down and comes back as
-        soon as the visitor scrolls up a little. At the top it is always shown.
+        Phones: the logo row slides away while scrolling down and comes back as
+        soon as the visitor scrolls up a little; the menu row always stays
+        visible. At the top everything is shown. --header-shift is the height
+        of the logo row, measured each time, so a wrapped menu still fits.
     */
     const phoneQuery = window.matchMedia('(max-width: 640px)');
     const siteHeader = document.querySelector('.site-header');
+    const siteNav = document.querySelector('.site-nav');
     let lastScrollY = window.scrollY;
 
     function updateHeaderVisibility() {
@@ -794,6 +797,10 @@ function initializePage() {
         if (!phoneQuery.matches || !siteHeader || y < siteHeader.offsetHeight || siteHeader.contains(document.activeElement)) {
             document.body.classList.remove('header-hidden');
         } else if (delta > 6) {
+            if (siteNav) {
+                const shift = siteNav.getBoundingClientRect().top - siteHeader.getBoundingClientRect().top;
+                siteHeader.style.setProperty('--header-shift', `${Math.round(shift)}px`);
+            }
             document.body.classList.add('header-hidden');
         } else if (delta < -6) {
             document.body.classList.remove('header-hidden');

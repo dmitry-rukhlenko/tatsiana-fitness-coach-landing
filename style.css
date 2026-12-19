@@ -3169,8 +3169,10 @@ p {
     color: var(--color-teal);
 }
 
-/* Phones: the header slides away while scrolling down and comes back on the
-   way up (Dima's review, step 4). On the home page the bottom bar already has
+/* Phones: while scrolling down only the logo row slides away; the green menu
+   row always stays visible (Tatsiana's choice, December 2026; before, the
+   whole header slid away, Dima's review, step 4). It comes back on the way up.
+   On the home page the bottom bar already has
    the booking button, so the header does not repeat it. */
 @media (max-width: 640px) {
     :root {
@@ -3182,7 +3184,7 @@ p {
     }
 
     body.header-hidden .site-header {
-        transform: translateY(-100%);
+        transform: translateY(calc(-1 * var(--header-shift, 100%)));
     }
 
     body:has(.mobile-conversion-bar) .site-nav .nav-cta {

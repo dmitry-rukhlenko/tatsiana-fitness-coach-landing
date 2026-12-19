@@ -88,8 +88,10 @@ color in the CSS stays `#BCF7F3`.
   About me / Ãber mich (`#about`), FAQ (`#faq`), and the Free consultation /
   Kennenlerngespräch button (`#booking`). From 981px up it sits in one row
   next to the logo. On smaller screens the header has two rows: logo and
-  language on top, the menu centred below. On phones (up to 640px) the
-  header slides away while scrolling down and comes back on the way up, and
+  language on top, the menu centred below. On phones (up to 640px) only the
+  logo row slides away while scrolling down; the green menu row always stays
+  visible (Tatsiana's choice, December 2026), and the logo row comes back on
+  the way up, and
   on the home page it has no booking button, because the bottom bar has one
   (Dima's review, step 4, Tatsiana's choice). The four menu links then fit
   in one row.
