@@ -88,8 +88,10 @@ color in the CSS stays `#BCF7F3`.
   About me / Ãber mich (`#about`), FAQ (`#faq`), and the Free consultation /
   Kennenlerngespräch button (`#booking`). From 981px up it sits in one row
   next to the logo. On smaller screens the header has two rows: logo and
-  language on top, the menu centred below. On phones (up to 640px) the
-  header slides away while scrolling down and comes back on the way up, and
+  language on top, the menu centred below. On phones (up to 640px) only the
+  logo row slides away while scrolling down; the green menu row always stays
+  visible (Tatsiana's choice, December 2026), and the logo row comes back on
+  the way up, and
   on the home page it has no booking button, because the bottom bar has one
   (Dima's review, step 4, Tatsiana's choice). The four menu links then fit
   in one row.
@@ -118,8 +120,9 @@ color in the CSS stays `#BCF7F3`.
   the meadow photo), without a quote. It always sits on the side, never above
   the text
   (Tatsiana's choice): to the right of the text from 761px up, and on smaller
-  screens to the right of the label and heading, with the paragraphs below
-  at full width.
+  screens smaller (96px, phones 84px) to the right of the small label only,
+  with the heading and the paragraphs below at full width (Dima's review,
+  step 10: next to the photo the heading broke into six short lines).
 - The "My approach" section (`#services`) shows the whole concept: only the heading
   "Ich verfolge einen ganzheitlichen Ansatz." / "I follow a holistic
   approach." (Tatsiana's wording; no small label above it any more) and a round graphic (see Components).
@@ -220,7 +223,10 @@ color in the CSS stays `#BCF7F3`.
   without gym or equipment; fits into a busy day; small steps week by week),
   then a closing block without a box: on the left the note as a big Lora
   heading with an aqua marker on "das ist der Unterschied", on the right
-  Tatsiana's personal note in the script font (no signature) and the button,
+  Tatsiana's personal note in the regular font (teal, a bit larger), with
+  only its last sentence "Das schaffst du auch." / "You can do it too." in the
+  script font (Dima's review, step 9: long script text is hard to read; keep
+  the script font for short phrases), no signature, and the button,
   next to an aqua line. Up to 860px the cards stack, with the icon on the
   left, and the closing block stacks and is centred.
 - About me (`#about`): the closing line "Und genau dabei möchte ich dir
@@ -290,8 +296,11 @@ color in the CSS stays `#BCF7F3`.
   question has a round aqua "+" button directly on its left (Tatsiana's
   choice); the answer is indented to line up with the question text. An open
   question turns teal and its button becomes a dark green "−".
-- Questions: fitness level, gym membership, equipment (not needed to start),
-  costs, language. The question about deciding after the first call was
+- Questions: what happens after the contact form, fitness level, back or knee
+  issues (Dima's review, step 12: no health promises, see a doctor first,
+  limitations are taken into account), gym or
+  equipment (one question since Dima's review, step 8: not needed to start,
+  the gym is possible too), costs, duration, language. The question about deciding after the first call was
   removed on the coach's advice (the page addresses women ready to decide).
 
 ### Booking And Contact

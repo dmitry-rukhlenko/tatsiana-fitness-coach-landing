@@ -89,7 +89,8 @@ const translations = {
         everydayNoteStart: 'Genau ',
         everydayNoteMark: 'das ist der Unterschied',
         everydayNoteEnd: ' zu all den Anläufen, die vorher nicht geklappt haben.',
-        everydayPersonal: 'Ich weiß, wie es sich anfühlt: Ich verbringe den Großteil des Tages vor dem Bildschirm und habe mir trotzdem einen starken, beweglichen Körper aufgebaut. Das schaffst du auch.',
+        everydayPersonal: 'Ich weiß, wie es sich anfühlt: Ich verbringe den Großteil des Tages vor dem Bildschirm und habe mir trotzdem einen starken, beweglichen Körper aufgebaut.',
+        everydayPersonalEnd: 'Das schaffst du auch.',
         conceptTitle: 'Ich verfolge einen ganzheitlichen Ansatz.',
         conceptHub: 'Du',
         conceptHubText: 'im Mittelpunkt',
@@ -136,10 +137,10 @@ const translations = {
         faqCallAnswer: 'Ich melde mich telefonisch bei dir. In einem 15-minütigen Telefonat erzählst du mir von deinen Zielen und deinem Alltag, und wir schauen gemeinsam, ob eine Zusammenarbeit infrage kommen würde. Das Gespräch ist kostenlos und verpflichtet dich zu nichts.',
         faqOneQuestion: 'Brauche ich ein bestimmtes Fitnesslevel?',
         faqOneAnswer: 'Auf keinen Fall. Ich helfe dir gern dabei, bei null anzufangen.',
-        faqTwoQuestion: 'Brauche ich eine Mitgliedschaft im Fitnessstudio?',
-        faqTwoAnswer: 'Nein. Du kannst ganz entspannt zu Hause trainieren, ohne dich im Studio unwohl zu fühlen. Wenn du lieber ins Fitnessstudio gehst, passen wir deinen Plan natürlich daran an.',
-        faqThreeQuestion: 'Brauche ich Equipment?',
-        faqThreeAnswer: 'Für den Start nicht. Je nach Level und Zielen kann später etwas Equipment sinnvoll sein, zum Beispiel Widerstandsbänder oder Kurzhanteln. Das bleibt aber sehr überschaubar.',
+        faqPainQuestion: 'Ich habe Beschwerden, zum Beispiel im Rücken oder in den Knien. Kann ich trotzdem mitmachen?',
+        faqPainAnswer: 'Mein Coaching ersetzt keine ärztliche Behandlung. Wenn du Schmerzen oder gesundheitliche Einschränkungen hast, sprich bitte zuerst mit deiner Ärztin oder deinem Arzt. Im Kennenlerngespräch erzählst du mir davon. Dann schauen wir gemeinsam, ob eine Zusammenarbeit für dich passt, und ich berücksichtige deine Einschränkungen in deinem Plan.',
+        faqTwoQuestion: 'Brauche ich ein Fitnessstudio oder Equipment?',
+        faqTwoAnswer: 'Nein. Für den Start trainierst du ganz entspannt zu Hause, ohne Equipment. Je nach Level und Zielen kann später etwas Equipment sinnvoll sein, zum Beispiel Widerstandsbänder oder Kurzhanteln. Wenn du lieber ins Fitnessstudio gehst, passen wir deinen Plan natürlich daran an.',
         faqCostQuestion: 'Was kostet das Coaching?',
         faqCostAnswer: 'Ich biete verschiedene Pakete und Ansätze an, je nach deiner aktuellen Situation. Alles über den Ansatz und die Kosten erfährst du im kostenlosen 30-minütigen Videocall.',
         faqDurationQuestion: 'Wie lange arbeiten wir zusammen?',
@@ -297,7 +298,8 @@ const translations = {
         everydayNoteStart: 'This is exactly ',
         everydayNoteMark: 'what makes the difference',
         everydayNoteEnd: ' to all the attempts that didn’t work before.',
-        everydayPersonal: 'I know how it feels: I spend most of the day in front of a screen and still built a strong, mobile body. You can do it too.',
+        everydayPersonal: 'I know how it feels: I spend most of the day in front of a screen and still built a strong, mobile body.',
+        everydayPersonalEnd: 'You can do it too.',
         conceptTitle: 'I follow a holistic approach.',
         conceptHub: 'You',
         conceptHubText: 'at the centre',
@@ -344,10 +346,10 @@ const translations = {
         faqCallAnswer: 'I give you a call. In a 15-minute phone call, you tell me about your goals and your everyday life, and together we see whether working together could be an option. The call is free and there is no obligation.',
         faqOneQuestion: 'Do I need a specific fitness level?',
         faqOneAnswer: 'Absolutely not. I’m happy to help you start from zero.',
-        faqTwoQuestion: 'Do I need a gym membership?',
-        faqTwoAnswer: 'No. You can train at home in a relaxed way, without feeling uncomfortable at the gym. If you prefer to go to the gym, of course we will adapt your plan to that.',
-        faqThreeQuestion: 'Do I need equipment?',
-        faqThreeAnswer: 'Not to get started. Depending on your level and goals, a little equipment can be useful later, for example resistance bands or dumbbells. But it stays very manageable.',
+        faqPainQuestion: 'I have issues with my back or knees, for example. Can I still take part?',
+        faqPainAnswer: 'My coaching does not replace medical treatment. If you have pain or health limitations, please talk to your doctor first. In the intro call, you tell me about it. Then we see together whether working together suits you, and I take your limitations into account in your plan.',
+        faqTwoQuestion: 'Do I need a gym or equipment?',
+        faqTwoAnswer: 'No. To get started, you train at home in a relaxed way, without equipment. Depending on your level and goals, a little equipment can be useful later, for example resistance bands or dumbbells. If you prefer to go to the gym, of course we will adapt your plan to that.',
         faqCostQuestion: 'What does the coaching cost?',
         faqCostAnswer: 'I offer different packages and approaches depending on your current situation. You will find out everything about the approach and the costs in the free 30-minute video call.',
         faqDurationQuestion: 'How long do we work together?',
@@ -778,11 +780,14 @@ function initializePage() {
     }
 
     /*
-        Phones: the header slides away while scrolling down and comes back as
-        soon as the visitor scrolls up a little. At the top it is always shown.
+        Phones: the logo row slides away while scrolling down and comes back as
+        soon as the visitor scrolls up a little; the menu row always stays
+        visible. At the top everything is shown. --header-shift is the height
+        of the logo row, measured each time, so a wrapped menu still fits.
     */
     const phoneQuery = window.matchMedia('(max-width: 640px)');
     const siteHeader = document.querySelector('.site-header');
+    const siteNav = document.querySelector('.site-nav');
     let lastScrollY = window.scrollY;
 
     function updateHeaderVisibility() {
@@ -792,6 +797,10 @@ function initializePage() {
         if (!phoneQuery.matches || !siteHeader || y < siteHeader.offsetHeight || siteHeader.contains(document.activeElement)) {
             document.body.classList.remove('header-hidden');
         } else if (delta > 6) {
+            if (siteNav) {
+                const shift = siteNav.getBoundingClientRect().top - siteHeader.getBoundingClientRect().top;
+                siteHeader.style.setProperty('--header-shift', `${Math.round(shift)}px`);
+            }
             document.body.classList.add('header-hidden');
         } else if (delta < -6) {
             document.body.classList.remove('header-hidden');
