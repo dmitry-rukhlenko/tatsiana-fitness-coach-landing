@@ -197,10 +197,11 @@ color in the CSS stays `#BCF7F3`.
   come directly after the hero.
 - "Sound familiar?" (`#for-you`, no small label): heading "Hast du es satt,
   dich von deinem Körper ausgebremst zu fühlen?". Below, a before-and-after
-  layout (Tatsiana chose it in December 2026): on the left a warm sand card
-  (her choice "option D"; a dark card with crosses looked too negative) with
-  the white pill label "Kennst du das?", four situations in her words as a calm list
-  with thin lines between them, no boxes and no symbols (Dima's review,
+  layout (Tatsiana chose it in December 2026): on the left a solid teal card
+  (her choice; beige, grey, pink and lavender were rejected, only brand
+  colours) with the aqua pill label "Kennst du das?", four situations in her
+  words as white message bubbles (each only as wide as its sentence, small
+  corner bottom left, all on the left side, no symbols) (Dima's review,
   step 7: the information-flood and gym sentences were dropped); a teal circle with a white arrow in the middle,
   and on the right a light aqua card with a teal border, the teal pill label
   "Mit mir an deiner Seite" and the five benefits as single white boxes with

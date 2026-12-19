@@ -2320,15 +2320,16 @@ p {
     padding: clamp(26px, 3.5vw, 40px);
 }
 
-/* Left card (Tatsiana's choice, option D): warm sand instead of white. */
+/* Left card (Tatsiana's choice, December 2026): solid teal, only brand
+   colours; the right card stays light with a teal border. */
 .pain-card-today {
     border: 0;
-    background: linear-gradient(160deg, #FBF3E4 0%, #F3EBDB 100%);
+    background: var(--color-teal);
     box-shadow: none;
 }
 
 .pain-card-today .pain-label {
-    background: var(--color-white);
+    background: var(--color-aqua);
     color: var(--color-teal);
 }
 
@@ -2387,22 +2388,21 @@ p {
     list-style: none;
 }
 
-/* Situations: a calm list on the sand card, thin lines between the
-   sentences, no boxes and no symbols (Dima's review, step 7). */
+/* Situations: white message bubbles on the teal card, each only as wide
+   as its sentence, with a small corner bottom left (Dima's review, step 7). */
 .pain-list {
-    gap: 0;
+    gap: 12px;
 }
 
 .pain-list li {
-    padding: 14px 2px;
-    border-bottom: 1px solid var(--color-line);
+    width: fit-content;
+    max-width: 92%;
+    padding: 14px 18px;
+    border-radius: var(--radius-md) var(--radius-md) var(--radius-md) 4px;
+    background: var(--color-white);
     color: var(--color-text);
     font-weight: 700;
-    line-height: 1.45;
-}
-
-.pain-list li:last-child {
-    border-bottom: 0;
+    line-height: 1.4;
 }
 
 /* What changes: single white boxes with a teal check mark in an aqua circle. */
