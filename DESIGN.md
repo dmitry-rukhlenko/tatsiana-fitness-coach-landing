@@ -290,8 +290,9 @@ color in the CSS stays `#BCF7F3`.
   question has a round aqua "+" button directly on its left (Tatsiana's
   choice); the answer is indented to line up with the question text. An open
   question turns teal and its button becomes a dark green "−".
-- Questions: fitness level, gym membership, equipment (not needed to start),
-  costs, language. The question about deciding after the first call was
+- Questions: what happens after the contact form, fitness level, gym or
+  equipment (one question since Dima's review, step 8: not needed to start,
+  the gym is possible too), costs, duration, language. The question about deciding after the first call was
   removed on the coach's advice (the page addresses women ready to decide).
 
 ### Booking And Contact
