@@ -2387,18 +2387,22 @@ p {
     list-style: none;
 }
 
-/* Situations: soft white boxes on the sand card, no symbols. */
+/* Situations: a calm list on the sand card, thin lines between the
+   sentences, no boxes and no symbols (Dima's review, step 7). */
 .pain-list {
-    gap: 12px;
+    gap: 0;
 }
 
 .pain-list li {
-    padding: 13px 18px;
-    border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.75);
+    padding: 14px 2px;
+    border-bottom: 1px solid var(--color-line);
     color: var(--color-text);
     font-weight: 700;
     line-height: 1.45;
+}
+
+.pain-list li:last-child {
+    border-bottom: 0;
 }
 
 /* What changes: single white boxes with a teal check mark in an aqua circle. */

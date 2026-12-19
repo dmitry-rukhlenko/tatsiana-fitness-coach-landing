@@ -199,8 +199,9 @@ color in the CSS stays `#BCF7F3`.
   dich von deinem Körper ausgebremst zu fühlen?". Below, a before-and-after
   layout (Tatsiana chose it in December 2026): on the left a warm sand card
   (her choice "option D"; a dark card with crosses looked too negative) with
-  the white pill label "Kennst du das?", six situations in her words as soft
-  white boxes without symbols (no closing line); a teal circle with a white arrow in the middle,
+  the white pill label "Kennst du das?", four situations in her words as a calm list
+  with thin lines between them, no boxes and no symbols (Dima's review,
+  step 7: the information-flood and gym sentences were dropped); a teal circle with a white arrow in the middle,
   and on the right a light aqua card with a teal border, the teal pill label
   "Mit mir an deiner Seite" and the five benefits as single white boxes with
   teal check marks in aqua circles. Up to 860px the cards stack and the
