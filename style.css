@@ -1145,12 +1145,15 @@ p {
     transition: color 0.2s ease;
 }
 
+/* The tick takes the place of the topic icon when a topic is chosen, so the
+   chip keeps its size and the chips next to it do not move. */
 .topic-check {
-    width: 0;
-    height: 18px;
-    opacity: 0;
+    display: none;
+    order: -1;
+    flex: none;
+    width: 22px;
+    height: 22px;
     stroke-width: 2.6;
-    transition: width 0.2s ease, opacity 0.2s ease;
 }
 
 .topic-chip:hover .topic-chip-inner {
@@ -1172,12 +1175,12 @@ p {
 }
 
 .topic-chip input:checked + .topic-chip-inner .topic-icon {
-    color: var(--color-aqua);
+    display: none;
 }
 
 .topic-chip input:checked + .topic-chip-inner .topic-check {
-    width: 18px;
-    opacity: 1;
+    display: block;
+    color: var(--color-aqua);
 }
 
 @keyframes chip-pop {
@@ -1462,7 +1465,8 @@ p {
         min-width: 0;
     }
 
-    .topic-icon {
+    .topic-icon,
+    .topic-check {
         width: 18px;
         height: 18px;
         flex: none;

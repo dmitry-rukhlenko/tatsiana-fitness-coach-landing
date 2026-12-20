@@ -315,6 +315,9 @@ color in the CSS stays `#BCF7F3`.
   December 2026). Long names may wrap onto two lines; "Rückengesundheit"
   carries a hidden hyphen (`\u00AD`), so it breaks as "Rücken-/gesundheit".
   The hidden hyphen is removed before the topics go into the email.
+- When a topic is chosen, the chip turns teal and an aqua tick takes the
+  place of the topic icon, so the chip keeps its size and its neighbours do
+  not move (Tatsiana's choice, December 2026).
 - Every consultation button (header, hero, services, mobile bar) links
   to `#booking`.
 - Booking block (dark teal background): the heading and short text across the full
