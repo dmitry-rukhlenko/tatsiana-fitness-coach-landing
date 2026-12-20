@@ -156,7 +156,7 @@ const translations = {
         formTopicNutrition: 'Ernährung',
         formTopicMuscle: 'Muskelaufbau',
         formTopicMobility: 'Beweglichkeit',
-        formTopicBack: 'Rückengesundheit',
+        formTopicBack: 'Rücken\u00ADgesundheit',
         formTopicOther: 'Sonstiges',
         formOtherLabel: 'Was interessiert dich noch?',
         formDetailsLegend: 'Wie erreiche ich dich?',
@@ -889,7 +889,8 @@ function initializePage() {
                 name: (data.get('name') || '').trim(),
                 email: (data.get('email') || '').trim(),
                 phone: (data.get('phone') || '').trim(),
-                topics: data.getAll('topics').map((topic) => topicNames[topic]),
+                // Remove the hidden hyphenation hint (\u00AD) before the names go into the email.
+                topics: data.getAll('topics').map((topic) => topicNames[topic].replace(/\u00AD/g, '')),
                 other: (data.get('other') || '').trim(),
                 message: (data.get('message') || '').trim(),
                 language: currentLanguage,
